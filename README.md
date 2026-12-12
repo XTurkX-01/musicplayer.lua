@@ -1,2 +1,0 @@
-# musicplayer.lua
-İdk.lua
