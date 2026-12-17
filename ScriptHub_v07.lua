@@ -40,7 +40,7 @@ local function connect(sig, fn)
 	return c
 end
 
-local VERSION = "v1.0"
+local VERSION = "v1.1"
 local FILE = "XHub_v1.json"
 local OLDFILE = "ScriptHub_v1.json"
 local canFS = typeof(writefile) == "function" and typeof(readfile) == "function" and typeof(isfile) == "function"
@@ -61,6 +61,8 @@ S.catfav = tbl(saved.catfav)     -- favori sarki kategorileri
 S.catuse = tbl(saved.catuse)     -- kategori kullanim sayaci
 S.hist = tbl(saved.hist)         -- calma gecmisi (yeniden eskiye)
 S.queue = tbl(saved.queue)       -- sarki kuyrugu
+S.playlists = tbl(saved.playlists)
+S.songset = tbl(saved.songset)
 S.mysongs = tbl(saved.mysongs)   -- kullanicinin kendi sarkilari {name,bpm,notes}
 S.ui_lastcat = type(saved.ui_lastcat) == "string" and saved.ui_lastcat or nil
 
@@ -191,7 +193,7 @@ local LANGNAME = { tr = "Türkçe", en = "English", es = "Español", pt = "Portu
 local DICT = {}
 Hub.missing = {}
 local function T(tr, en, es, pt, id) DICT[tr] = { en = en, es = es or en, pt = pt or en, id = id or en } end
-
+--@@DICT@@
 if type(saved.lang) == "string" and LANGNAME[saved.lang] then
 	Hub.lang = saved.lang
 else
@@ -687,6 +689,93 @@ T("• Üstteki arama kutusu ad, grup, açıklama ve eş anlamlılara bakar (ör
 T("• Birden çok kelime yazarsan hepsi eşleşmeli ('balon renk').", "• If you type several words, all must match ('orb color').", "• Si escribes varias palabras, todas deben coincidir ('botón color').", "• Se digitar várias palavras, todas devem combinar ('botão cor').", "• Jika mengetik beberapa kata, semuanya harus cocok ('bola warna').")
 T("• Filtre çipleri: Aktif, Pasif, Favori, Yeni.", "• Filter chips: Active, Inactive, Favorite, New.", "• Filtros: Activo, Inactivo, Favorito, Nuevo.", "• Filtros: Ativo, Inativo, Favorito, Novo.", "• Chip filter: Aktif, Nonaktif, Favorit, Baru.")
 T("• Ana Sayfa: durum, çalar ve öneriler.", "• Home: status, player and suggestions.", "• Inicio: estado, reproductor y sugerencias.", "• Início: status, player e sugestões.", "• Beranda: status, pemutar, dan saran.")
+T("#RRGGBB", "#RRGGBB", "#RRGGBB", "#RRGGBB", "#RRGGBB")
+T("%d liste eklendi", "%d list(s) added", "%d lista(s) añadida(s)", "%d lista(s) adicionada(s)", "%d daftar ditambahkan")
+T("(liste yok)", "(no lists)", "(sin listas)", "(sem listas)", "(tidak ada daftar)")
+T("10 sn", "10 s", "10 s", "10 s", "10 d")
+T("3 sn", "3 s", "3 s", "3 s", "3 d")
+T("5 sn", "5 s", "5 s", "5 s", "5 d")
+T("Arka plan rengi", "Background color", "Color de fondo", "Cor de fundo", "Warna latar")
+T("Açılışta sürümü kontrol et", "Check version on startup", "Comprobar versión al iniciar", "Verificar versão ao iniciar", "Periksa versi saat mulai")
+T("Başlamadan önce geri sayım", "Countdown before starting", "Cuenta atrás antes de empezar", "Contagem regressiva antes de iniciar", "Hitung mundur sebelum mulai")
+T("Başlıyor: %d", "Starting: %d", "Empezando: %d", "Começando: %d", "Mulai: %d")
+T("Bir parçada hız/transpoze değiştirirsen, o parça bir dahaki sefer aynı ayarla çalar.", "If you change speed/transpose on a song, it plays with the same setting next time.", "Si cambias velocidad/transposición en una pieza, la próxima vez suena con el mismo ajuste.", "Se mudar velocidade/transposição em uma peça, ela toca com o mesmo ajuste da próxima vez.", "Jika kamu mengubah kecepatan/transpos pada sebuah lagu, lagu itu dimainkan dengan pengaturan yang sama lain kali.")
+T("Büyük kontrol düğmeleri", "Big control buttons", "Botones de control grandes", "Botões de controle grandes", "Tombol kontrol besar")
+T("DIŞA AKTAR (panoya + dosya)", "EXPORT (clipboard + file)", "EXPORTAR (portapapeles + archivo)", "EXPORTAR (área de transferência + arquivo)", "EKSPOR (papan klip + berkas)")
+T("DOSYADAN İÇE AKTAR (XHub_Export.json)", "IMPORT FROM FILE (XHub_Export.json)", "IMPORTAR DE ARCHIVO (XHub_Export.json)", "IMPORTAR DE ARQUIVO (XHub_Export.json)", "IMPOR DARI BERKAS (XHub_Export.json)")
+T("Durdur tuşu", "Stop key", "Tecla de parar", "Tecla de parar", "Tombol berhenti")
+T("Dışa aktar: kendi şarkıların, listelerin, favorilerin ve şarkı başı ayarların JSON olarak panoya ve XHub_Export.json dosyasına gider.\nİçe aktar: JSON'u ya da satırları (Ad|BPM|notalar) aşağıdaki kutuya yapıştır.", "Export: your songs, lists, favorites and per-song settings go to the clipboard and XHub_Export.json as JSON.\nImport: paste the JSON or lines (Name|BPM|notes) into the box below.", "Exportar: tus canciones, listas, favoritos y ajustes por pieza van al portapapeles y a XHub_Export.json como JSON.\nImportar: pega el JSON o líneas (Nombre|BPM|notas) en el cuadro de abajo.", "Exportar: suas músicas, listas, favoritos e ajustes por peça vão para a área de transferência e XHub_Export.json como JSON.\nImportar: cole o JSON ou linhas (Nome|BPM|notas) na caixa abaixo.", "Ekspor: lagu, daftar, favorit, dan pengaturan per lagu masuk ke papan klip dan XHub_Export.json sebagai JSON.\nImpor: tempel JSON atau baris (Nama|BPM|nada) ke kotak di bawah.")
+T("Dışa aktarılamadı", "Could not export", "No se pudo exportar", "Não foi possível exportar", "Gagal mengekspor")
+T("Ekranın altında önceki / oynat-duraklat / sonraki / durdur düğmeleri. Otomatik: sadece mobilde görünür.", "Previous / play-pause / next / stop buttons at the bottom of the screen. Auto: shown only on mobile.", "Botones anterior / reproducir-pausa / siguiente / parar en la parte inferior. Automático: solo en móvil.", "Botões anterior / tocar-pausar / próxima / parar na parte inferior. Automático: só no celular.", "Tombol sebelumnya / putar-jeda / berikutnya / berhenti di bawah layar. Otomatis: hanya di ponsel.")
+T("En son sürümü yükleyen satırı panoya kopyalar; executor'a yapıştırıp çalıştır.", "Copies the line that loads the latest version; paste it in your executor and run.", "Copia la línea que carga la última versión; pégala en tu executor y ejecútala.", "Copia a linha que carrega a versão mais recente; cole no seu executor e execute.", "Menyalin baris yang memuat versi terbaru; tempel di executor lalu jalankan.")
+T("FAVORİLERİ KUYRUĞA YÜKLE", "LOAD FAVORITES TO QUEUE", "CARGAR FAVORITOS A LA COLA", "CARREGAR FAVORITOS NA FILA", "MUAT FAVORIT KE ANTREAN")
+T("Favori parça: %d", "Favorite songs: %d", "Piezas favoritas: %d", "Peças favoritas: %d", "Lagu favorit: %d")
+T("Geçersiz JSON", "Invalid JSON", "JSON no válido", "JSON inválido", "JSON tidak valid")
+T("Geçersiz renk (örnek: #FF3366)", "Invalid color (example: #FF3366)", "Color no válido (ejemplo: #FF3366)", "Cor inválida (exemplo: #FF3366)", "Warna tidak valid (contoh: #FF3366)")
+T("GÜNCELLEMEYİ KONTROL ET", "CHECK FOR UPDATES", "BUSCAR ACTUALIZACIONES", "VERIFICAR ATUALIZAÇÕES", "PERIKSA PEMBARUAN")
+T("Görselleştirici", "Visualizer", "Visualizador", "Visualizador", "Visualizer")
+T("Güncelleme", "Update", "Actualización", "Atualização", "Pembaruan")
+T("Güncelleme kontrol edilemedi", "Could not check for updates", "No se pudo buscar actualizaciones", "Não foi possível verificar atualizações", "Gagal memeriksa pembaruan")
+T("Güncelsin (v%s)", "You are up to date (v%s)", "Estás al día (v%s)", "Você está atualizado (v%s)", "Kamu sudah terbaru (v%s)")
+T("Güncelsin.", "You are up to date.", "Estás al día.", "Você está atualizado.", "Kamu sudah terbaru.")
+T("HATA RAPORUNU KOPYALA", "COPY ERROR REPORT", "COPIAR INFORME DE ERRORES", "COPIAR RELATÓRIO DE ERROS", "SALIN LAPORAN ERROR")
+T("Henüz kontrol edilmedi.", "Not checked yet.", "Aún no se ha comprobado.", "Ainda não verificado.", "Belum diperiksa.")
+T("Henüz çalma listesi yok. Kuyruğu doldur, bir ad yaz ve 'KUYRUĞU LİSTE OLARAK KAYDET'e bas.", "No playlists yet. Fill the queue, type a name and press 'SAVE QUEUE AS LIST'.", "Aún no hay listas. Llena la cola, escribe un nombre y pulsa 'GUARDAR COLA COMO LISTA'.", "Ainda não há listas. Encha a fila, digite um nome e pressione 'SALVAR FILA COMO LISTA'.", "Belum ada daftar putar. Isi antrean, ketik nama, lalu tekan 'SIMPAN ANTREAN SEBAGAI DAFTAR'.")
+T("Hız ve transpozeyi parça başına hatırla", "Remember speed and transpose per song", "Recordar velocidad y transposición por pieza", "Lembrar velocidade e transposição por peça", "Ingat kecepatan dan transpos per lagu")
+T("KUYRUĞU KARIŞTIR", "SHUFFLE QUEUE", "MEZCLAR COLA", "EMBARALHAR FILA", "ACAK ANTREAN")
+T("KUYRUĞU LİSTE OLARAK KAYDET", "SAVE QUEUE AS LIST", "GUARDAR COLA COMO LISTA", "SALVAR FILA COMO LISTA", "SIMPAN ANTREAN SEBAGAI DAFTAR")
+T("Kapalı", "Off", "Desactivado", "Desligado", "Mati")
+T("Kontrol edilemedi (internet ya da executor desteği yok).", "Could not check (no internet or executor support).", "No se pudo comprobar (sin internet o sin soporte del executor).", "Não foi possível verificar (sem internet ou suporte do executor).", "Tidak bisa diperiksa (tanpa internet atau dukungan executor).")
+T("Kuyruk bitince başa dön (döngü)", "Loop queue when finished", "Repetir la cola al terminar", "Repetir a fila ao terminar", "Ulangi antrean setelah selesai")
+T("Kuyruk karıştırıldı", "Queue shuffled", "Cola mezclada", "Fila embaralhada", "Antrean diacak")
+T("Kuyruktaki parçaları yukarıdaki adla bir çalma listesi olarak saklar.", "Saves the queued songs as a playlist with the name above.", "Guarda las piezas de la cola como lista con el nombre de arriba.", "Salva as peças da fila como uma lista com o nome acima.", "Menyimpan lagu di antrean sebagai daftar putar dengan nama di atas.")
+T("Kuyruğa yüklendi (%d)", "Loaded to queue (%d)", "Cargado en la cola (%d)", "Carregado na fila (%d)", "Dimuat ke antrean (%d)")
+T("Liste adı", "List name", "Nombre de lista", "Nome da lista", "Nama daftar")
+T("Liste adı 1-30 karakter olmalı", "List name must be 1-30 characters", "El nombre debe tener 1-30 caracteres", "O nome deve ter 1-30 caracteres", "Nama daftar harus 1-30 karakter")
+T("Liste kaydedildi: %s (%d)", "List saved: %s (%d)", "Lista guardada: %s (%d)", "Lista salva: %s (%d)", "Daftar disimpan: %s (%d)")
+T("Liste seç", "Pick list", "Elegir lista", "Escolher lista", "Pilih daftar")
+T("Liste silindi: %s", "List deleted: %s", "Lista eliminada: %s", "Lista excluída: %s", "Daftar dihapus: %s")
+T("Listede zaten var", "Already in the list", "Ya está en la lista", "Já está na lista", "Sudah ada di daftar")
+T("Listelerim", "My lists", "Mis listas", "Minhas listas", "Daftarku")
+T("Listeye eklendi: %s", "Added to list: %s", "Añadido a la lista: %s", "Adicionado à lista: %s", "Ditambahkan ke daftar: %s")
+T("LİSTEYİ KUYRUĞA YÜKLE", "LOAD LIST TO QUEUE", "CARGAR LISTA A LA COLA", "CARREGAR LISTA NA FILA", "MUAT DAFTAR KE ANTREAN")
+T("LİSTEYİ ÇAL", "PLAY LIST", "REPRODUCIR LISTA", "TOCAR LISTA", "PUTAR DAFTAR")
+T("METİNDEN İÇE AKTAR", "IMPORT FROM TEXT", "IMPORTAR DESDE TEXTO", "IMPORTAR DO TEXTO", "IMPOR DARI TEKS")
+T("Menü açılırken GitHub'daki sürüm numarasına bakar; yenisi varsa bildirir. Kendiliğinden yükleme yapmaz.", "When started, checks the version number on GitHub and tells you if a newer one exists. It never installs by itself.", "Al iniciar, mira el número de versión en GitHub y avisa si hay una nueva. No instala nada por sí solo.", "Ao iniciar, verifica o número da versão no GitHub e avisa se houver uma nova. Nunca instala sozinho.", "Saat mulai, memeriksa nomor versi di GitHub dan memberi tahu jika ada yang baru. Tidak memasang sendiri.")
+T("Mobil Düğmeler", "Mobile Buttons", "Botones móviles", "Botões móveis", "Tombol Seluler")
+T("Nasıl kullanılır?", "How to use", "Cómo se usa", "Como usar", "Cara pakai")
+T("Nota görselleştirici", "Note visualizer", "Visualizador de notas", "Visualizador de notas", "Visualizer nada")
+T("Paylaşım", "Sharing", "Compartir", "Compartilhar", "Berbagi")
+T("SEÇİLİ LİSTEYİ SİL", "DELETE SELECTED LIST", "ELIMINAR LISTA ELEGIDA", "EXCLUIR LISTA SELECIONADA", "HAPUS DAFTAR TERPILIH")
+T("SEÇİLİ PARÇAYI LİSTEYE EKLE", "ADD SELECTED SONG TO LIST", "AÑADIR PIEZA ELEGIDA A LA LISTA", "ADICIONAR PEÇA SELECIONADA À LISTA", "TAMBAHKAN LAGU TERPILIH KE DAFTAR")
+T("Sürüm durumu", "Version status", "Estado de versión", "Status da versão", "Status versi")
+T("Sürüm, cihaz, executor ve hata kaydını tek metin olarak panoya kopyalar; geliştiriciye gönderebilirsin.", "Copies version, device, executor and the error log as one text; you can send it to the developer.", "Copia versión, dispositivo, executor y el registro de errores como un solo texto; puedes enviarlo al desarrollador.", "Copia versão, dispositivo, executor e o registro de erros como um texto; você pode enviar ao desenvolvedor.", "Menyalin versi, perangkat, executor, dan log error sebagai satu teks; bisa dikirim ke pengembang.")
+T("Vurgu rengi", "Accent color", "Color de acento", "Cor de destaque", "Warna aksen")
+T("XHub_Export.json bulunamadı", "XHub_Export.json not found", "No se encontró XHub_Export.json", "XHub_Export.json não encontrado", "XHub_Export.json tidak ditemukan")
+T("XHub_Export.json yazıldı", "XHub_Export.json written", "XHub_Export.json escrito", "XHub_Export.json gravado", "XHub_Export.json ditulis")
+T("Yazı rengi", "Text color", "Color del texto", "Cor do texto", "Warna teks")
+T("Yeni sürüm var: v%s", "New version available: v%s", "Hay una nueva versión: v%s", "Nova versão disponível: v%s", "Versi baru tersedia: v%s")
+T("Yeni sürüm var: v%s (Ayarlar > Güncelleme)", "New version available: v%s (Settings > Update)", "Hay una nueva versión: v%s (Ajustes > Actualización)", "Nova versão disponível: v%s (Configurações > Atualização)", "Versi baru tersedia: v%s (Pengaturan > Pembaruan)")
+T("YÜKLEME KOMUTUNU KOPYALA", "COPY INSTALL COMMAND", "COPIAR COMANDO DE INSTALACIÓN", "COPIAR COMANDO DE INSTALAÇÃO", "SALIN PERINTAH PEMASANGAN")
+T("Yüklü sürüm: v%s", "Installed version: v%s", "Versión instalada: v%s", "Versão instalada: v%s", "Versi terpasang: v%s")
+T("v1.1: çalma listeleri, içe/dışa aktarma, nota görselleştirici, parça başına hız/transpoze, geri sayım, özel tema, mobil düğmeler, güncelleme kontrolü, hata raporu, 8 yeni tam parça.", "v1.1: playlists, import/export, note visualizer, per-song speed/transpose, countdown, custom theme, mobile buttons, update check, error report, 8 new full pieces.", "v1.1: listas de reproducción, importar/exportar, visualizador de notas, velocidad/transposición por pieza, cuenta atrás, tema propio, botones móviles, búsqueda de actualizaciones, informe de errores, 8 piezas completas nuevas.", "v1.1: listas, importar/exportar, visualizador de notas, velocidade/transposição por peça, contagem regressiva, tema próprio, botões móveis, verificação de atualização, relatório de erros, 8 novas peças completas.", "v1.1: daftar putar, impor/ekspor, visualizer nada, kecepatan/transpos per lagu, hitung mundur, tema kustom, tombol seluler, cek pembaruan, laporan error, 8 karya lengkap baru.")
+T("{...}  ya da  Ad|120|C4 D4 E4:2", "{...}  or  Name|120|C4 D4 E4:2", "{...}  o  Nombre|120|C4 D4 E4:2", "{...}  ou  Nome|120|C4 D4 E4:2", "{...}  atau  Nama|120|C4 D4 E4:2")
+T("ÇAL'a basınca oyundaki piyanoya geçmek için bekler. Çalma sırasında parça geçişlerinde sayılmaz.", "After pressing PLAY, waits so you can switch to the in-game piano. Not counted on song changes while playing.", "Tras pulsar REPRODUCIR espera para que cambies al piano del juego. No cuenta en cambios de pieza durante la reproducción.", "Depois de pressionar TOCAR, espera para você ir ao piano do jogo. Não conta nas trocas de peça durante a reprodução.", "Setelah menekan PUTAR, menunggu agar kamu pindah ke piano di dalam game. Tidak dihitung saat pergantian lagu.")
+T("Çalarken ekranın altında basılan notalar akan çubuklar olarak görünür. Performans modunda kapalıdır.", "While playing, pressed notes appear as falling bars at the bottom of the screen. Off in performance mode.", "Al reproducir, las notas pulsadas aparecen como barras que caen en la parte inferior. Desactivado en modo rendimiento.", "Ao tocar, as notas pressionadas aparecem como barras caindo na parte inferior. Desligado no modo desempenho.", "Saat memutar, nada yang ditekan muncul sebagai batang jatuh di bawah layar. Mati di mode performa.")
+T("Çalma Listeleri", "Playlists", "Listas de reproducción", "Listas de reprodução", "Daftar Putar")
+T("Çalma modu 'Kuyruk' iken son parçadan sonra ilk parçaya döner.", "When play mode is 'Queue', returns to the first song after the last one.", "Con el modo 'Cola', vuelve a la primera pieza tras la última.", "No modo 'Fila', volta à primeira peça depois da última.", "Saat mode putar 'Antrean', kembali ke lagu pertama setelah yang terakhir.")
+T("ÖZEL TEMAYI UYGULA", "APPLY CUSTOM THEME", "APLICAR TEMA PROPIO", "APLICAR TEMA PRÓPRIO", "TERAPKAN TEMA KUSTOM")
+T("Önce bir liste seç", "Pick a list first", "Elige una lista primero", "Escolha uma lista primeiro", "Pilih daftar dulu")
+T("Özel", "Custom", "Personalizado", "Personalizado", "Kustom")
+T("Özel Tema", "Custom Theme", "Tema propio", "Tema próprio", "Tema Kustom")
+T("Özel tema uygulandı", "Custom theme applied", "Tema propio aplicado", "Tema próprio aplicado", "Tema kustom diterapkan")
+T("Üç rengi #RRGGBB olarak yaz (örn. #FF3366), sonra 'ÖZEL TEMAYI UYGULA'ya bas. Tema listesinde 'Özel' olarak görünür.", "Write the three colors as #RRGGBB (e.g. #FF3366), then press 'APPLY CUSTOM THEME'. It shows as 'Custom' in the theme list.", "Escribe los tres colores como #RRGGBB (p. ej. #FF3366) y pulsa 'APLICAR TEMA PROPIO'. Aparece como 'Personalizado' en la lista de temas.", "Escreva as três cores como #RRGGBB (ex.: #FF3366) e pressione 'APLICAR TEMA PRÓPRIO'. Aparece como 'Personalizado' na lista de temas.", "Tulis tiga warna sebagai #RRGGBB (mis. #FF3366), lalu tekan 'TERAPKAN TEMA KUSTOM'. Muncul sebagai 'Kustom' di daftar tema.")
+T("ör: Çalışırken", "e.g. While working", "p. ej. Trabajando", "ex.: Trabalhando", "mis. Saat bekerja")
+T("İçe / Dışa Aktar", "Import / Export", "Importar / Exportar", "Importar / Exportar", "Impor / Ekspor")
+T("İçe aktarma: %d eklendi, %d tekrar, %d geçersiz", "Import: %d added, %d duplicates, %d invalid", "Importación: %d añadidas, %d repetidas, %d no válidas", "Importação: %d adicionadas, %d repetidas, %d inválidas", "Impor: %d ditambahkan, %d duplikat, %d tidak valid")
+T("İçe aktarılacak metin", "Text to import", "Texto a importar", "Texto a importar", "Teks untuk diimpor")
+T("İçe aktarılacak metin boş", "The text to import is empty", "El texto a importar está vacío", "O texto a importar está vazio", "Teks yang diimpor kosong")
+T("Şu an seçili parçayı yukarıdaki adlı listeye ekler (liste yoksa oluşturur).", "Adds the currently selected song to the list named above (creates it if missing).", "Añade la pieza elegida a la lista de arriba (la crea si no existe).", "Adiciona a peça selecionada à lista acima (cria se não existir).", "Menambahkan lagu terpilih ke daftar bernama di atas (membuat jika belum ada).")
 T("İnsanların en çok aradığı parçaların tam piyano hali: Für Elise, Carol of the Bells, Canon, Türk Marşı ve daha fazlası.", "The full piano versions of what people search for most: Für Elise, Carol of the Bells, Canon, Turkish March and more.")
 T("Kapalıyken piano çalmaz. ÇAL'a basmak da bunu otomatik açar.", "When off, the piano does not play. Pressing PLAY also turns it on automatically.")
 T("Seçili parçayı çalar. Duraklatılmışsa kaldığı notadan devam eder. Auto Piano kapalıysa kendisi açar.", "Plays the selected piece. If paused, resumes from where it stopped. Turns Auto Piano on if it is off.")
@@ -821,7 +910,7 @@ local BASEACC = {
 	["Buz"] = Color3.fromRGB(140, 200, 255), ["Neon Lime"] = Color3.fromRGB(170, 255, 50),
 }
 local THEMENAMES = { "Kırmızı", "Mavi", "Yeşil", "Mor", "Turuncu", "Pembe", "Camgöbeği", "Altın", "Mint", "Lav", "Buz", "Neon Lime",
-	"Karanlık", "Açık", "Gece Yarısı", "Okyanus", "Gün Batımı", "Orman", "Siber" }
+	"Karanlık", "Açık", "Gece Yarısı", "Okyanus", "Gün Batımı", "Orman", "Siber", "Özel" }
 local ORBRED = Color3.fromRGB(235, 40, 55)
 -- vurgu rengi parlakligi (S.ui_bright: 0.5 koyu ... 1.5 parlak)
 local function adjAcc(c)
@@ -829,7 +918,22 @@ local function adjAcc(c)
 	if v < 1 then return c:Lerp(Color3.new(0, 0, 0), 1 - v) end
 	return c:Lerp(Color3.new(1, 1, 1), (v - 1) * 0.6)
 end
+function Hub.hex(s, fb)
+	local h = tostring(s or ""):gsub("%s", ""):gsub("^#", "")
+	if #h == 3 then h = h:gsub(".", function(c) return c .. c end) end
+	local r, g, b = h:match("^(%x%x)(%x%x)(%x%x)$")
+	if not r then return fb end
+	return Color3.fromRGB(tonumber(r, 16), tonumber(g, 16), tonumber(b, 16))
+end
+function Hub.customTheme()
+	local acc = Hub.hex(S.ui_cacc, Color3.fromRGB(235, 40, 55))
+	local bg = Hub.hex(S.ui_cbg, Color3.fromRGB(10, 10, 14))
+	local tx = Hub.hex(S.ui_ctext, Color3.fromRGB(240, 240, 245))
+	local w = Color3.new(1, 1, 1)
+	return { acc = adjAcc(acc), bg = bg, bg2 = bg:Lerp(w, 0.07), bgAcc = bg:Lerp(acc, 0.35), line = bg:Lerp(w, 0.22), text = tx, sub = tx:Lerp(bg, 0.4) }
+end
 local function buildTheme(name)
+	if name == "Özel" then return Hub.customTheme() end
 	if name == "Karanlık" then
 		return { acc = adjAcc(ORBRED), bg = Color3.fromRGB(10, 10, 14), bg2 = Color3.fromRGB(22, 22, 28), bgAcc = Color3.fromRGB(38, 14, 18),
 			line = Color3.fromRGB(52, 52, 62), text = Color3.fromRGB(240, 240, 245), sub = Color3.fromRGB(150, 150, 165) }
@@ -3558,11 +3662,82 @@ do
 	local m3 = "D6+D2:.25 C#6:.25 C6:.25 B5:.25 A#5+D3:.25 A5:.25 G#5:.25 G5:.25 F#5+D2:.25 F5:.25 E5:.25 D#5:.25 D5+D3:.25 E5:.25 F5:.25 G5:.25 A5+A2:.25 A5:.25 E5:.25 E5:.25 A5+A2:.25 A5:.25 C#6:.25 C#6:.25 D6+D2+A2:1 R:1"
 	XFAMOUS["Buz Fırtınası (Hızlı Rus Tarzı, Orijinal)"] = { "Meme & Komik", 118,
 		join(rep(m1, 2), rep(m2, 2), rep(m1, 2), m3, m3, rep(m2, 2), rep(m1, 3), m3, rep(m1, 2), rep(m2, 2), m3, "D4+F4+A4+D2+D3:4") }
+	-- ===== v1.1: yeni tam surumler (kamu malidir; kendi duzenlemelerimiz) =====
+	-- Ay Isigi Sonatı (Beethoven): ucleme arpej + ust melodi
+	local function moonBar(bass, ch, mel)
+		local o = {}
+		for beat = 1, 4 do
+			for k = 1, 3 do
+				local n = ch[k]
+				if k == 1 then
+					n = n .. "+" .. mel[beat]
+					if beat == 1 then n = n .. "+" .. bass end
+				end
+				o[#o + 1] = n .. ":.33"
+			end
+		end
+		return table.concat(o, " ")
+	end
+	local mA = { "G#3", "C#4", "E4" }
+	local mB = { "G#3", "B3", "E4" }
+	local mC = { "A3", "C#4", "F#4" }
+	local mD = { "G#3", "C#4", "F#4" }
+	local mE = { "G#3", "B#3", "D#4" }
+	local mel1 = { "G#5", "G#5", "G#5", "G#5" }
+	local mel2 = { "G#5", "F#5", "E5", "F#5" }
+	local mel3 = { "G#5", "A5", "G#5", "F#5" }
+	local mel4 = { "E5", "D#5", "C#5", "B4" }
+	local moon = join(
+		moonBar("C#2", mA, mel1), moonBar("C#2", mA, mel1), moonBar("B1", mB, mel2), moonBar("A1", mC, mel2),
+		moonBar("F#2", mD, mel3), moonBar("G#2", mE, mel3), moonBar("C#2", mA, mel4), moonBar("G#2", mE, mel4),
+		moonBar("C#2", mA, mel1), moonBar("C#2", mA, mel1), moonBar("B1", mB, mel2), moonBar("A1", mC, mel2),
+		moonBar("F#2", mD, mel3), moonBar("G#2", mE, mel3), moonBar("C#2", mA, mel4), "C#2+C#4+E4+G#4:4")
+	XFAMOUS["Ay Işığı Sonatı (arpej)"] = { "Klasik & Barok", 56, join(moon, moon) }
+
+	-- Gymnopedie No.1 (Satie)
+	local gG = "B3+D4+F#4"
+	local gD = "A3+C#4+F#4"
+	local function gym(mel, chord, bass) return bass .. "+" .. mel .. ":1 " .. chord .. ":1 " .. chord .. ":1" end
+	local gy = join(
+		gym("F#5", gG, "G2"), gym("A5", gD, "D2"), gym("C#6", gG, "G2"), gym("B5", gD, "D2"),
+		gym("A5", gG, "G2"), gym("F#5", gD, "D2"), gym("E5", gG, "G2"), gym("F#5", gD, "D2"),
+		gym("F#5", gG, "G2"), gym("A5", gD, "D2"), gym("C#6", gG, "G2"), gym("B5", gD, "D2"),
+		gym("A5", gG, "G2"), gym("C#6", gD, "D2"), gym("D6", gG, "G2"), "D4+F#4+A4+D2:3")
+	XFAMOUS["Gymnopédie No.1 (Satie)"] = { "Klasik & Barok", 70, join(gy, gy, gy) }
+
+	-- Greensleeves
+	local gs1 = "A4:.5 C5:1 D5:.5 E5:.75 F5:.25 E5:.5 D5:1 B4:.5 G4:.75 A4:.25 B4:.5 C5:1 A4:.5 A4:.75 G#4:.25 A4:.5 B4:1 G#4:.5 E4:1.5"
+	local gs2 = "A4:.5 C5:1 D5:.5 E5:.75 F5:.25 E5:.5 D5:1 B4:.5 G4:.75 A4:.25 B4:.5 C5:.75 B4:.25 A4:.5 G#4:.75 F#4:.25 G#4:.5 A4:1.5"
+	local gs3 = "G5:1.5 G5:.5 F#5:.5 E5:1 D5:.5 B4:.75 G4:.25 A4:.5 B4:1 C5:.5 A4:.5 A4:.75 G#4:.25 A4:.5 B4:1 G#4:.5 E5:1.5"
+	XFAMOUS["Greensleeves"] = { "Klasik & Barok", 108, join(gs1, gs2, gs3, gs1, gs2, gs3, gs1, gs2, gs3, gs1) }
+
+	-- Happy Birthday
+	local hb = "G4:.75 G4:.25 A4:1 G4:1 C5:1 B4:2 G4:.75 G4:.25 A4:1 G4:1 D5:1 C5:2 G4:.75 G4:.25 G5:1 E5:1 C5:1 B4:1 A4:1 F5:.75 F5:.25 E5:1 C5:1 D5:1 C5:3"
+	XFAMOUS["Happy Birthday"] = { "Doğum Günü & Kutlama", 116, join(hb, hb, hb, hb, hb) }
+
+	-- Sessiz Gece
+	local sn = "G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1 G4:1 E4:1 G4:1.5 F4:.5 D4:1 C4:3"
+	XFAMOUS["Sessiz Gece (Silent Night)"] = { "Noel & Kış", 84, join(sn, "R:1", sn) }
+
+	-- Amazing Grace
+	local ag = "D4:1 G4:2 B4:.5 G4:.5 B4:2 A4:1 G4:2 E4:1 D4:2 D4:1 G4:2 B4:.5 G4:.5 B4:2 A4:1 D5:3 B4:1 D5:2 D5:.5 B4:.5 D5:2 B4:1 G4:2 E4:1 D4:2 D4:1 G4:2 B4:.5 G4:.5 B4:2 A4:1 G4:3"
+	XFAMOUS["Amazing Grace"] = { "Klasik & Barok", 86, join(ag, ag, ag, ag) }
+
+	-- Eine Kleine Nachtmusik (Mozart)
+	local ek1 = "G4:1 R:.5 D4:.5 G4:1 R:.5 D4:.5 G4:.5 D4:.5 G4:.5 B4:.5 D5:2 C5:1 R:.5 A4:.5 C5:1 R:.5 A4:.5 C5:.5 A4:.5 F#4:.5 A4:.5 D4:2"
+	local ek2 = "D5:1 D5:.5 D5:.5 B4:1 G4:1 C5:1 C5:.5 C5:.5 A4:1 F#4:1 B4:.5 B4:.5 A4:.5 B4:.5 G4:1 D4:1 G4:3 R:1"
+	XFAMOUS["Eine Kleine Nachtmusik (Mozart)"] = { "Klasik & Barok", 132, join(ek1, ek2, ek1, ek2, ek1, ek2, ek1, ek2, ek1) }
+
+	-- Kuğu Gölü teması (Çaykovski)
+	local kg1 = "B4:2 E5:1.5 F#5:.5 G5:1 B5:1 A5:2 G5:1 F#5:1 E5:1.5 F#5:.5 G5:2 E5:1 B4:2 R:1"
+	local kg2 = "G5:1 F#5:.5 E5:.5 D#5:1 E5:1 F#5:2 B4:1 E5:1.5 F#5:.5 G5:1 B5:1 A5:2 G5:1 F#5:3"
+	XFAMOUS["Kuğu Gölü Teması"] = { "Klasik & Barok", 90, join(kg1, kg2, kg1, kg2, kg1, kg2) }
+
 end
 
 -- "Populer" sekmesindeki sira (var olmayan adlar sessizce atlanir)
 Hub.popular = {
-	"Für Elise", "Carol of the Bells", "Buz Fırtınası (Hızlı Rus Tarzı, Orijinal)", "Ay Işığı Sonatı (arpej)", "Pachelbel Canon", "Türk Marşı (Mozart)",
+	"Für Elise", "Carol of the Bells", "Buz Fırtınası (Hızlı Rus Tarzı, Orijinal)", "Ay Işığı Sonatı (arpej)", "Eine Kleine Nachtmusik (Mozart)", "Kuğu Gölü Teması", "Pachelbel Canon", "Türk Marşı (Mozart)",
 	"Korobeiniki (Tetris A)", "Neşeye Övgü (Beethoven)", "Jingle Bells", "Bumblebee Uçuşu (Rimsky-Korsakov) ~", "Dağ Kralının Salonunda (Grieg)",
 	"The Entertainer ~", "Can-Can (Offenbach)", "Happy Birthday", "Nocturne Op.9 No.2 (Chopin)", "Gymnopédie No.1 (Satie)", "Clair de Lune (Debussy) ~",
 	"Wilhelm Tell Uvertürü Finali", "Şeker Perisi Dansı (Çaykovski)", "Greensleeves", "Sessiz Gece (Silent Night)", "Üsküdar'a Gider İken ~",
@@ -5152,6 +5327,7 @@ local function playEvents(ev, bpm, my, startIdx)
 				if playToken ~= my then return false end
 			end
 			if keys and pressKeys(keys) then
+				if Hub.onNote then pcall(Hub.onNote, keys, dur) end
 				task.wait(math.min((S.pn_hold or 70) / 1000, dur * 0.9))
 				releaseKeys(keys)
 			end
@@ -5195,6 +5371,7 @@ local function runPlayback(my, startName, startIdx)
 				if #backStack > 30 then table.remove(backStack, 1) end
 			end
 			PT.backing = false
+			if Hub.songApply and (lastStarted ~= name or idx <= 1) then Hub.songApply(name) end
 			lastStarted = name
 			addHistory(label)
 		end
@@ -5218,6 +5395,7 @@ local function runPlayback(my, startName, startIdx)
 		elseif mode == "Kuyruk" then
 			queuePos = queuePos + 1
 			local nx = S.queue[queuePos]
+			if (not nx or not SONGIDX[nx]) and S.pn_qloop and #S.queue > 0 then queuePos = 1; nx = S.queue[1] end
 			if not nx or not SONGIDX[nx] then
 				Hub.notify("Kuyruk bitti")
 				break
@@ -5225,6 +5403,8 @@ local function runPlayback(my, startName, startIdx)
 			name = nx
 		elseif mode == "Kategori sırayla" then
 			name = neighbour(name, 1)
+		elseif mode == "Favoriler" then
+			name = Hub.randomFav(name)
 		else
 			name = randomSong(name)
 		end
@@ -5247,6 +5427,7 @@ local function startPlayback(name, idx, qpos)
 	if not VIM then Hub.notify("VirtualInputManager yok: executor gerekli"); return end
 	vimOK = true
 	releaseAll()
+	local wasPlaying = playing
 	playToken = playToken + 1
 	playing = true
 	pState = "play"
@@ -5254,6 +5435,13 @@ local function startPlayback(name, idx, qpos)
 	queuePos = qpos or 0
 	local my = playToken
 	task.spawn(function()
+		local cd = (not wasPlaying and (idx or 1) <= 1 and Hub.cdSecs) and Hub.cdSecs() or 0
+		for i = cd, 1, -1 do
+			if playToken ~= my then return end
+			Hub.notify("Başlıyor: %d", i)
+			task.wait(1)
+		end
+		if playToken ~= my then return end
 		local ok, e = pcall(runPlayback, my, name, idx or 1)
 		if not ok then
 			if playToken == my then stopSong() end
@@ -5344,7 +5532,9 @@ songPick = function(name)
 end
 local function playNext()
 	local name
-	if S.pn_mode == "Karışık" then
+	if S.pn_mode == "Favoriler" then
+		name = Hub.randomFav(S.pn_song)
+	elseif S.pn_mode == "Karışık" then
 		name = randomSong(S.pn_song)
 	elseif S.pn_mode == "Kuyruk" and #S.queue > 0 then
 		queuePos = queuePos % #S.queue + 1
@@ -5655,7 +5845,7 @@ Hub.add { id = "pn_next", cat = "Piano", group = "Oynatma", name = "SONRAKİ PAR
 Hub.add { id = "pn_random", cat = "Piano", group = "Oynatma", name = "RASTGELE PARÇA", kind = "button", onClick = function() songPick(randomSong(S.pn_song)) end }
 
 Hub.add { id = "pn_mode", cat = "Piano", group = "Ayarlar", name = "Çalma modu", kind = "dropdown", default = "Tek",
-	options = { "Tek", "Tekrar", "Kategori sırayla", "Karışık", "Kuyruk" } }
+	options = { "Tek", "Tekrar", "Kategori sırayla", "Karışık", "Kuyruk", "Favoriler" } }
 Hub.add { id = "pn_repeat", cat = "Piano", group = "Ayarlar", name = "Tekrar sayısı (mod: Tekrar)", kind = "dropdown", default = "Sınırsız",
 	options = { "2", "5", "10", "Sınırsız" }, new = V3 }
 Hub.add { id = "pn_speed", cat = "Piano", group = "Ayarlar", name = "Hız", kind = "dropdown", default = "1x",
@@ -5716,6 +5906,348 @@ Hub.add { id = "pn_key", cat = "Piano", group = "Tuşlar", name = "Başlat/Durak
 	onPress = function() if pState == "play" then pauseSong() else playCurrent() end end }
 Hub.add { id = "pn_next_key", cat = "Piano", group = "Tuşlar", name = "Sonraki parça tuşu", kind = "key", default = "Period", onPress = playNext }
 Hub.add { id = "pn_prev_key", cat = "Piano", group = "Tuşlar", name = "Önceki parça tuşu", kind = "key", default = "Comma", onPress = playPrev }
+
+------------------------------------------------------------------ X HUB v1.1: EK OZELLIKLER (calma listeleri, ice/disa aktarma, gorsellestirici, ...)
+Hub.addons = function()
+	local V11 = "v1.1"
+	Hub.S = S
+	local function clip(txt, okmsg)
+		local ok, e = pcall(function()
+			if typeof(setclipboard) ~= "function" then error("setclipboard yok") end
+			setclipboard(txt)
+		end)
+		Hub.notify(ok and okmsg or ("Kopyalanamadı: " .. tostring(e)))
+		return ok
+	end
+	S.playlists = type(S.playlists) == "table" and S.playlists or {}
+	S.songset = type(S.songset) == "table" and S.songset or {}
+
+	-- ===== 1) CALMA LISTELERI =====
+	local PLOPT = { "(liste yok)" }
+	local function plNames()
+		local t = {}
+		for n in pairs(S.playlists) do t[#t + 1] = n end
+		table.sort(t)
+		return t
+	end
+	local function plSync()
+		local t = plNames()
+		for i = #PLOPT, 1, -1 do PLOPT[i] = nil end
+		if #t == 0 then PLOPT[1] = "(liste yok)" else for i, n in ipairs(t) do PLOPT[i] = n end end
+		if not S.playlists[tostring(S.pl_pick)] then Hub.set("pl_pick", PLOPT[1], true) end
+		refreshFeat("pl_pick")
+		refreshFeat("pl_info")
+	end
+	local function plText()
+		local t = plNames()
+		local fav = 0
+		for n in pairs(S.favsong) do if SONGIDX[n] then fav = fav + 1 end end
+		local out = { L("Favori parça: %d", fav) }
+		if #t == 0 then out[#out + 1] = L("Henüz çalma listesi yok. Kuyruğu doldur, bir ad yaz ve 'KUYRUĞU LİSTE OLARAK KAYDET'e bas.") end
+		for _, n in ipairs(t) do out[#out + 1] = "• " .. n .. "  (" .. #S.playlists[n] .. ")" end
+		return table.concat(out, "\n")
+	end
+	local function plName()
+		local n = trim(S.pl_name or "")
+		if n == "" or #n > 30 then Hub.notify("Liste adı 1-30 karakter olmalı"); return nil end
+		return n
+	end
+	local function plSave(n, list)
+		S.playlists[n] = list
+		Hub.save()
+		plSync()
+		Hub.set("pl_pick", n, true)
+		refreshFeat("pl_pick")
+		refreshFeat("pl_info")
+	end
+	local function loadQueue(list)
+		local q = {}
+		for _, v in ipairs(list) do if SONGIDX[v] then q[#q + 1] = v end end
+		S.queue = q
+		Hub.save()
+		refreshFeat("pn_queue")
+		return #q
+	end
+	Hub.add { id = "pl_info", cat = "Piano", group = "Çalma Listeleri", name = "Listelerim", kind = "info", textFn = plText, new = V11 }
+	Hub.add { id = "pl_name", cat = "Piano", group = "Çalma Listeleri", name = "Liste adı", kind = "text", default = "", placeholder = "ör: Çalışırken", new = V11 }
+	Hub.add { id = "pl_save", cat = "Piano", group = "Çalma Listeleri", name = "KUYRUĞU LİSTE OLARAK KAYDET", kind = "button", new = V11,
+		desc = "Kuyruktaki parçaları yukarıdaki adla bir çalma listesi olarak saklar.",
+		onClick = function()
+			local n = plName()
+			if not n then return end
+			if #S.queue == 0 then Hub.notify("Kuyruk boş"); return end
+			local c = {}
+			for i, v in ipairs(S.queue) do c[i] = v end
+			plSave(n, c)
+			Hub.notify("Liste kaydedildi: %s (%d)", n, #c)
+		end }
+	Hub.add { id = "pl_addcur", cat = "Piano", group = "Çalma Listeleri", name = "SEÇİLİ PARÇAYI LİSTEYE EKLE", kind = "button", new = V11,
+		desc = "Şu an seçili parçayı yukarıdaki adlı listeye ekler (liste yoksa oluşturur).",
+		onClick = function()
+			local n = plName()
+			if not n then return end
+			local cur = S.pn_song
+			if not SONGIDX[cur] then Hub.notify("Önce bir parça seç"); return end
+			local list = S.playlists[n] or {}
+			for _, v in ipairs(list) do if v == cur then Hub.notify("Listede zaten var"); return end end
+			list[#list + 1] = cur
+			plSave(n, list)
+			Hub.notify("Listeye eklendi: %s", cur)
+		end }
+	Hub.add { id = "pl_pick", cat = "Piano", group = "Çalma Listeleri", name = "Liste seç", kind = "dropdown", default = "(liste yok)", options = PLOPT, noreset = true, new = V11 }
+	Hub.add { id = "pl_load", cat = "Piano", group = "Çalma Listeleri", name = "LİSTEYİ KUYRUĞA YÜKLE", kind = "button", new = V11,
+		onClick = function()
+			local list = S.playlists[tostring(S.pl_pick)]
+			if not list then Hub.notify("Önce bir liste seç"); return end
+			Hub.notify("Kuyruğa yüklendi (%d)", loadQueue(list))
+		end }
+	Hub.add { id = "pl_play", cat = "Piano", group = "Çalma Listeleri", name = "LİSTEYİ ÇAL", kind = "button", new = V11,
+		onClick = function()
+			local list = S.playlists[tostring(S.pl_pick)]
+			if not list then Hub.notify("Önce bir liste seç"); return end
+			if loadQueue(list) == 0 then Hub.notify("Kuyruk boş"); return end
+			playQueue()
+		end }
+	Hub.add { id = "pl_del", cat = "Piano", group = "Çalma Listeleri", name = "SEÇİLİ LİSTEYİ SİL", kind = "button", new = V11,
+		onClick = function()
+			local n = tostring(S.pl_pick)
+			if not S.playlists[n] then Hub.notify("Önce bir liste seç"); return end
+			S.playlists[n] = nil
+			Hub.save()
+			plSync()
+			Hub.notify("Liste silindi: %s", n)
+		end }
+	Hub.add { id = "pl_fav", cat = "Piano", group = "Çalma Listeleri", name = "FAVORİLERİ KUYRUĞA YÜKLE", kind = "button", new = V11,
+		onClick = function()
+			local n = loadQueue(catSongs(FAVCAT))
+			Hub.notify(n > 0 and "Kuyruğa yüklendi (%d)" or "Favori parça yok", n)
+		end }
+	Hub.add { id = "pl_shuf", cat = "Piano", group = "Çalma Listeleri", name = "KUYRUĞU KARIŞTIR", kind = "button", new = V11,
+		onClick = function()
+			local q = S.queue
+			for i = #q, 2, -1 do
+				local j = math.random(i)
+				q[i], q[j] = q[j], q[i]
+			end
+			Hub.save()
+			refreshFeat("pn_queue")
+			Hub.notify("Kuyruk karıştırıldı")
+		end }
+	Hub.add { id = "pn_qloop", cat = "Piano", group = "Kuyruk", name = "Kuyruk bitince başa dön (döngü)", kind = "toggle", default = false, new = V11,
+		desc = "Çalma modu 'Kuyruk' iken son parçadan sonra ilk parçaya döner." }
+	function Hub.randomFav(excl)
+		local favs = {}
+		for n in pairs(S.favsong) do if SONGIDX[n] and n ~= excl then favs[#favs + 1] = n end end
+		if #favs == 0 then return randomSong(excl) end
+		table.sort(favs)
+		return favs[math.random(#favs)]
+	end
+
+	-- ===== 2) ICE / DISA AKTARMA =====
+	local function addSongRaw(nm, bpm, notes)
+		nm = trim(tostring(nm or ""))
+		notes = (trim(tostring(notes or "")):gsub("%s+", " "))
+		if nm == "" or #nm > 40 then return "bad" end
+		local ev = parse(notes)
+		if #ev == 0 then return "bad" end
+		if SONGIDX[nm] then return "dup" end
+		for _, sg in pairs(SONGIDX) do
+			if sg.notes and sg.notes == notes then return "dup" end
+		end
+		bpm = math.clamp(tonumber(bpm) or 120, 40, 300)
+		table.insert(libCat(MYCAT).songs, { nm, bpm, notes })
+		SONGIDX[nm] = { cat = MYCAT, bpm = bpm, notes = notes, name = nm }
+		table.insert(S.mysongs, { name = nm, bpm = bpm, notes = notes })
+		table.insert(ALLNAMES, nm)
+		infoCache[nm] = nil
+		return "ok"
+	end
+	local function importText(text)
+		text = trim(text or "")
+		if text == "" then Hub.notify("İçe aktarılacak metin boş"); return end
+		local ok, bad, dup, pls = 0, 0, 0, 0
+		local data
+		if text:sub(1, 1) == "{" then
+			local good, d = pcall(function() return HttpService:JSONDecode(text) end)
+			if not good or type(d) ~= "table" then Hub.notify("Geçersiz JSON"); return end
+			data = d
+			for _, m in ipairs(type(d.songs) == "table" and d.songs or {}) do
+				if type(m) == "table" then
+					local r = addSongRaw(m.name, m.bpm, m.notes)
+					if r == "ok" then ok = ok + 1 elseif r == "dup" then dup = dup + 1 else bad = bad + 1 end
+				end
+			end
+			for n, list in pairs(type(d.playlists) == "table" and d.playlists or {}) do
+				if type(n) == "string" and #n <= 30 and type(list) == "table" and not S.playlists[n] then
+					local c = {}
+					for _, v in ipairs(list) do if type(v) == "string" then c[#c + 1] = v end end
+					S.playlists[n] = c
+					pls = pls + 1
+				end
+			end
+		else
+			for line in text:gmatch("[^\r\n]+") do
+				local a, b, c = line:match("^%s*(.-)%s*|%s*(%d+)%s*|%s*(.+)$")
+				if not a then
+					a, c = line:match("^%s*(.-)%s*|%s*(.+)$")
+					b = 120
+				end
+				if a then
+					local r = addSongRaw(a, b, c)
+					if r == "ok" then ok = ok + 1 elseif r == "dup" then dup = dup + 1 else bad = bad + 1 end
+				else
+					bad = bad + 1
+				end
+			end
+		end
+		if data then
+			for _, n in ipairs(type(data.favs) == "table" and data.favs or {}) do
+				if type(n) == "string" and SONGIDX[n] then S.favsong[n] = true end
+			end
+			for n, v in pairs(type(data.songset) == "table" and data.songset or {}) do
+				if type(n) == "string" and type(v) == "table" and not S.songset[n] then
+					S.songset[n] = { sp = tostring(v.sp or "1x"), tr = tonumber(v.tr) or 0 }
+				end
+			end
+		end
+		Hub.libVer = (Hub.libVer or 0) + 1
+		Hub.save()
+		refreshBrowser()
+		plSync()
+		Hub.notify("İçe aktarma: %d eklendi, %d tekrar, %d geçersiz", ok, dup, bad)
+		if pls > 0 then Hub.notify("%d liste eklendi", pls) end
+	end
+	local function exportData()
+		local favs = {}
+		for n in pairs(S.favsong) do favs[#favs + 1] = n end
+		table.sort(favs)
+		local d = { xhub = 1, ver = V11, songs = S.mysongs, playlists = S.playlists, favs = favs, songset = S.songset }
+		local ok, js = pcall(function() return HttpService:JSONEncode(d) end)
+		if not ok then Hub.notify("Dışa aktarılamadı"); return end
+		local wrote = false
+		if canFS then wrote = pcall(writefile, "XHub_Export.json", js) end
+		if not clip(js, wrote and "Panoya kopyalandı + XHub_Export.json yazıldı" or "Panoya kopyalandı") and wrote then
+			Hub.notify("XHub_Export.json yazıldı")
+		end
+	end
+	Hub.add { id = "io_help", cat = "Şarkı Ekle", group = "İçe / Dışa Aktar", name = "Paylaşım", kind = "info", new = V11,
+		textFn = function()
+			return L("Dışa aktar: kendi şarkıların, listelerin, favorilerin ve şarkı başı ayarların JSON olarak panoya ve XHub_Export.json dosyasına gider.\nİçe aktar: JSON'u ya da satırları (Ad|BPM|notalar) aşağıdaki kutuya yapıştır.")
+		end }
+	Hub.add { id = "io_text", cat = "Şarkı Ekle", group = "İçe / Dışa Aktar", name = "İçe aktarılacak metin", kind = "text", default = "", placeholder = "{...}  ya da  Ad|120|C4 D4 E4:2", new = V11 }
+	Hub.add { id = "io_import", cat = "Şarkı Ekle", group = "İçe / Dışa Aktar", name = "METİNDEN İÇE AKTAR", kind = "button", new = V11,
+		onClick = function() importText(S.io_text) end }
+	Hub.add { id = "io_file", cat = "Şarkı Ekle", group = "İçe / Dışa Aktar", name = "DOSYADAN İÇE AKTAR (XHub_Export.json)", kind = "button", new = V11,
+		onClick = function()
+			if not canFS or not isfile("XHub_Export.json") then Hub.notify("XHub_Export.json bulunamadı"); return end
+			importText(readfile("XHub_Export.json"))
+		end }
+	Hub.add { id = "io_export", cat = "Şarkı Ekle", group = "İçe / Dışa Aktar", name = "DIŞA AKTAR (panoya + dosya)", kind = "button", new = V11, onClick = exportData }
+	plSync()
+
+	-- ===== 6) PARCA BASINA HIZ / TRANSPOZE =====
+	Hub.add { id = "pn_songmem", cat = "Piano", group = "Ayarlar", name = "Hız ve transpozeyi parça başına hatırla", kind = "toggle", default = true, new = V11,
+		desc = "Bir parçada hız/transpoze değiştirirsen, o parça bir dahaki sefer aynı ayarla çalar." }
+	local function memSave()
+		if S.pn_songmem == false or S.pn_usecustom then return end
+		local nm = PT.activeName()
+		if not nm or not SONGIDX[nm] then return end
+		S.songset[nm] = { sp = tostring(S.pn_speed or "1x"), tr = tonumber(S.pn_transpose) or 0 }
+		Hub.save()
+	end
+	Hub.Features.pn_speed.onChange = memSave
+	Hub.Features.pn_transpose.onChange = memSave
+	function Hub.songApply(name)
+		if S.pn_songmem == false or S.pn_usecustom then return end
+		local ss = S.songset[name]
+		if type(ss) ~= "table" then return end
+		Hub.set("pn_speed", tostring(ss.sp or "1x"), true)
+		Hub.set("pn_transpose", tonumber(ss.tr) or 0, true)
+		refreshFeat("pn_speed")
+		refreshFeat("pn_transpose")
+	end
+
+	-- ===== 7) GERI SAYIM =====
+	Hub.add { id = "pn_countdown", cat = "Piano", group = "Ayarlar", name = "Başlamadan önce geri sayım", kind = "dropdown", default = "Kapalı",
+		options = { "Kapalı", "3 sn", "5 sn", "10 sn" }, new = V11,
+		desc = "ÇAL'a basınca oyundaki piyanoya geçmek için bekler. Çalma sırasında parça geçişlerinde sayılmaz." }
+	function Hub.cdSecs() return tonumber(tostring(S.pn_countdown or "Kapalı"):match("%d+")) or 0 end
+
+	-- ===== 9) EK TUS: DURDUR =====
+	Hub.add { id = "pn_stop_key", cat = "Piano", group = "Tuşlar", name = "Durdur tuşu", kind = "key", default = "End", onPress = stopSong, new = V11 }
+
+	-- ===== 5) NOTA GORSELLESTIRICI =====
+	local viz = new("Frame", { Name = "Viz", Parent = gui, ZIndex = 12, Visible = false, AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.new(0.5, 0, 1, -76), Size = UDim2.fromOffset(440, 84), BackgroundColor3 = Color3.fromRGB(8, 8, 14),
+		BackgroundTransparency = 0.3, BorderSizePixel = 0, ClipsDescendants = true })
+	corner(viz, 8)
+	stroke(viz, 1, "acc")
+	local vzLast, vzCount = 0, 0
+	function Hub.onNote(keys, dur)
+		if S.vz_on == false or S.perf_mode then return end
+		vzLast = os.clock()
+		local w = math.clamp(gui.AbsoluteSize.X * 0.9, 260, 520)
+		viz.Size = UDim2.fromOffset(w, 84)
+		viz.Visible = true
+		for _, k in ipairs(keys) do
+			if vzCount >= 48 then break end
+			vzCount = vzCount + 1
+			local idx = (KEYS:find(k.ch, 1, true) or 1) - 1
+			local x = (idx + (k.sharp and 1 or 0.5)) / 36
+			local col = k.sharp and Theme.acc:Lerp(Color3.new(1, 1, 1), 0.55) or Theme.acc
+			local f = new("Frame", { Parent = viz, ZIndex = 13, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(x, 0, 0, -30),
+				Size = UDim2.fromOffset(math.max(4, w / 42), math.clamp(math.floor((dur or 0.3) * 60), 10, 40)), BackgroundColor3 = col, BorderSizePixel = 0 })
+			corner(f, 3)
+			tween(f, 0.5, { Position = UDim2.new(x, 0, 1, -16) }, Enum.EasingStyle.Linear)
+			task.delay(0.5, function() if f.Parent then tween(f, 0.3, { BackgroundTransparency = 1 }) end end)
+			task.delay(0.85, function() vzCount = vzCount - 1; f:Destroy() end)
+		end
+	end
+	task.spawn(function()
+		while gui.Parent do
+			task.wait(0.5)
+			if viz.Visible and os.clock() - vzLast > 2.5 then viz.Visible = false end
+		end
+	end)
+	Hub.add { id = "vz_on", cat = "Piano", group = "Görselleştirici", name = "Nota görselleştirici", kind = "toggle", default = true, new = V11,
+		desc = "Çalarken ekranın altında basılan notalar akan çubuklar olarak görünür. Performans modunda kapalıdır.",
+		onChange = function(v) if not v then viz.Visible = false end end }
+
+	-- ===== 10) MOBIL BUYUK DUGMELER =====
+	local bar = new("Frame", { Name = "BigBar", Parent = gui, ZIndex = 14, Visible = false, AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.new(0.5, 0, 1, -10), Size = UDim2.fromOffset(292, 54), BackgroundColor3 = Color3.fromRGB(14, 14, 20),
+		BackgroundTransparency = 0.1, BorderSizePixel = 0 })
+	corner(bar, 12)
+	stroke(bar, 1.5, "acc")
+	new("UIListLayout", { Parent = bar, FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
+		VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 6) })
+	local function mkBtn(txt, fn)
+		local b = new("TextButton", { Parent = bar, ZIndex = 15, Size = UDim2.fromOffset(64, 40), BackgroundColor3 = Color3.fromRGB(34, 34, 44),
+			Text = txt, TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.GothamBold, TextSize = 14, AutoButtonColor = true, BorderSizePixel = 0 })
+		corner(b, 8)
+		b.Activated:Connect(function() Hub.safe("pn_play", fn) end)
+		return b
+	end
+	mkBtn("|<", playPrev)
+	local pp = mkBtn("PLAY", function() if pState == "play" then pauseSong() else playCurrent() end end)
+	mkBtn(">|", playNext)
+	mkBtn("STOP", stopSong)
+	task.spawn(function()
+		while gui.Parent do
+			task.wait(0.4)
+			pp.Text = (pState == "play") and "PAUSE" or "PLAY"
+		end
+	end)
+	local function bigVis()
+		local m = S.ui_bigbtn or "Otomatik"
+		bar.Visible = (m == "Açık") or (m == "Otomatik" and Hub.isMobile())
+	end
+	Hub.add { id = "ui_bigbtn", cat = "Piano", group = "Mobil Düğmeler", name = "Büyük kontrol düğmeleri", kind = "dropdown", default = "Otomatik",
+		options = { "Otomatik", "Açık", "Kapalı" }, new = V11, onChange = bigVis,
+		desc = "Ekranın altında önceki / oynat-duraklat / sonraki / durdur düğmeleri. Otomatik: sadece mobilde görünür." }
+	bigVis()
+end
+Hub.addons()
 
 end
 local orig, rig, mvApply, applyWalk = {}, {}, nil, nil
@@ -6092,6 +6624,7 @@ local function diffText()
 	return table.concat(out, "\n")
 end
 Hub.aboutFn = function() return "X HUB " .. VERSION .. "  -  By ripdeath + XTurkX\n\n"
+	.. L("v1.1: çalma listeleri, içe/dışa aktarma, nota görselleştirici, parça başına hız/transpoze, geri sayım, özel tema, mobil düğmeler, güncelleme kontrolü, hata raporu, 8 yeni tam parça.") .. "\n"
 	.. L("v1.0: yeni ad X Hub; her kategoride 250 şarkı (13.500+ parça, süreleri 1 dakikadan uzun); Popüler sekmesi (Für Elise, Carol of the Bells, Canon, Türk Marşı...); Şarkı Ekle sekmesi (tekrar eklemeyi engeller); 5 dil (TR, EN, ES, PT, ID); PC / Mobil (yatay-dikey) düzen; piyanolu açılış; yeni arka planlar; zorluk etiketleri kaldırıldı; hız/transpoze çalarken değişebilir; 'Tuşa basılı kalma süresi' ayarı; sohbet yazarken tuş basmaz; ragdoll boyun düzeltmesi ve birçok hata düzeltmesi.") .. "\n"
 	.. "v0.7: 2007 şarkı, açılış animasyonu, arka plan desenleri, 19 tema, Ayarlar sekmesi; v0.6: 1407 şarkı; v0.5: 951 şarkı; v0.4: 495 şarkı, yeni menü (üst sekme çubuğu + Ana Sayfa özeti ve akıllı öneriler), açılır seçenek listeleri, "
 	.. "mini çalar: PLAY aç/kapa + KAPAT, dakika/saniye, geri-ileri sarma, hata payı (0-100, insan gibi çalma), balon rengi (kapalı/açık).\n"
@@ -6412,6 +6945,107 @@ do
 			end)
 			Hub.notify(ok and "Ayarlar panoya kopyalandı" or ("Kopyalanamadı: " .. tostring(e)))
 		end }
+
+	-- ===== X HUB v1.1: OZEL TEMA, GUNCELLEME KONTROLU, HATA RAPORU =====
+	Hub.addons2 = function()
+		local V11 = "v1.1"
+		local function trim2(s) return (tostring(s):gsub("^%s+", ""):gsub("%s+$", "")) end
+		local function clip(txt, okmsg)
+			local ok, e = pcall(function()
+				if typeof(setclipboard) ~= "function" then error("setclipboard yok") end
+				setclipboard(txt)
+			end)
+			Hub.notify(ok and okmsg or ("Kopyalanamadı: " .. tostring(e)))
+		end
+		-- ozel tema editoru
+		Hub.add { id = "ui_cinfo", cat = "Ayarlar", group = "Özel Tema", name = "Nasıl kullanılır?", kind = "info", new = V11,
+			textFn = function() return L("Üç rengi #RRGGBB olarak yaz (örn. #FF3366), sonra 'ÖZEL TEMAYI UYGULA'ya bas. Tema listesinde 'Özel' olarak görünür.") end }
+		Hub.add { id = "ui_cacc", cat = "Ayarlar", group = "Özel Tema", name = "Vurgu rengi", kind = "text", default = "#EB2837", placeholder = "#RRGGBB", new = V11 }
+		Hub.add { id = "ui_cbg", cat = "Ayarlar", group = "Özel Tema", name = "Arka plan rengi", kind = "text", default = "#0A0A0E", placeholder = "#RRGGBB", new = V11 }
+		Hub.add { id = "ui_ctext", cat = "Ayarlar", group = "Özel Tema", name = "Yazı rengi", kind = "text", default = "#F0F0F5", placeholder = "#RRGGBB", new = V11 }
+		Hub.add { id = "ui_capply", cat = "Ayarlar", group = "Özel Tema", name = "ÖZEL TEMAYI UYGULA", kind = "button", new = V11,
+			onClick = function()
+				for _, id in ipairs({ "ui_cacc", "ui_cbg", "ui_ctext" }) do
+					if not Hub.hex(S[id], nil) then Hub.notify("Geçersiz renk (örnek: #FF3366)"); return end
+				end
+				if S.ui_theme == "Özel" then applyTheme() else Hub.set("ui_theme", "Özel") end
+				Hub.notify("Özel tema uygulandı")
+			end }
+
+		-- guncelleme kontrolu
+		local RAW = "https://raw.githubusercontent.com/XTurkX-01/musicplayer.lua/main/"
+		local function fetch(url)
+			local body
+			pcall(function() body = game:HttpGet(url, true) end)
+			if not body then
+				pcall(function()
+					local rq = request or http_request or (syn and syn.request)
+					local r = rq({ Url = url, Method = "GET" })
+					body = r and r.Body
+				end)
+			end
+			return body
+		end
+		local function newer(a, b)
+			local pa, pb = {}, {}
+			for n in tostring(a):gmatch("%d+") do pa[#pa + 1] = tonumber(n) end
+			for n in tostring(b):gmatch("%d+") do pb[#pb + 1] = tonumber(n) end
+			for i = 1, 3 do
+				local x, y = pa[i] or 0, pb[i] or 0
+				if x ~= y then return x > y end
+			end
+			return false
+		end
+		local cur = (tostring(VERSION):gsub("^v", ""))
+		local function checkUpd(manual)
+			task.spawn(function()
+				local body = fetch(RAW .. "version.txt?t=" .. os.time())
+				local rv = body and trim2(body):match("^v?(%d+%.%d+%.?%d*)")
+				if not rv then
+					Hub.updInfo = "fail"
+					if manual then Hub.notify("Güncelleme kontrol edilemedi") end
+				elseif newer(rv, cur) then
+					Hub.updInfo = rv
+					Hub.notify("Yeni sürüm var: v%s (Ayarlar > Güncelleme)", rv)
+				else
+					Hub.updInfo = "ok"
+					if manual then Hub.notify("Güncelsin (v%s)", cur) end
+				end
+				refreshFeat("upd_info")
+			end)
+		end
+		Hub.add { id = "upd_info", cat = "Ayarlar", group = "Güncelleme", name = "Sürüm durumu", kind = "info", new = V11,
+			textFn = function()
+				local u = Hub.updInfo
+				local s
+				if u == nil then s = L("Henüz kontrol edilmedi.")
+				elseif u == "fail" then s = L("Kontrol edilemedi (internet ya da executor desteği yok).")
+				elseif u == "ok" then s = L("Güncelsin.")
+				else s = L("Yeni sürüm var: v%s", u) end
+				return L("Yüklü sürüm: v%s", cur) .. "\n" .. s
+			end }
+		Hub.add { id = "upd_check", cat = "Ayarlar", group = "Güncelleme", name = "GÜNCELLEMEYİ KONTROL ET", kind = "button", new = V11, onClick = function() checkUpd(true) end }
+		Hub.add { id = "upd_copy", cat = "Ayarlar", group = "Güncelleme", name = "YÜKLEME KOMUTUNU KOPYALA", kind = "button", new = V11,
+			desc = "En son sürümü yükleyen satırı panoya kopyalar; executor'a yapıştırıp çalıştır.",
+			onClick = function() clip('loadstring(game:HttpGet("' .. RAW .. 'ScriptHub_v07.lua"))()', "Komut panoya kopyalandı") end }
+		Hub.add { id = "upd_auto", cat = "Ayarlar", group = "Güncelleme", name = "Açılışta sürümü kontrol et", kind = "toggle", default = true, new = V11,
+			desc = "Menü açılırken GitHub'daki sürüm numarasına bakar; yenisi varsa bildirir. Kendiliğinden yükleme yapmaz." }
+		if S.upd_auto ~= false then task.delay(6, function() checkUpd(false) end) end
+
+		-- hata raporu
+		Hub.add { id = "sys_errcopy", cat = "Ayarlar", group = "Hata Kaydı", name = "HATA RAPORUNU KOPYALA", kind = "button", new = V11,
+			desc = "Sürüm, cihaz, executor ve hata kaydını tek metin olarak panoya kopyalar; geliştiriciye gönderebilirsin.",
+			onClick = function()
+				local ex = "?"
+				pcall(function() if identifyexecutor then ex = tostring((identifyexecutor())) end end)
+				local lines = { "X Hub " .. tostring(VERSION), "executor: " .. ex,
+					"device: " .. (Hub.isMobile() and "mobile" or "pc") .. "  lang: " .. tostring(Hub.lang) .. "  view: " .. tostring(math.floor(gui.AbsoluteSize.X)) .. "x" .. tostring(math.floor(gui.AbsoluteSize.Y)),
+					"errors: " .. #Hub.Errors }
+				for _, e in ipairs(Hub.Errors) do lines[#lines + 1] = "[" .. e.t .. "] " .. e.id .. ": " .. e.msg end
+				clip(table.concat(lines, "\n"), "Rapor panoya kopyalandı")
+			end }
+	end
+	Hub.addons2()
 
 	connect(UIS.InputBegan, function(i)
 		if S.ui_esc and isOpen and i.KeyCode == Enum.KeyCode.Escape then setOpen(false) end
