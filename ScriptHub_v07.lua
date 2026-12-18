@@ -40,7 +40,7 @@ local function connect(sig, fn)
 	return c
 end
 
-local VERSION = "v1.1"
+local VERSION = "v1.2"
 local FILE = "XHub_v1.json"
 local OLDFILE = "ScriptHub_v1.json"
 local canFS = typeof(writefile) == "function" and typeof(readfile) == "function" and typeof(isfile) == "function"
@@ -776,6 +776,38 @@ T("İçe aktarma: %d eklendi, %d tekrar, %d geçersiz", "Import: %d added, %d du
 T("İçe aktarılacak metin", "Text to import", "Texto a importar", "Texto a importar", "Teks untuk diimpor")
 T("İçe aktarılacak metin boş", "The text to import is empty", "El texto a importar está vacío", "O texto a importar está vazio", "Teks yang diimpor kosong")
 T("Şu an seçili parçayı yukarıdaki adlı listeye ekler (liste yoksa oluşturur).", "Adds the currently selected song to the list named above (creates it if missing).", "Añade la pieza elegida a la lista de arriba (la crea si no existe).", "Adiciona a peça selecionada à lista acima (cria se não existir).", "Menambahkan lagu terpilih ke daftar bernama di atas (membuat jika belum ada).")
+T("Türk & Doğu Ezgileri", "Turkish & Eastern Melodies", "Melodías turcas y orientales", "Melodias turcas e orientais", "Melodi Turki & Timur")
+T("Romantik & Opera", "Romantic & Opera", "Romántica y ópera", "Romântica e ópera", "Romantis & Opera")
+T("Oyun & Retro", "Games & Retro", "Juegos y retro", "Jogos e retrô", "Game & Retro")
+T("Anime & Epik", "Anime & Epic", "Anime y épica", "Anime e épico", "Anime & Epik")
+T("Lo-fi & Odak", "Lo-fi & Focus", "Lo-fi y concentración", "Lo-fi e foco", "Lo-fi & Fokus")
+T("Caz & Blues", "Jazz & Blues", "Jazz y blues", "Jazz e blues", "Jazz & Blues")
+T("Pop & Balad", "Pop & Ballad", "Pop y balada", "Pop e balada", "Pop & Balada")
+T("Rock & Spor", "Rock & Sports", "Rock y deporte", "Rock e esporte", "Rock & Olahraga")
+T("EDM & Şehir", "EDM & City", "EDM y ciudad", "EDM e cidade", "EDM & Kota")
+T("Hip-Hop & Eğlence", "Hip-Hop & Fun", "Hip-Hop y diversión", "Hip-Hop e diversão", "Hip-Hop & Hiburan")
+T("Ambient & Uyku", "Ambient & Sleep", "Ambient y sueño", "Ambient e sono", "Ambient & Tidur")
+T("Gizem & Korku", "Mystery & Horror", "Misterio y terror", "Mistério e terror", "Misteri & Horor")
+T("Tatil & Sabah", "Holiday & Morning", "Vacaciones y mañana", "Férias e manhã", "Liburan & Pagi")
+T("İlahi", "Hymn", "Himno", "Hino", "Himne")
+T("Türk", "Turkish", "Turco", "Turco", "Turki")
+T("Anime", "Anime", "Anime", "Anime", "Anime")
+T("Lo-fi", "Lo-fi", "Lo-fi", "Lo-fi", "Lo-fi")
+T("Caz", "Jazz", "Jazz", "Jazz", "Jazz")
+T("Pop", "Pop", "Pop", "Pop", "Pop")
+T("Rock", "Rock", "Rock", "Rock", "Rock")
+T("EDM", "EDM", "EDM", "EDM", "EDM")
+T("Hip-Hop", "Hip-Hop", "Hip-Hop", "Hip-Hop", "Hip-Hop")
+T("Ambient", "Ambient", "Ambient", "Ambient", "Ambient")
+T("Aurora", "Aurora", "Aurora", "Aurora", "Aurora")
+T("Kuzey", "Northern", "Norte", "Norte", "Utara")
+T("Gül Kurusu", "Dusty Rose", "Rosa antiguo", "Rosa antigo", "Mawar Pudar")
+T("Obsidyen", "Obsidian", "Obsidiana", "Obsidiana", "Obsidian")
+T("Kahve", "Coffee", "Café", "Café", "Kopi")
+T("Alt oynatma çubuğu", "Bottom player bar", "Barra de reproducción inferior", "Barra de reprodução inferior", "Bilah pemutar bawah")
+T("Alt Oynatma Çubuğu", "Bottom Player Bar", "Barra de reproducción inferior", "Barra de reprodução inferior", "Bilah Pemutar Bawah")
+T("Şarkı açılınca ekranın altında kaydırılabilir oynatma çubuğu gelir (X ile kapatılır, yeni şarkıda tekrar gelir). Açık: hep görünür, Kapalı: hiç görünmez.", "When a song starts, a draggable player bar appears at the bottom (close with X; it returns on the next song). On: always visible, Off: never shown.", "Al iniciar una pieza aparece abajo una barra de reproducción deslizable (se cierra con X; vuelve en la siguiente). Abierto: siempre visible, Cerrado: nunca.", "Ao iniciar uma peça aparece embaixo uma barra de reprodução deslizável (fecha com X; volta na próxima). Aberto: sempre visível, Fechado: nunca.", "Saat lagu dimulai, bilah pemutar yang bisa digeser muncul di bawah (tutup dengan X; muncul lagi di lagu berikutnya). Buka: selalu terlihat, Tutup: tidak pernah.")
+T("v1.2: yeni modern menü (cam efekti, Aurora arka plan, yeni temalar), büyük açılış, kaydırılabilir alt oynatma çubuğu, 18 kategori × 1000 şarkı (18.000), daha müzikal besteci.", "v1.2: new modern menu (glass effect, Aurora background, new themes), bigger intro, draggable bottom player bar, 18 categories × 1000 songs (18,000), more musical composer.", "v1.2: nuevo menú moderno (efecto cristal, fondo Aurora, temas nuevos), inicio más grande, barra inferior deslizable, 18 categorías × 1000 canciones (18.000), compositor más musical.", "v1.2: novo menu moderno (efeito vidro, fundo Aurora, novos temas), abertura maior, barra inferior deslizável, 18 categorias × 1000 músicas (18.000), compositor mais musical.", "v1.2: menu modern baru (efek kaca, latar Aurora, tema baru), pembuka lebih besar, bilah pemutar bawah yang bisa digeser, 18 kategori × 1000 lagu (18.000), komposer lebih musikal.")
 T("İnsanların en çok aradığı parçaların tam piyano hali: Für Elise, Carol of the Bells, Canon, Türk Marşı ve daha fazlası.", "The full piano versions of what people search for most: Für Elise, Carol of the Bells, Canon, Turkish March and more.")
 T("Kapalıyken piano çalmaz. ÇAL'a basmak da bunu otomatik açar.", "When off, the piano does not play. Pressing PLAY also turns it on automatically.")
 T("Seçili parçayı çalar. Duraklatılmışsa kaldığı notadan devam eder. Auto Piano kapalıysa kendisi açar.", "Plays the selected piece. If paused, resumes from where it stopped. Turns Auto Piano on if it is off.")
@@ -910,7 +942,7 @@ local BASEACC = {
 	["Buz"] = Color3.fromRGB(140, 200, 255), ["Neon Lime"] = Color3.fromRGB(170, 255, 50),
 }
 local THEMENAMES = { "Kırmızı", "Mavi", "Yeşil", "Mor", "Turuncu", "Pembe", "Camgöbeği", "Altın", "Mint", "Lav", "Buz", "Neon Lime",
-	"Karanlık", "Açık", "Gece Yarısı", "Okyanus", "Gün Batımı", "Orman", "Siber", "Özel" }
+	"Karanlık", "Açık", "Gece Yarısı", "Okyanus", "Gün Batımı", "Orman", "Siber", "Aurora", "Kuzey", "Gül Kurusu", "Obsidyen", "Kahve", "Özel" }
 local ORBRED = Color3.fromRGB(235, 40, 55)
 -- vurgu rengi parlakligi (S.ui_bright: 0.5 koyu ... 1.5 parlak)
 local function adjAcc(c)
@@ -952,6 +984,21 @@ local function buildTheme(name)
 	elseif name == "Siber" then
 		return { acc = adjAcc(Color3.fromRGB(255, 0, 170)), bg = Color3.fromRGB(8, 6, 22), bg2 = Color3.fromRGB(18, 12, 44), bgAcc = Color3.fromRGB(0, 70, 90),
 			line = Color3.fromRGB(60, 30, 100), text = Color3.fromRGB(240, 235, 255), sub = Color3.fromRGB(0, 220, 230) }
+	elseif name == "Aurora" then
+		return { acc = adjAcc(Color3.fromRGB(80, 225, 205)), bg = Color3.fromRGB(6, 12, 22), bg2 = Color3.fromRGB(12, 26, 42), bgAcc = Color3.fromRGB(34, 20, 78),
+			line = Color3.fromRGB(36, 74, 104), text = Color3.fromRGB(230, 248, 250), sub = Color3.fromRGB(130, 190, 205) }
+	elseif name == "Kuzey" then
+		return { acc = adjAcc(Color3.fromRGB(130, 160, 255)), bg = Color3.fromRGB(10, 14, 30), bg2 = Color3.fromRGB(20, 28, 56), bgAcc = Color3.fromRGB(52, 40, 112),
+			line = Color3.fromRGB(60, 72, 124), text = Color3.fromRGB(234, 238, 255), sub = Color3.fromRGB(150, 162, 208) }
+	elseif name == "Gül Kurusu" then
+		return { acc = adjAcc(Color3.fromRGB(232, 120, 150)), bg = Color3.fromRGB(24, 12, 18), bg2 = Color3.fromRGB(40, 20, 30), bgAcc = Color3.fromRGB(86, 34, 58),
+			line = Color3.fromRGB(98, 52, 68), text = Color3.fromRGB(255, 238, 242), sub = Color3.fromRGB(205, 152, 168) }
+	elseif name == "Obsidyen" then
+		return { acc = adjAcc(Color3.fromRGB(255, 196, 60)), bg = Color3.fromRGB(8, 8, 8), bg2 = Color3.fromRGB(18, 18, 18), bgAcc = Color3.fromRGB(42, 33, 12),
+			line = Color3.fromRGB(52, 52, 52), text = Color3.fromRGB(245, 245, 240), sub = Color3.fromRGB(152, 152, 142) }
+	elseif name == "Kahve" then
+		return { acc = adjAcc(Color3.fromRGB(214, 150, 90)), bg = Color3.fromRGB(20, 14, 10), bg2 = Color3.fromRGB(36, 26, 18), bgAcc = Color3.fromRGB(72, 46, 28),
+			line = Color3.fromRGB(82, 62, 46), text = Color3.fromRGB(250, 240, 228), sub = Color3.fromRGB(192, 162, 132) }
 	elseif name == "Açık" then
 		return { acc = adjAcc(ORBRED), bg = Color3.fromRGB(236, 238, 244), bg2 = Color3.fromRGB(250, 251, 254), bgAcc = Color3.fromRGB(214, 220, 234),
 			line = Color3.fromRGB(110, 118, 140), text = Color3.fromRGB(25, 25, 35), sub = Color3.fromRGB(90, 95, 110) }
@@ -1127,12 +1174,15 @@ local main = new("Frame", { Name = "Main", Parent = gui, AnchorPoint = Vector2.n
 	Size = UDim2.fromOffset(720, 440), BorderSizePixel = 0, ClipsDescendants = true, Visible = false, ZIndex = 10 })
 bind(main, "BackgroundColor3", "bg")
 local uiscale = new("UIScale", { Parent = main })
-corner(main, 14)
+corner(main, 20)
 local mainStroke = stroke(main, 2, "acc")
+Hub.strokeGrad = new("UIGradient", { Parent = mainStroke, Rotation = 0 })
 
 local bgGrad = new("Frame", { Name = "BG", Parent = main, Size = UDim2.fromScale(1, 1), BorderSizePixel = 0, BackgroundColor3 = Color3.new(1, 1, 1), ZIndex = 1 })
 local grad = new("UIGradient", { Parent = bgGrad, Rotation = 35 })
 local function refreshGradient()
+	Hub.strokeGrad.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, Theme.acc), ColorSequenceKeypoint.new(0.5, Theme.acc:Lerp(Color3.new(1, 1, 1), 0.55)), ColorSequenceKeypoint.new(1, Theme.acc) })
 	grad.Color = ColorSequence.new({
 		ColorSequenceKeypoint.new(0, Theme.bg), ColorSequenceKeypoint.new(0.55, Theme.bg2), ColorSequenceKeypoint.new(1, Theme.bgAcc),
 	})
@@ -1144,11 +1194,18 @@ local function makeGlow(size, z)
 	corner(g, size)
 	return g
 end
-local glow1, glow2 = makeGlow(260, 2), makeGlow(180, 2)
+local glow1, glow2 = makeGlow(300, 2), makeGlow(220, 2)
+do -- cam parlamasi: ustte hafif beyaz yansima, altta koyulasma
+	local sheen = new("Frame", { Parent = main, Size = UDim2.fromScale(1, 0.45), BorderSizePixel = 0, BackgroundColor3 = Color3.new(1, 1, 1), ZIndex = 2 })
+	new("UIGradient", { Parent = sheen, Rotation = 90, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.93), NumberSequenceKeypoint.new(1, 1) }) })
+	local shade = new("Frame", { Parent = main, AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromScale(0, 1), Size = UDim2.fromScale(1, 0.3), BorderSizePixel = 0,
+		BackgroundColor3 = Color3.new(0, 0, 0), ZIndex = 2 })
+	new("UIGradient", { Parent = shade, Rotation = 90, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(1, 0.82) }) })
+end
 
 local header = new("Frame", { Parent = main, BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 44), ZIndex = 5 })
 local title = new("TextLabel", { Parent = header, BackgroundTransparency = 1, Position = UDim2.fromOffset(14, 0), Size = UDim2.new(0, 200, 1, 0),
-	Font = Enum.Font.GothamBlack, TextSize = 20, TextXAlignment = Enum.TextXAlignment.Left, Text = "X HUB" })
+	Font = Enum.Font.GothamBlack, TextSize = 23, TextXAlignment = Enum.TextXAlignment.Left, Text = "X HUB" })
 bind(title, "TextColor3", "text")
 title.Position = UDim2.fromOffset(14, 2)
 title.Size = UDim2.new(0, 120, 0, 24)
@@ -1175,6 +1232,7 @@ local sidebar = new("ScrollingFrame", { Parent = main, Position = UDim2.fromOffs
 new("UIListLayout", { Parent = sidebar, FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder, VerticalAlignment = Enum.VerticalAlignment.Center })
 local headLine = new("Frame", { Parent = main, Position = UDim2.fromOffset(0, 44), Size = UDim2.new(1, 0, 0, 2), BorderSizePixel = 0, ZIndex = 6 })
 bind(headLine, "BackgroundColor3", "acc")
+new("UIGradient", { Parent = headLine, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.15, 0.1), NumberSequenceKeypoint.new(0.85, 0.1), NumberSequenceKeypoint.new(1, 1) }) })
 local content = new("ScrollingFrame", { Parent = main, Position = UDim2.fromOffset(8, 120), Size = UDim2.new(1, -16, 1, -128), BackgroundTransparency = 1,
 	BorderSizePixel = 0, ScrollBarThickness = 4, CanvasSize = UDim2.new(0, 0, 0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y, ZIndex = 5 })
 bind(content, "ScrollBarImageColor3", "acc")
@@ -3384,15 +3442,20 @@ addSongs("Efsane Boss Savaşı (Orijinal)", {
 do
 	local XGEN = {}
 	Hub.gen = XGEN
-	local PER_CAT = 250
+	local PER_CAT = 1000
 	local ADJ = { "Mavi", "Kızıl", "Altın", "Gümüş", "Sessiz", "Parlak", "Derin", "Uzak", "Gizli", "Serin", "Sıcak", "Yorgun", "Neşeli", "Hüzünlü",
 		"Cesur", "Kayıp", "Eski", "Yeni", "Mor", "Yeşil", "Beyaz", "Kara", "Pembe", "Turuncu", "Hızlı", "Yavaş", "Büyülü", "Özgür", "Sonsuz", "Küçük",
-		"Büyük", "İnce", "Tatlı", "Vahşi", "Sakin", "Coşkulu", "Kristal", "Bulutlu", "Yıldızlı", "Rüzgârlı" }
+		"Büyük", "İnce", "Tatlı", "Vahşi", "Sakin", "Coşkulu", "Kristal", "Bulutlu", "Yıldızlı", "Rüzgârlı",
+		"Gümüşi", "Karlı", "Ateşli", "Puslu", "Narin", "Görkemli", "Titrek", "Gizemli", "Ilık", "Zarif", "Karanlık", "Aydınlık", "Dalgın", "Şen", "Ağır",
+		"Hafif", "Gökkuşağı", "Cesur Kalpli", "Yalnız", "Ebedi" }
 	local NOUN = { "Nehir", "Yıldız", "Orman", "Şehir", "Deniz", "Dağ", "Bulut", "Yağmur", "Rüzgâr", "Gece", "Sabah", "Akşam", "Yol", "Köprü", "Liman",
 		"Ada", "Vadi", "Göl", "Ateş", "Buz", "Kar", "Güneş", "Ay", "Kule", "Bahçe", "Sokak", "Pencere", "Fener", "Kuş", "Kelebek", "Kaplan", "Ejder",
 		"Robot", "Gemi", "Tren", "Rüya", "Anı", "Sahil", "Kanyon", "Meydan", "Işık", "Gölge", "Yankı", "Dalga", "Kıvılcım", "Çöl", "Yaprak", "Çiçek",
-		"Saray", "Pusula" }
-	local TAIL = { "Dansı", "Masalı", "Şarkısı", "Ezgisi", "Yolculuğu", "Rüyası", "Ritmi", "Sırrı", "Zamanı", "Senfonisi", "Hikâyesi", "Valsi" }
+		"Saray", "Pusula",
+		"Kale", "Mağara", "Gezegen", "Okyanus", "Tepe", "Çınar", "Martı", "Kartal", "Kurt", "Sis", "Şimşek", "Fırtına", "Hilal", "Zirve", "Orman Yolu",
+		"Han", "Çeşme", "Kervan", "Şato", "Gökyüzü", "Mercan", "Balon", "Meşale", "Ayna", "Kapı", "Saat", "Harita", "Defter", "Gemi Feneri" }
+	local TAIL = { "Dansı", "Masalı", "Şarkısı", "Ezgisi", "Yolculuğu", "Rüyası", "Ritmi", "Sırrı", "Zamanı", "Senfonisi", "Hikâyesi", "Valsi",
+		"Türküsü", "Marşı", "Uvertürü", "Gecesi" }
 
 	local SCALE = {
 		maj = { 0, 2, 4, 5, 7, 9, 11 }, min = { 0, 2, 3, 5, 7, 8, 10 }, harm = { 0, 2, 3, 5, 7, 8, 11 },
@@ -3407,13 +3470,13 @@ do
 		{ { "Uyku", "Ambient" }, { 56, 76 }, "maj", 4, "arp", 1 },
 		{ { "Lo-fi", "Kafe", "Yağmur", "Sakin", "Çalışma" }, { 68, 88 }, "dor", 4, "block", 2 },
 		{ { "Vals", "Opera", "Romantik" }, { 96, 150 }, "maj", 3, "waltz", 2 },
-		{ { "Rock", "Metal", "Boss", "Spor" }, { 128, 168 }, "min", 4, "drive", 3 },
+		{ { "Rock", "Metal", "Boss", "Spor", "Oyun", "Retro", "Anime", "Epik" }, { 128, 168 }, "min", 4, "drive", 3 },
 		{ { "EDM", "Synth", "Festival", "Neon", "Şehir", "Gece Sürüşü", "Uzay" }, { 112, 132 }, "min", 4, "drive", 3 },
 		{ { "Doğu", "Türk" }, { 92, 132 }, "phry", 4, "drive", 3 },
 		{ { "Blues", "Caz", "Hip-Hop" }, { 80, 112 }, "dor", 4, "block", 2 },
 		{ { "Korku", "Gizem", "Dram" }, { 66, 96 }, "harm", 4, "arp", 2 },
 		{ { "Klasik", "Alıştırma" }, { 84, 126 }, "harm", 4, "alberti", 3 },
-		{ { "Çocuk", "Noel", "Tatil", "Sabah", "Meme" }, { 100, 132 }, "maj", 4, "block", 2 },
+		{ { "Çocuk", "Noel", "Tatil", "Sabah", "Meme", "Pop" }, { 100, 132 }, "maj", 4, "block", 2 },
 		{ { "Marş", "İlahi" }, { 90, 118 }, "maj", 4, "block", 2 },
 		{ { "Folk", "Reggae", "Latin", "Dünya" }, { 96, 128 }, "mixo", 4, "waltzish", 2 },
 		{ {}, { 92, 124 }, "min", 4, "arp", 2 },
@@ -3454,10 +3517,14 @@ do
 		local function midiOf(deg, base) -- olcek derecesi -> midi
 			return base + key + scale[deg % 7 + 1] + 12 * math.floor(deg / 7)
 		end
-		local function bar(chord, deg, rh)
+		local function bar(chord, deg, rh, memo, replay)
 			local at, mel, bass = 0, {}, {}
+			local mi = 0
 			for _, d in ipairs(rh) do
-				if at == 0 or (at % 2 == 0 and r(3) > 1) then
+				mi = mi + 1
+				if replay then
+					deg = math.max(-2, math.min(10, chord + (replay[mi] or 0)))
+				elseif at == 0 or (at % 2 == 0 and r(3) > 1) then
 					local tone = chord + ({ 0, 2, 4, 7 })[r(4)]
 					while tone - deg > 4 do tone = tone - 7 end
 					while deg - tone > 4 do tone = tone + 7 end
@@ -3466,6 +3533,7 @@ do
 					deg = deg + ({ -2, -1, -1, 1, 1, 2 })[r(6)]
 				end
 				if deg > 10 then deg = deg - 2 elseif deg < -2 then deg = deg + 2 end
+				if memo then memo[mi] = deg - chord end
 				mel[at] = midiOf(deg, 60)
 				at = at + d
 			end
@@ -3509,19 +3577,24 @@ do
 			end
 			return table.concat(out, " "), deg
 		end
-		local function section(prog)
-			local deg = prog[1] + ({ 0, 2, 4, 7 })[r(4)]
-			local bars, first = {}, rhythms[r(#rhythms)]
-			for i = 1, 4 do
-				local rh = (i % 2 == 1) and first or rhythms[r(#rhythms)]
-				bars[i], deg = bar(prog[i], deg, rh)
-			end
-			return table.concat(bars, " ")
+		local function section(prog, endKind, lift)
+			local deg = prog[1] + ({ 0, 2, 4, 7 })[r(4)] + (lift or 0)
+			local first, second, third = rhythms[r(#rhythms)], rhythms[r(#rhythms)], rhythms[r(#rhythms)]
+			local m1, m2, b = {}, {}, {}
+			b[1], deg = bar(prog[1], deg, first, m1)
+			b[2], deg = bar(prog[2], deg, second, m2)
+			b[3], deg = bar(prog[3], deg, first, nil, m1) -- motif, yeni akorda tasinmis hali
+			b[4], deg = bar(prog[4], deg, second, nil, m2)
+			b[5], deg = bar(prog[1], deg, third)
+			b[6], deg = bar(prog[2], deg, rhythms[r(#rhythms)])
+			b[7], deg = bar(endKind == "half" and 3 or 4, deg, rhythms[r(#rhythms)])
+			b[8], deg = bar(endKind == "half" and 4 or 0, deg, { meter }, nil, { 0 }) -- uzun karar sesi
+			return table.concat(b, " ", 1, 4), table.concat(b, " ", 5, 8)
 		end
-		local A = section(family[r(#family)])
-		local B = section(family[r(#family)])
-		local C = section(family[r(#family)])
-		local form = { A, A, B, A, C, B, A, B }
+		local A1, A2 = section(family[r(#family)], "full", 0)
+		local B1, B2 = section(family[r(#family)], "half", 3)
+		local C1, C2 = section(family[r(#family)], "full", -1)
+		local form = { A1, A2, A1, A2, B1, B2, A1, A2, C1, C2, B1, B2 }
 		local out = {}
 		for i = 1, sg.blocks - 1 do out[#out + 1] = form[(i - 1) % #form + 1] end
 		-- kapanis: 3 olcu + uzun karar sesi
@@ -3533,6 +3606,47 @@ do
 		out[#out + 1] = table.concat(tail, " ")
 		out[#out + 1] = string.format("%s4+%s2+%s3:%d", NAMES[key + 1], NAMES[key + 1], NAMES[(key + 7) % 12 + 1], meter)
 		return table.concat(out, " ")
+	end
+
+	local MERGE = {
+		{ "Çocuk & Ninniler", { "Çocuk & Ninniler", "Çocuk & Neşe (Orijinal)" } },
+		{ "Noel & Kış", { "Noel & Kış", "Kış & Sıcak Ev (Orijinal)" } },
+		{ "İlahi & Marşlar", { "İlahi & Marşlar", "Marş & Fanfar (Orijinal)" } },
+		{ "Dünya Halk Şarkıları", { "Dünya Halk Şarkıları", "Amerikan Folk & Western", "Folk & Country (Orijinal)", "Reggae & Tropikal (Orijinal)", "Latin & Salsa Tarzı (Orijinal)" } },
+		{ "Türk & Doğu Ezgileri", { "Türk Halk & Mehter", "Doğu & Akdeniz Tarzı (Orijinal)", "Festival & Halay (Orijinal)" } },
+		{ "Klasik & Barok", { "Klasik & Barok", "Vals & Klasik Tarzı (Orijinal)", "Alıştırma & Gamlar" } },
+		{ "Romantik & Opera", { "Romantik & İzlenimci", "Opera & Bale", "Romantik Akşam (Orijinal)", "Dans, Vals & Marş" } },
+		{ "Oyun & Retro", { "Oyun Müziği (Orijinal)", "Retro & 8-bit (Orijinal)", "Oyun & 8-bit (Orijinal 2)", "Efsane Boss Savaşı (Orijinal)" } },
+		{ "Anime & Epik", { "Anime & Epik (Orijinal)", "Epik & Sinematik (Orijinal)", "Macera & Keşif (Orijinal)" } },
+		{ "Lo-fi & Odak", { "Lo-fi & Sakin (Orijinal)", "Kafe & Kitap (Orijinal)", "Çalışma & Odak (Orijinal)", "Yağmur & Pencere (Orijinal)" } },
+		{ "Caz & Blues", { "Blues, Caz & Dünya (Orijinal)", "Caz & Bossa (Orijinal)", "Blues & Soul (Orijinal)" } },
+		{ "Pop & Balad", { "Pop & Dans (Orijinal)", "Şarkı & Pop Balad (Orijinal)", "Synthpop & 80ler (Orijinal)" } },
+		{ "Rock & Spor", { "Rock & Metal (Orijinal)", "Spor & Motivasyon (Orijinal)" } },
+		{ "EDM & Şehir", { "EDM & Synthwave (Orijinal)", "Gece Sürüşü (Orijinal)", "Şehir Işıkları (Orijinal)", "Uzay & Gelecek (Orijinal)" } },
+		{ "Hip-Hop & Eğlence", { "Hip-Hop & Trap Tarzı (Orijinal)", "Meme & Komik" } },
+		{ "Ambient & Uyku", { "Ambient & Uyku (Orijinal)" } },
+		{ "Gizem & Korku", { "Gece & Gizem (Orijinal)", "Korku & Gerilim (Orijinal)", "Dram & Hüzün (Orijinal)", "Fantastik Orman (Orijinal)" } },
+		{ "Tatil & Sabah", { "Tatil & Yaz (Orijinal)", "Sabah Enerjisi (Orijinal)", "Tren Yolculuğu (Orijinal)" } },
+	}
+	-- 54 kategoriyi 18'e indirir (parcalar korunur)
+	function XGEN.merge(lib)
+		local byName = {}
+		for _, c in ipairs(lib) do byName[c.cat] = c end
+		local out, taken = {}, {}
+		for _, m in ipairs(MERGE) do
+			local nc = { cat = m[1], songs = {} }
+			for _, old in ipairs(m[2]) do
+				local c = byName[old]
+				if c then
+					taken[old] = true
+					for _, s in ipairs(c.songs) do nc.songs[#nc.songs + 1] = s end
+				end
+			end
+			out[#out + 1] = nc
+		end
+		for _, c in ipairs(lib) do if not taken[c.cat] then out[#out + 1] = c end end
+		for i = #lib, 1, -1 do lib[i] = nil end
+		for i, c in ipairs(out) do lib[i] = c end
 	end
 
 	local cache, order = {}, {}
@@ -3548,7 +3662,7 @@ do
 	end
 	function XGEN.seconds(sg) return sg.blocks * 4 * sg.meter * 60 / sg.bpm end
 
-	-- SONGLIB'deki her kategoriyi 250'ye tamamlar. used: mevcut adlar
+	-- SONGLIB'deki her kategoriyi PER_CAT'e tamamlar. used: mevcut adlar
 	function XGEN.fill(lib, used, skip)
 		local total = #ADJ * #NOUN * #TAIL
 		local g = 0
@@ -3660,7 +3774,7 @@ do
 	local m1 = "D5+D2:.25 D5:.25 D5:.25 F5:.25 A5+A2:.5 F5:.5 G5+G2:.25 G5:.25 G5:.25 A#5:.25 D6+D3:.5 A#5:.5 A5+A2:.25 G5:.25 F5:.25 E5:.25 F5+D3:.25 E5:.25 D5:.25 C#5:.25 D5+D2+A2:.5 A4:.5 D5+D3:1"
 	local m2 = "F5+A#2:.25 A5:.25 F5:.25 A5:.25 A#5+F3:.5 A5:.5 E5+C3:.25 G5:.25 E5:.25 G5:.25 A5+G3:.5 G5:.5 D5+D3:.25 F5:.25 D5:.25 F5:.25 G5+A2:.25 F5:.25 E5:.25 C#5:.25 D5+D2:.5 D5+D3:.5 D5+D2+A2+D3:1"
 	local m3 = "D6+D2:.25 C#6:.25 C6:.25 B5:.25 A#5+D3:.25 A5:.25 G#5:.25 G5:.25 F#5+D2:.25 F5:.25 E5:.25 D#5:.25 D5+D3:.25 E5:.25 F5:.25 G5:.25 A5+A2:.25 A5:.25 E5:.25 E5:.25 A5+A2:.25 A5:.25 C#6:.25 C#6:.25 D6+D2+A2:1 R:1"
-	XFAMOUS["Buz Fırtınası (Hızlı Rus Tarzı, Orijinal)"] = { "Meme & Komik", 118,
+	XFAMOUS["Buz Fırtınası (Hızlı Rus Tarzı, Orijinal)"] = { "Hip-Hop & Eğlence", 118,
 		join(rep(m1, 2), rep(m2, 2), rep(m1, 2), m3, m3, rep(m2, 2), rep(m1, 3), m3, rep(m1, 2), rep(m2, 2), m3, "D4+F4+A4+D2+D3:4") }
 	-- ===== v1.1: yeni tam surumler (kamu malidir; kendi duzenlemelerimiz) =====
 	-- Ay Isigi Sonatı (Beethoven): ucleme arpej + ust melodi
@@ -3713,7 +3827,7 @@ do
 
 	-- Happy Birthday
 	local hb = "G4:.75 G4:.25 A4:1 G4:1 C5:1 B4:2 G4:.75 G4:.25 A4:1 G4:1 D5:1 C5:2 G4:.75 G4:.25 G5:1 E5:1 C5:1 B4:1 A4:1 F5:.75 F5:.25 E5:1 C5:1 D5:1 C5:3"
-	XFAMOUS["Happy Birthday"] = { "Doğum Günü & Kutlama", 116, join(hb, hb, hb, hb, hb) }
+	XFAMOUS["Happy Birthday"] = { "Tatil & Sabah", 116, join(hb, hb, hb, hb, hb) }
 
 	-- Sessiz Gece
 	local sn = "G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1 G4:1 E4:1 G4:1.5 F4:.5 D4:1 C4:3"
@@ -3745,6 +3859,7 @@ Hub.popular = {
 }
 
 do
+	Hub.gen.merge(SONGLIB) -- 54 kategori -> 18
 	-- populer / bilinen parcalarin tam surumleri: kisa surumun ustune yazar (ya da yeni ekler)
 	local used = {}
 	for _, c in ipairs(SONGLIB) do
@@ -3772,7 +3887,7 @@ do
 			table.insert(target.songs, { name, f[2], f[3] })
 		end
 	end
-	Hub.gen.fill(SONGLIB, used) -- her kategori 250 parcaya tamamlanir
+	Hub.gen.fill(SONGLIB, used) -- her kategori 1000 parcaya tamamlanir
 end
 -- ad -> {cat, bpm, notes, name}; notes = false ise ezgi calinirken uretilir (seed/blocks/meter)
 local SONGIDX = {}
@@ -3916,9 +4031,9 @@ end
 
 local function baseRow(d)
 	rowD = d
-	local row = new("Frame", { Parent = content, Size = UDim2.new(1, -2, 0, (d and d.desc and d.kind ~= "info" and d.kind ~= "button") and 50 or 44), BorderSizePixel = 0, BackgroundTransparency = 0.3 })
+	local row = new("Frame", { Parent = content, Size = UDim2.new(1, -2, 0, (d and d.desc and d.kind ~= "info" and d.kind ~= "button") and 50 or 44), BorderSizePixel = 0, BackgroundTransparency = 0.22 })
 	bind(row, "BackgroundColor3", "bg2")
-	corner(row, 10)
+	corner(row, 12)
 	stroke(row, 1, "line").Transparency = 0.55
 	if d and d.kind ~= "info" and d.kind ~= "songlist" then
 		row:SetAttribute("fid", d.id)
@@ -4134,6 +4249,9 @@ local CATICON = {
 	["Festival & Halay (Orijinal)"] = "🎉",
 	["Şarkı & Pop Balad (Orijinal)"] = "💌",
 }
+for k, v in pairs({ ["Türk & Doğu Ezgileri"] = "🪕", ["Oyun & Retro"] = "🎮", ["Anime & Epik"] = "⚔️", ["Lo-fi & Odak"] = "☕",
+	["Caz & Blues"] = "🎷", ["Pop & Balad"] = "💌", ["Rock & Spor"] = "🎸", ["EDM & Şehir"] = "🎛️", ["Hip-Hop & Eğlence"] = "🎤",
+	["Ambient & Uyku"] = "🌙", ["Gizem & Korku"] = "🔮", ["Tatil & Sabah"] = "🏖️", ["Romantik & Opera"] = "🌹" }) do CATICON[k] = v end
 -- sarki turu (satirda gosterilir)
 local CATGENRE = {
 	["Çocuk & Ninniler"] = "Çocuk", ["Noel & Kış"] = "Noel", ["İlahi & Marşlar"] = "İlahi/Marş", ["Dünya Halk Şarkıları"] = "Halk",
@@ -4585,7 +4703,7 @@ render = function()
 	end
 	if curCat == HOME and curFilter == "" and curMode == "all" then
 		renderHome()
-		for name, b in pairs(catButtons) do b.BackgroundTransparency = (name == curCat) and 0.05 or 0.7 end
+		Hub.paintTabs()
 		return
 	end
 	for _, d in ipairs(Hub.Order) do d._ref = nil end
@@ -4632,10 +4750,7 @@ render = function()
 		local l = new("TextLabel", { Parent = row, BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Font = Enum.Font.Gotham, TextSize = 13, Text = "Sonuç yok." })
 		bind(l, "TextColor3", "sub")
 	end
-	for name, b in pairs(catButtons) do
-		local sel = (name == curCat) and curFilter == "" and curMode == "all"
-		b.BackgroundTransparency = sel and 0.05 or 0.7
-	end
+	Hub.paintTabs()
 	if animOn() then
 		for _, r in ipairs(rows) do
 			local target = r.BackgroundTransparency
@@ -4657,8 +4772,16 @@ local function tabText(name)
 	local n = (name == HOME) and #activeToggles() or activeCount(name)
 	return (TABICON[name] and (TABICON[name] .. " ") or "") .. L(name) .. (n > 0 and ("  " .. n) or "")
 end
+Hub.paintTabs = function()
+	for name, b in pairs(catButtons) do
+		local sel = (name == curCat) and curFilter == ""
+		b.BackgroundTransparency = sel and 0 or 0.8
+		b.TextColor3 = sel and Color3.new(1, 1, 1) or Theme.text
+	end
+end
 updateSidebar = function()
 	for name, b in pairs(catButtons) do b.Text = tabText(name) end
+	Hub.paintTabs()
 end
 gotoTab = function(cat)
 	curCat = cat
@@ -4680,11 +4803,12 @@ buildSidebar = function()
 	local tabs = { HOME }
 	for _, c in ipairs(Hub.CatList) do table.insert(tabs, c) end
 	for i, cat in ipairs(tabs) do
-		local b = new("TextButton", { Parent = sidebar, LayoutOrder = i, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, 30), Font = Enum.Font.GothamBold,
-			TextSize = 12, TextColor3 = Color3.new(1, 1, 1), Text = cat, BorderSizePixel = 0, AutoButtonColor = false })
-		new("UIPadding", { Parent = b, PaddingLeft = UDim.new(0, 12), PaddingRight = UDim.new(0, 12) })
+		local b = new("TextButton", { Parent = sidebar, LayoutOrder = i, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, 32), Font = Enum.Font.GothamBold,
+			TextSize = 13, TextColor3 = Color3.new(1, 1, 1), Text = cat, BorderSizePixel = 0, AutoButtonColor = false })
+		new("UIPadding", { Parent = b, PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) })
 		bind(b, "BackgroundColor3", "acc")
-		corner(b, 15)
+		corner(b, 16)
+		stroke(b, 1, "acc").Transparency = 0.55
 		b.Activated:Connect(function() gotoTab(cat) end)
 		catButtons[cat] = b
 	end
@@ -6213,39 +6337,114 @@ Hub.addons = function()
 		desc = "Çalarken ekranın altında basılan notalar akan çubuklar olarak görünür. Performans modunda kapalıdır.",
 		onChange = function(v) if not v then viz.Visible = false end end }
 
-	-- ===== 10) MOBIL BUYUK DUGMELER =====
-	local bar = new("Frame", { Name = "BigBar", Parent = gui, ZIndex = 14, Visible = false, AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.new(0.5, 0, 1, -10), Size = UDim2.fromOffset(292, 54), BackgroundColor3 = Color3.fromRGB(14, 14, 20),
-		BackgroundTransparency = 0.1, BorderSizePixel = 0 })
-	corner(bar, 12)
-	stroke(bar, 1.5, "acc")
-	new("UIListLayout", { Parent = bar, FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
+	-- ===== 10) ALT OYNATMA CUBUGU (kaydirilabilir, kapatilabilir; sarki acilinca gelir) =====
+	local dock = new("Frame", { Name = "BigBar", Parent = gui, ZIndex = 14, Visible = false, AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.new(0.5, 0, 1, -10), Size = UDim2.fromOffset(440, 104), BackgroundTransparency = 0.04, BorderSizePixel = 0 })
+	bind(dock, "BackgroundColor3", "bg")
+	corner(dock, 14)
+	stroke(dock, 1.5, "acc")
+	local dgrad = new("UIGradient", { Parent = dock, Rotation = 90 })
+	dgrad.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(1, 0.12) })
+	local dTitle = new("TextLabel", { Parent = dock, ZIndex = 15, BackgroundTransparency = 1, Position = UDim2.fromOffset(14, 8),
+		Size = UDim2.new(1, -150, 0, 18), Text = "", Font = Enum.Font.GothamBold, TextSize = 14, TextXAlignment = Enum.TextXAlignment.Left,
+		TextTruncate = Enum.TextTruncate.AtEnd })
+	bind(dTitle, "TextColor3", "text")
+	local dTime = new("TextLabel", { Parent = dock, ZIndex = 15, BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, -48, 0, 8), Size = UDim2.fromOffset(96, 18), Text = "0:00 / 0:00", Font = Enum.Font.Gotham, TextSize = 12,
+		TextXAlignment = Enum.TextXAlignment.Right })
+	bind(dTime, "TextColor3", "sub")
+	local dClose = new("TextButton", { Parent = dock, ZIndex = 16, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -8, 0, 6),
+		Size = UDim2.fromOffset(30, 24), Text = "X", Font = Enum.Font.GothamBold, TextSize = 14, TextColor3 = Color3.new(1, 1, 1),
+		BackgroundColor3 = Color3.fromRGB(200, 55, 70), BorderSizePixel = 0, AutoButtonColor = true })
+	corner(dClose, 8)
+	local dBar = new("Frame", { Parent = dock, ZIndex = 15, Position = UDim2.fromOffset(14, 34), Size = UDim2.new(1, -28, 0, 8), BorderSizePixel = 0 })
+	bind(dBar, "BackgroundColor3", "line")
+	corner(dBar, 4)
+	local dFill = new("Frame", { Parent = dBar, ZIndex = 16, Size = UDim2.fromScale(0, 1), BorderSizePixel = 0 })
+	bind(dFill, "BackgroundColor3", "acc")
+	corner(dFill, 4)
+	local dKnob = new("Frame", { Parent = dFill, ZIndex = 17, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(1, 0.5),
+		Size = UDim2.fromOffset(16, 16), BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0 })
+	corner(dKnob, 8)
+	local dHit = new("TextButton", { Parent = dock, ZIndex = 18, BackgroundTransparency = 1, Text = "", Position = UDim2.fromOffset(8, 26),
+		Size = UDim2.new(1, -16, 0, 24), AutoButtonColor = false })
+	local row = new("Frame", { Parent = dock, ZIndex = 15, BackgroundTransparency = 1, Position = UDim2.fromOffset(0, 56), Size = UDim2.new(1, 0, 0, 40) })
+	new("UIListLayout", { Parent = row, FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
 		VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 6) })
-	local function mkBtn(txt, fn)
-		local b = new("TextButton", { Parent = bar, ZIndex = 15, Size = UDim2.fromOffset(64, 40), BackgroundColor3 = Color3.fromRGB(34, 34, 44),
-			Text = txt, TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.GothamBold, TextSize = 14, AutoButtonColor = true, BorderSizePixel = 0 })
-		corner(b, 8)
+	local function mkBtn(txt, w, fn)
+		local b = new("TextButton", { Parent = row, ZIndex = 16, Size = UDim2.fromOffset(w, 36), Text = txt, Font = Enum.Font.GothamBold,
+			TextSize = 13, TextColor3 = Color3.new(1, 1, 1), AutoButtonColor = true, BorderSizePixel = 0 })
+		bind(b, "BackgroundColor3", "bg2")
+		corner(b, 9)
 		b.Activated:Connect(function() Hub.safe("pn_play", fn) end)
 		return b
 	end
-	mkBtn("|<", playPrev)
-	local pp = mkBtn("PLAY", function() if pState == "play" then pauseSong() else playCurrent() end end)
-	mkBtn(">|", playNext)
-	mkBtn("STOP", stopSong)
-	task.spawn(function()
-		while gui.Parent do
-			task.wait(0.4)
-			pp.Text = (pState == "play") and "PAUSE" or "PLAY"
+	mkBtn("-10", 46, function() PT.seekRel(-10) end)
+	mkBtn("|<", 50, playPrev)
+	local pp = mkBtn("PLAY", 78, function() if pState == "play" then pauseSong() else playCurrent() end end)
+	bind(pp, "BackgroundColor3", "acc")
+	mkBtn(">|", 50, playNext)
+	mkBtn("+10", 46, function() PT.seekRel(10) end)
+	mkBtn("STOP", 62, stopSong)
+	local dockClosed, lastName, lastState, dFrac = false, nil, "stop", 0
+	local dDrag, dSeek = false, 0
+	connect(UIS.InputEnded, function(i)
+		if isDown(i) and dDrag then
+			dDrag = false
+			Hub.safe("pn_mini", PT.seekToSecs, dSeek * PT.totalSecs())
 		end
 	end)
-	local function bigVis()
+	local function dockVis()
 		local m = S.ui_bigbtn or "Otomatik"
-		bar.Visible = (m == "Açık") or (m == "Otomatik" and Hub.isMobile())
+		if m == "Kapalı" then return false end
+		if m == "Açık" then return true end
+		return pState ~= "stop" and not dockClosed
 	end
-	Hub.add { id = "ui_bigbtn", cat = "Piano", group = "Mobil Düğmeler", name = "Büyük kontrol düğmeleri", kind = "dropdown", default = "Otomatik",
-		options = { "Otomatik", "Açık", "Kapalı" }, new = V11, onChange = bigVis,
-		desc = "Ekranın altında önceki / oynat-duraklat / sonraki / durdur düğmeleri. Otomatik: sadece mobilde görünür." }
-	bigVis()
+	dClose.Activated:Connect(function() dockClosed = true; dock.Visible = false end)
+	dHit.InputBegan:Connect(function(i)
+		if not isDown(i) then return end
+		local function upd(pos)
+			dSeek = math.clamp((pos.X - dBar.AbsolutePosition.X) / math.max(1, dBar.AbsoluteSize.X), 0, 1)
+			dFill.Size = UDim2.fromScale(dSeek, 1)
+		end
+		dDrag = true
+		dragFn = upd
+		upd(Vector2.new(i.Position.X, i.Position.Y))
+	end)
+	local function dockLayout()
+		local w = math.clamp(gui.AbsoluteSize.X * 0.94, 290, 560)
+		dock.Size = UDim2.fromOffset(w, 104)
+		viz.Position = UDim2.new(0.5, 0, 1, dock.Visible and -124 or -16)
+	end
+	task.spawn(function()
+		while gui.Parent do
+			task.wait(0.2)
+			if pState ~= "stop" and (curName ~= lastName or lastState == "stop") then dockClosed = false end
+			lastName, lastState = curName, pState
+			local want = dockVis()
+			if dock.Visible ~= want then dock.Visible = want end
+			if want then
+				dockLayout()
+				local total = PT.totalSecs()
+				local nm = PT.activeName()
+				dTitle.Text = nm or ""
+				if not dDrag then
+					local pos = (pState ~= "stop") and PT.posSecs() or 0
+					dFrac = total > 0 and math.clamp(pos / total, 0, 1) or 0
+					dFill.Size = UDim2.fromScale(dFrac, 1)
+					dTime.Text = fmtTime(pos) .. " / " .. fmtTime(total)
+				else
+					dTime.Text = fmtTime(dSeek * total) .. " / " .. fmtTime(total)
+				end
+				pp.Text = (pState == "play") and "PAUSE" or "PLAY"
+			else
+				viz.Position = UDim2.new(0.5, 0, 1, -16)
+			end
+		end
+	end)
+	Hub.add { id = "ui_bigbtn", cat = "Piano", group = "Alt Oynatma Çubuğu", name = "Alt oynatma çubuğu", kind = "dropdown", default = "Otomatik",
+		options = { "Otomatik", "Açık", "Kapalı" }, new = V11,
+		desc = "Şarkı açılınca ekranın altında kaydırılabilir oynatma çubuğu gelir (X ile kapatılır, yeni şarkıda tekrar gelir). Açık: hep görünür, Kapalı: hiç görünmez." }
 end
 Hub.addons()
 
@@ -6624,6 +6823,7 @@ local function diffText()
 	return table.concat(out, "\n")
 end
 Hub.aboutFn = function() return "X HUB " .. VERSION .. "  -  By ripdeath + XTurkX\n\n"
+	.. L("v1.2: yeni modern menü (cam efekti, Aurora arka plan, yeni temalar), büyük açılış, kaydırılabilir alt oynatma çubuğu, 18 kategori × 1000 şarkı (18.000), daha müzikal besteci.") .. "\n"
 	.. L("v1.1: çalma listeleri, içe/dışa aktarma, nota görselleştirici, parça başına hız/transpoze, geri sayım, özel tema, mobil düğmeler, güncelleme kontrolü, hata raporu, 8 yeni tam parça.") .. "\n"
 	.. L("v1.0: yeni ad X Hub; her kategoride 250 şarkı (13.500+ parça, süreleri 1 dakikadan uzun); Popüler sekmesi (Für Elise, Carol of the Bells, Canon, Türk Marşı...); Şarkı Ekle sekmesi (tekrar eklemeyi engeller); 5 dil (TR, EN, ES, PT, ID); PC / Mobil (yatay-dikey) düzen; piyanolu açılış; yeni arka planlar; zorluk etiketleri kaldırıldı; hız/transpoze çalarken değişebilir; 'Tuşa basılı kalma süresi' ayarı; sohbet yazarken tuş basmaz; ragdoll boyun düzeltmesi ve birçok hata düzeltmesi.") .. "\n"
 	.. "v0.7: 2007 şarkı, açılış animasyonu, arka plan desenleri, 19 tema, Ayarlar sekmesi; v0.6: 1407 şarkı; v0.5: 951 şarkı; v0.4: 495 şarkı, yeni menü (üst sekme çubuğu + Ana Sayfa özeti ve akıllı öneriler), açılır seçenek listeleri, "
@@ -6775,7 +6975,7 @@ do
 		decor:ClearAllChildren()
 		particles = {}
 		local W, H = Hub.W or 760, Hub.H or 460
-		local st = S.ui_bg_style or "Piyano"
+		local st = S.ui_bg_style or "Aurora"
 		local function glyph(txt, size, tr)
 			local f = new("TextLabel", { Parent = decor, BackgroundTransparency = 1, Size = UDim2.fromOffset(size + 6, size + 6), Font = Enum.Font.GothamBold,
 				TextSize = size, Text = txt, TextTransparency = tr, ZIndex = 2 })
@@ -6787,7 +6987,21 @@ do
 			f.Position = UDim2.fromScale(p.x, p.y) -- baslangic konumu (animasyon kapaliyken de dagilmis dursun)
 			table.insert(particles, p)
 		end
-		if st == "Izgara" then
+		if st == "Aurora" then
+			-- buyuk, yumusak, tema renginde bulutlar yavasca suzulur + ince notalar
+			for i = 1, 5 do
+				local sz = math.random(170, 320)
+				local f = new("Frame", { Parent = decor, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(sz, sz), BorderSizePixel = 0,
+					BackgroundTransparency = 0.84 + math.random() * 0.06, ZIndex = 2 })
+				bind(f, "BackgroundColor3", (i % 2 == 0) and "acc" or "bgAcc")
+				corner(f, sz)
+				addParticle(f, 0.004 + math.random() * 0.008)
+			end
+			local syms = { "♪", "♫", "♩", "♬" }
+			for i = 1, math.floor((S.ui_bg_count or 14) * 0.5) do
+				addParticle(glyph(syms[math.random(#syms)], math.random(12, 22), 0.8 + math.random() * 0.12))
+			end
+		elseif st == "Izgara" then
 			for x = 0, W, 40 do box(x, 0, 1, H, 0.92) end
 			for y = 0, H, 40 do box(0, y, W, 1, 0.92) end
 		elseif st == "Noktalı" then
@@ -6829,6 +7043,10 @@ do
 		end
 	end
 	Hub.onLayout = function() paintDecor() end
+	if not S.ui_v12 then -- v1.2: eski varsayilan desen yeni Aurora'ya gecer
+		S.ui_v12 = true
+		if S.ui_bg_style == "Piyano" then S.ui_bg_style = "Aurora" end
+	end
 
 	local acc6, t0 = 0, os.clock()
 	connect(RunService.RenderStepped, function(dt)
@@ -6863,7 +7081,7 @@ do
 		chip.Visible = S.ui_head_chip ~= false and (Hub.W or 760) >= 600
 		hdot.Visible = chip.Visible
 	end
-	local BGLIST = { "Piyano", "Notalar", "Parçacıklar", "Izgara", "Noktalı", "Çapraz çizgiler", "Sade (gradyan)" }
+	local BGLIST = { "Aurora", "Piyano", "Notalar", "Parçacıklar", "Izgara", "Noktalı", "Çapraz çizgiler", "Sade (gradyan)" }
 
 	Hub.add { id = "ui_intro", cat = "Ayarlar", group = "Açılış", name = "Açılış animasyonu", kind = "toggle", default = true, new = V7,
 		desc = "Script her yüklendiğinde logo + yükleme çubuğu animasyonu oynar. Dokununca atlanır." }
@@ -6884,7 +7102,7 @@ do
 	Hub.add { id = "ui_intro_play", cat = "Ayarlar", group = "Açılış", name = "AÇILIŞI ŞİMDİ OYNAT", kind = "button", new = V7,
 		onClick = function() if introRun then introRun(true) end end }
 
-	Hub.add { id = "ui_bg_style", cat = "Ayarlar", group = "Arka Plan", name = "Menü arka plan deseni", kind = "dropdown", default = "Piyano", options = BGLIST, new = V7,
+	Hub.add { id = "ui_bg_style", cat = "Ayarlar", group = "Arka Plan", name = "Menü arka plan deseni", kind = "dropdown", default = "Aurora", options = BGLIST, new = V7,
 		desc = "Menünün arkasındaki süs: piyano tuşları + süzülen notalar, yalnız notalar, parçacıklar, ızgara, nokta, çapraz çizgi ya da sade.", onChange = paintDecor }
 	Hub.add { id = "ui_bg_count", cat = "Ayarlar", group = "Arka Plan", name = "Parçacık sayısı", kind = "slider", default = 14, min = 4, max = 30, step = 2, new = V7,
 		onChange = paintDecor }
@@ -7066,21 +7284,23 @@ do
 	-- ===== acilis sahnesi: asagidan kucuk, hizli bir piyano yukselir, birkac nota rotasi caldirir, menu bir anda acilir =====
 	function Hub.introPiano(ov, tw, spd)
 		local vp = gui.AbsoluteSize
-		local W = math.clamp(vp.X * 0.62, 270, 470)
-		local kw = W / 14
-		local H = math.clamp(kw * 3.4, 66, 112)
+		local NK = 21
+		local W = math.clamp(vp.X * 0.84, 300, 760)
+		local kw = W / NK
+		local H = math.clamp(kw * 3.8, 74, 170)
 		local pf = new("Frame", { Parent = ov, ZIndex = 210, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 1.15, 0),
-			Size = UDim2.fromOffset(W + 16, H + 16), BackgroundColor3 = Color3.fromRGB(16, 16, 22), BorderSizePixel = 0 })
-		corner(pf, 10)
+			Size = UDim2.fromOffset(W + 16, H + 16), BackgroundColor3 = Theme.bg2, BorderSizePixel = 0 })
+		corner(pf, 14)
 		stroke(pf, 2, "acc")
 		local whites, blacks = {}, {}
-		for i = 1, 14 do
+		for i = 1, NK do
 			local k = new("Frame", { Parent = pf, ZIndex = 211, Position = UDim2.fromOffset(8 + (i - 1) * kw + 1, 8), Size = UDim2.fromOffset(kw - 2, H),
 				BackgroundColor3 = Color3.fromRGB(240, 240, 245), BorderSizePixel = 0 })
 			corner(k, 3)
 			whites[i] = k
 		end
-		local blackAfter = { 1, 2, 4, 5, 6, 8, 9, 11, 12, 13 }
+		local blackAfter = {}
+		for oc = 0, 2 do for _, w in ipairs({ 1, 2, 4, 5, 6 }) do blackAfter[#blackAfter + 1] = w + oc * 7 end end
 		for _, w in ipairs(blackAfter) do
 			local k = new("Frame", { Parent = pf, ZIndex = 213, Position = UDim2.fromOffset(8 + w * kw - kw * 0.3, 8), Size = UDim2.fromOffset(kw * 0.6, H * 0.6),
 				BackgroundColor3 = Color3.fromRGB(20, 20, 26), BorderSizePixel = 0 })
@@ -7089,7 +7309,7 @@ do
 		end
 		-- yarim ses sirasi (iki oktav): doğal notalar ve aralarındaki diyezler
 		local chroma = {}
-		for oct = 0, 1 do
+		for oct = 0, 2 do
 			local o = oct * 7
 			local seq = { { "w", 1 }, { "b", 1 }, { "w", 2 }, { "b", 2 }, { "w", 3 }, { "w", 4 }, { "b", 4 }, { "w", 5 }, { "b", 5 }, { "w", 6 }, { "b", 6 }, { "w", 7 } }
 			for _, e in ipairs(seq) do table.insert(chroma, { e[1], e[2] + o }) end
@@ -7112,13 +7332,13 @@ do
 				task.delay(0.75, function() n:Destroy() end)
 			end
 		end
-		tw(pf, 0.34 * spd, { Position = UDim2.new(0.5, 0, 0.58, 0) }, Enum.EasingStyle.Back)
+		tw(pf, 0.34 * spd, { Position = UDim2.new(0.5, 0, 0.6, 0) }, Enum.EasingStyle.Back)
 		task.wait(0.36 * spd)
 		local step = 0.045 * spd
-		for i = 1, 14 do hit("w", i); task.wait(step) end                 -- 1. rota: yukari gam
-		for i = 14, 1, -1 do hit("w", i); task.wait(step * 0.9) end        -- 2. rota: asagi gam
+		for i = 1, NK do hit("w", i); task.wait(step * 0.7) end            -- 1. rota: yukari gam
+		for i = NK, 1, -1 do hit("w", i); task.wait(step * 0.6) end        -- 2. rota: asagi gam
 		for i = 1, #chroma do hit(chroma[i][1], chroma[i][2]); task.wait(step * 0.6) end -- 3. rota: yarim seslerle hizli koşu
-		for _, i in ipairs({ 1, 3, 5, 8, 10, 12 }) do hit("w", i) end     -- akor
+		for _, i in ipairs({ 1, 3, 5, 8, 10, 12, 15, 17, 19, 21 }) do hit("w", i) end -- akor
 		task.wait(0.22 * spd)
 		-- bir anda menu acilir, piyano asagi iner
 		if S.ui_autoopen and not isOpen then setOpen(true) end
@@ -7139,8 +7359,10 @@ do
 		local spd = ({ ["Yavaş"] = 1.6, Normal = 1, ["Hızlı"] = 0.55 })[S.ui_intro_speed or "Normal"] or 1
 		local short = S.ui_intro_style == "Kısa"
 		local orbSz = S.ui_orb_size or 56
-		local ov = new("TextButton", { Name = "Intro", Parent = gui, ZIndex = 200, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0),
+		local ov = new("TextButton", { Name = "Intro", Parent = gui, ZIndex = 200, Size = UDim2.fromScale(1, 1), BackgroundColor3 = Theme.bg,
 			BackgroundTransparency = 1, BorderSizePixel = 0, Text = "", AutoButtonColor = false })
+		new("UIGradient", { Parent = ov, Rotation = 135, Color = ColorSequence.new(Theme.bg, Theme.bgAcc) })
+		local introDone = false
 		ov.Activated:Connect(function() skipped = true end)
 		task.delay(14, function() if ov.Parent then ov:Destroy() end end)
 		local function tw(inst, t, props, style, dir)
@@ -7149,36 +7371,56 @@ do
 		local halo
 		local ok, err = pcall(function()
 			local th = Theme
-			tw(ov, 0.35, { BackgroundTransparency = 0.25 })
+			tw(ov, 0.4, { BackgroundTransparency = 0.04 })
+			-- tema renginde suzulen notalar (tum ekran)
+			task.spawn(function()
+				while not introDone and ov.Parent do
+					if animOn() then
+						local vp2 = gui.AbsoluteSize
+						local sz = math.random(16, 34)
+						local x0 = math.random(10, math.max(11, math.floor(vp2.X) - 30))
+						local n = new("TextLabel", { Parent = ov, ZIndex = 202, BackgroundTransparency = 1, Size = UDim2.fromOffset(sz, sz), Font = Enum.Font.GothamBold,
+							TextSize = sz, Text = ({ "♪", "♫", "♬", "♩" })[math.random(4)], TextColor3 = Theme.acc, TextTransparency = 0.35,
+							Position = UDim2.fromOffset(x0, vp2.Y + 10) })
+						local dur = 2.2 + math.random() * 1.6
+						tw(n, dur, { Position = UDim2.fromOffset(x0 + math.random(-60, 60), -40), TextTransparency = 1 }, Enum.EasingStyle.Linear)
+						task.delay(dur + 0.1, function() n:Destroy() end)
+					end
+					task.wait(0.09)
+				end
+			end)
 			orb.Size = UDim2.fromOffset(0, 0)
-			local card = new("Frame", { Parent = ov, ZIndex = 201, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-				Size = UDim2.fromOffset(250, 130), BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, ClipsDescendants = true })
-			corner(card, 18)
+			local card = new("Frame", { Parent = ov, ZIndex = 201, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.42),
+				Size = UDim2.fromOffset(300, 160), BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, ClipsDescendants = true })
+			corner(card, 22)
+			new("UIScale", { Parent = card, Scale = math.clamp(math.min(gui.AbsoluteSize.X / 520, gui.AbsoluteSize.Y / 560), 0.85, 1.6) })
 			new("UIGradient", { Parent = card, Rotation = 90, Color = ColorSequence.new(th.bg2, th.bgAcc) })
 			local cs = new("UIStroke", { Parent = card, Color = th.acc, Thickness = 2, Transparency = 1 })
-			local haloF = new("Frame", { Parent = card, ZIndex = 202, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0, 50), Size = UDim2.fromOffset(62, 62),
+			local haloF = new("Frame", { Parent = card, ZIndex = 202, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0, 62), Size = UDim2.fromOffset(84, 84),
 				BackgroundColor3 = th.acc, BackgroundTransparency = 0.7, BorderSizePixel = 0 })
 			corner(haloF, 80)
-			local disk = new("TextLabel", { Parent = card, ZIndex = 203, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0, 50), Size = UDim2.fromOffset(60, 60),
-				BackgroundColor3 = th.acc, BackgroundTransparency = 1, BorderSizePixel = 0, Text = "X", Font = Enum.Font.GothamBlack, TextSize = 30,
+			local disk = new("TextLabel", { Parent = card, ZIndex = 203, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0, 62), Size = UDim2.fromOffset(82, 82),
+				BackgroundColor3 = th.acc, BackgroundTransparency = 1, BorderSizePixel = 0, Text = "X", Font = Enum.Font.GothamBlack, TextSize = 46,
 				TextColor3 = Color3.new(1, 1, 1), TextTransparency = 1 })
-			corner(disk, 30)
-			local ttl = new("TextLabel", { Parent = card, ZIndex = 203, BackgroundTransparency = 1, Position = UDim2.fromOffset(0, 90), Size = UDim2.new(1, 0, 0, 34),
-				Font = Enum.Font.GothamBlack, TextSize = 28, TextColor3 = th.text, Text = "" })
-			local sub = new("TextLabel", { Parent = card, ZIndex = 203, BackgroundTransparency = 1, Position = UDim2.fromOffset(0, 126), Size = UDim2.new(1, 0, 0, 18),
-				Font = Enum.Font.Gotham, TextSize = 12, TextColor3 = th.sub, TextTransparency = 1,
+			corner(disk, 41)
+			local dg = new("UIGradient", { Parent = disk, Rotation = 0, Color = ColorSequence.new(th.acc, th.acc:Lerp(Color3.new(1, 1, 1), 0.45)) })
+			TweenService:Create(dg, TweenInfo.new(3, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, -1), { Rotation = 360 }):Play()
+			local ttl = new("TextLabel", { Parent = card, ZIndex = 203, BackgroundTransparency = 1, Position = UDim2.fromOffset(0, 118), Size = UDim2.new(1, 0, 0, 48),
+				Font = Enum.Font.GothamBlack, TextSize = 44, TextColor3 = th.text, Text = "" })
+			local sub = new("TextLabel", { Parent = card, ZIndex = 203, BackgroundTransparency = 1, Position = UDim2.fromOffset(0, 168), Size = UDim2.new(1, 0, 0, 20),
+				Font = Enum.Font.GothamMedium, TextSize = 14, TextColor3 = th.sub, TextTransparency = 1,
 				Text = "By ripdeath + XTurkX" })
-			local track = new("Frame", { Parent = card, ZIndex = 203, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 158), Size = UDim2.new(0.74, 0, 0, 5),
+			local track = new("Frame", { Parent = card, ZIndex = 203, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 202), Size = UDim2.new(0.74, 0, 0, 6),
 				BackgroundColor3 = th.line, BackgroundTransparency = 1, BorderSizePixel = 0 })
 			corner(track, 3)
 			local fill = new("Frame", { Parent = track, ZIndex = 204, Size = UDim2.fromScale(0, 1), BackgroundColor3 = th.acc, BorderSizePixel = 0 })
 			corner(fill, 3)
-			local status = new("TextLabel", { Parent = card, ZIndex = 203, BackgroundTransparency = 1, Position = UDim2.fromOffset(0, 168), Size = UDim2.new(1, 0, 0, 16),
-				Font = Enum.Font.Gotham, TextSize = 11, TextColor3 = th.sub, TextTransparency = 1, Text = "" })
-			local hint = new("TextLabel", { Parent = card, ZIndex = 203, BackgroundTransparency = 1, Position = UDim2.fromOffset(0, 188), Size = UDim2.new(1, 0, 0, 14),
-				Font = Enum.Font.Gotham, TextSize = 10, TextColor3 = th.sub, TextTransparency = 1, Text = L("atlamak için dokun") })
+			local status = new("TextLabel", { Parent = card, ZIndex = 203, BackgroundTransparency = 1, Position = UDim2.fromOffset(0, 214), Size = UDim2.new(1, 0, 0, 18),
+				Font = Enum.Font.Gotham, TextSize = 12, TextColor3 = th.sub, TextTransparency = 1, Text = "" })
+			local hint = new("TextLabel", { Parent = card, ZIndex = 203, BackgroundTransparency = 1, Position = UDim2.fromOffset(0, 236), Size = UDim2.new(1, 0, 0, 14),
+				Font = Enum.Font.Gotham, TextSize = 11, TextColor3 = th.sub, TextTransparency = 1, Text = L("atlamak için dokun") })
 
-			tw(card, 0.5, { Size = UDim2.fromOffset(380, 210), BackgroundTransparency = 0.02 }, Enum.EasingStyle.Back)
+			tw(card, 0.55, { Size = UDim2.fromOffset(430, 262), BackgroundTransparency = 0.02 }, Enum.EasingStyle.Back)
 			tw(cs, 0.5, { Transparency = 0 })
 			task.wait(0.25)
 			tw(disk, 0.4, { BackgroundTransparency = 0, TextTransparency = 0 }, Enum.EasingStyle.Back)
@@ -7186,7 +7428,7 @@ do
 			tw(status, 0.4, { TextTransparency = 0 })
 			tw(hint, 0.6, { TextTransparency = 0.5 })
 			halo = TweenService:Create(haloF, TweenInfo.new(1.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, -1, false, 0),
-				{ Size = UDim2.fromOffset(120, 120), BackgroundTransparency = 1 })
+				{ Size = UDim2.fromOffset(190, 190), BackgroundTransparency = 1 })
 			halo:Play()
 
 			local full = "X HUB"
@@ -7219,12 +7461,13 @@ do
 					tw(o, 0.4, { Transparency = 1 })
 				end
 			end
-			tw(card, 0.4, { Size = UDim2.fromOffset(440, 240) })
+			tw(card, 0.4, { Size = UDim2.fromOffset(470, 290), Position = UDim2.fromScale(0.5, 0.3) })
 			task.wait(0.42)
 			if not skipped then Hub.introPiano(ov, tw, spd) end
 			tw(ov, 0.25, { BackgroundTransparency = 1 })
 			task.wait(0.28)
 		end)
+		introDone = true
 		if halo then pcall(function() halo:Cancel() end) end
 		if not ok then warn("[Hub] acilis: " .. tostring(err)) end
 		pcall(function() ov:Destroy() end)
@@ -7264,6 +7507,7 @@ connect(RunService.RenderStepped, function(dt)
 		orbStroke.Thickness = 3 + math.sin(t * 3) * 1.5
 		if main.Visible then
 			grad.Rotation = (t * 10) % 360
+			if Hub.strokeGrad then Hub.strokeGrad.Rotation = (t * 40) % 360 end
 			glow1.Position = UDim2.fromScale(0.25 + 0.15 * math.sin(t * 0.6), 0.35 + 0.2 * math.cos(t * 0.5))
 			glow2.Position = UDim2.fromScale(0.75 + 0.12 * math.cos(t * 0.7), 0.65 + 0.18 * math.sin(t * 0.45))
 		end
