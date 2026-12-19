@@ -40,7 +40,7 @@ local function connect(sig, fn)
 	return c
 end
 
-local VERSION = "v1.2"
+local VERSION = "v1.3"
 local FILE = "XHub_v1.json"
 local OLDFILE = "ScriptHub_v1.json"
 local canFS = typeof(writefile) == "function" and typeof(readfile) == "function" and typeof(isfile) == "function"
@@ -808,6 +808,7 @@ T("Alt oynatma çubuğu", "Bottom player bar", "Barra de reproducción inferior"
 T("Alt Oynatma Çubuğu", "Bottom Player Bar", "Barra de reproducción inferior", "Barra de reprodução inferior", "Bilah Pemutar Bawah")
 T("Şarkı açılınca ekranın altında kaydırılabilir oynatma çubuğu gelir (X ile kapatılır, yeni şarkıda tekrar gelir). Açık: hep görünür, Kapalı: hiç görünmez.", "When a song starts, a draggable player bar appears at the bottom (close with X; it returns on the next song). On: always visible, Off: never shown.", "Al iniciar una pieza aparece abajo una barra de reproducción deslizable (se cierra con X; vuelve en la siguiente). Abierto: siempre visible, Cerrado: nunca.", "Ao iniciar uma peça aparece embaixo uma barra de reprodução deslizável (fecha com X; volta na próxima). Aberto: sempre visível, Fechado: nunca.", "Saat lagu dimulai, bilah pemutar yang bisa digeser muncul di bawah (tutup dengan X; muncul lagi di lagu berikutnya). Buka: selalu terlihat, Tutup: tidak pernah.")
 T("v1.2: yeni modern menü (cam efekti, Aurora arka plan, yeni temalar), büyük açılış, kaydırılabilir alt oynatma çubuğu, 18 kategori × 1000 şarkı (18.000), daha müzikal besteci.", "v1.2: new modern menu (glass effect, Aurora background, new themes), bigger intro, draggable bottom player bar, 18 categories × 1000 songs (18,000), more musical composer.", "v1.2: nuevo menú moderno (efecto cristal, fondo Aurora, temas nuevos), inicio más grande, barra inferior deslizable, 18 categorías × 1000 canciones (18.000), compositor más musical.", "v1.2: novo menu moderno (efeito vidro, fundo Aurora, novos temas), abertura maior, barra inferior deslizável, 18 categorias × 1000 músicas (18.000), compositor mais musical.", "v1.2: menu modern baru (efek kaca, latar Aurora, tema baru), pembuka lebih besar, bilah pemutar bawah yang bisa digeser, 18 kategori × 1000 lagu (18.000), komposer lebih musikal.")
+T("v1.3: +3.060 şarkı (toplam 21.060), 16 sevilen telifsiz parça, pencere gölgesi, düğme efektleri, canlı ekolayzer.", "v1.3: +3,060 songs (21,060 total), 16 beloved public-domain pieces, window shadow, button effects, live equalizer.", "v1.3: +3.060 canciones (21.060 en total), 16 piezas queridas de dominio público, sombra de ventana, efectos de botones, ecualizador en vivo.", "v1.3: +3.060 músicas (21.060 no total), 16 peças queridas de domínio público, sombra da janela, efeitos nos botões, equalizador ao vivo.", "v1.3: +3.060 lagu (total 21.060), 16 karya domain publik yang disukai, bayangan jendela, efek tombol, equalizer langsung.")
 T("İnsanların en çok aradığı parçaların tam piyano hali: Für Elise, Carol of the Bells, Canon, Türk Marşı ve daha fazlası.", "The full piano versions of what people search for most: Für Elise, Carol of the Bells, Canon, Turkish March and more.")
 T("Kapalıyken piano çalmaz. ÇAL'a basmak da bunu otomatik açar.", "When off, the piano does not play. Pressing PLAY also turns it on automatically.")
 T("Seçili parçayı çalar. Duraklatılmışsa kaldığı notadan devam eder. Auto Piano kapalıysa kendisi açar.", "Plays the selected piece. If paused, resumes from where it stopped. Turns Auto Piano on if it is off.")
@@ -1026,10 +1027,27 @@ local function new(class, props)
 			end
 		end
 	end
+	if class == "TextButton" and Hub.fx and props.Name ~= "Orb" and i.Text ~= "" and props.BackgroundTransparency ~= 1 then Hub.fx(i) end
 	if props.Parent then i.Parent = props.Parent end
 	return i
 end
 local function corner(p, r) return new("UICorner", { Parent = p, CornerRadius = UDim.new(0, r) }) end
+function Hub.fx(b)
+	local sc = Instance.new("UIScale")
+	sc.Parent = b
+	local hov = false
+	local function to(v)
+		if S.ui_anim ~= false and not S.perf_mode then
+			TweenService:Create(sc, TweenInfo.new(0.1, Enum.EasingStyle.Quad), { Scale = v }):Play()
+		else
+			sc.Scale = 1
+		end
+	end
+	b.MouseEnter:Connect(function() hov = true; to(1.035) end)
+	b.MouseLeave:Connect(function() hov = false; to(1) end)
+	b.MouseButton1Down:Connect(function() to(0.94) end)
+	b.MouseButton1Up:Connect(function() to(hov and 1.035 or 1) end)
+end
 
 -- animasyon yardimcilari (performans modu / animasyon kapaliyken aninda uygular)
 local function animOn() return S.ui_anim ~= false and not S.perf_mode end
@@ -1174,6 +1192,24 @@ local main = new("Frame", { Name = "Main", Parent = gui, AnchorPoint = Vector2.n
 	Size = UDim2.fromOffset(720, 440), BorderSizePixel = 0, ClipsDescendants = true, Visible = false, ZIndex = 10 })
 bind(main, "BackgroundColor3", "bg")
 local uiscale = new("UIScale", { Parent = main })
+Hub.shadows = {}
+for k, spec in ipairs({ { 34, 0.82, 30 }, { 14, 0.62, 24 } }) do
+	local sh = new("Frame", { Name = "Shadow" .. k, Parent = gui, ZIndex = 9, AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = Color3.new(0, 0, 0),
+		BackgroundTransparency = spec[2], BorderSizePixel = 0, Visible = false })
+	new("UICorner", { Parent = sh, CornerRadius = UDim.new(0, spec[3]) })
+	Hub.shadows[k] = { f = sh, pad = spec[1], sc = new("UIScale", { Parent = sh }) }
+end
+function Hub.syncShadow()
+	local vis = main.Visible
+	for _, s in ipairs(Hub.shadows) do
+		s.f.Visible = vis
+		if vis then
+			s.sc.Scale = uiscale.Scale
+			s.f.Position = main.Position + UDim2.fromOffset(0, 10)
+			s.f.Size = UDim2.new(main.Size.X.Scale, main.Size.X.Offset + s.pad, main.Size.Y.Scale, main.Size.Y.Offset + s.pad)
+		end
+	end
+end
 corner(main, 20)
 local mainStroke = stroke(main, 2, "acc")
 Hub.strokeGrad = new("UIGradient", { Parent = mainStroke, Rotation = 0 })
@@ -3442,7 +3478,7 @@ addSongs("Efsane Boss Savaşı (Orijinal)", {
 do
 	local XGEN = {}
 	Hub.gen = XGEN
-	local PER_CAT = 1000
+	local PER_CAT = 1170
 	local ADJ = { "Mavi", "Kızıl", "Altın", "Gümüş", "Sessiz", "Parlak", "Derin", "Uzak", "Gizli", "Serin", "Sıcak", "Yorgun", "Neşeli", "Hüzünlü",
 		"Cesur", "Kayıp", "Eski", "Yeni", "Mor", "Yeşil", "Beyaz", "Kara", "Pembe", "Turuncu", "Hızlı", "Yavaş", "Büyülü", "Özgür", "Sonsuz", "Küçük",
 		"Büyük", "İnce", "Tatlı", "Vahşi", "Sakin", "Coşkulu", "Kristal", "Bulutlu", "Yıldızlı", "Rüzgârlı",
@@ -3847,11 +3883,42 @@ do
 	local kg2 = "G5:1 F#5:.5 E5:.5 D#5:1 E5:1 F#5:2 B4:1 E5:1.5 F#5:.5 G5:1 B5:1 A5:2 G5:1 F#5:3"
 	XFAMOUS["Kuğu Gölü Teması"] = { "Klasik & Barok", 90, join(kg1, kg2, kg1, kg2, kg1, kg2) }
 
+	-- ===== v1.3: sevilen kamu malı / geleneksel parçalar (kendi düzenlemelerimiz) =====
+	local function beatsOf(txt)
+		local b = 0
+		for tok in txt:gmatch("%S+") do b = b + (tonumber(tok:match(":([%d%.]+)$")) or 1) end
+		return b
+	end
+	local function minute(txt, bpm, secs)
+		local one = beatsOf(txt) * 60 / bpm
+		local n = math.max(1, math.ceil((secs or 66) / one))
+		local t = {}
+		for i = 1, n do t[i] = txt end
+		return table.concat(t, " R:1 ")
+	end
+	local function addF(name, cat, bpm, txt) XFAMOUS[name] = { cat, bpm, minute(txt, bpm, 66) } end
+	addF("Brahms'ın Ninnisi (Brahms)", "Çocuk & Ninniler", 72, "E4:1 E4:1 G4:2 E4:1 E4:1 G4:2 E4:1 G4:1 C5:1 B4:2 A4:1 A4:1 G4:3 D4:1 E4:1 F4:2 D4:1 D4:1 E4:1 F4:2 D4:1 F4:1 B4:1 A4:2 G4:1 B4:1 C5:3")
+	addF("Auld Lang Syne", "Tatil & Sabah", 84, "D4:1 G4:1.5 G4:.5 G4:1 B4:1 A4:1.5 G4:.5 A4:1 B4:.5 A4:.5 G4:1.5 G4:.5 B4:1 D5:1 E5:3 R:1 E5:1 D5:1.5 B4:.5 B4:1 G4:1 A4:1.5 G4:.5 A4:1 B4:.5 A4:.5 G4:1.5 E4:.5 E4:1 D4:1 G4:3")
+	addF("Oh When the Saints", "Dünya Halk Şarkıları", 120, "C4:1 E4:1 F4:1 G4:3 C4:1 E4:1 F4:1 G4:3 C4:1 E4:1 F4:1 G4:2 E4:2 C4:2 E4:2 D4:4 E4:1 E4:1 D4:1 C4:2 C4:1 E4:1 G4:1 G4:1 F4:3 R:1 E4:1 F4:1 G4:1 G4:1 E4:2 C4:2 D4:2 C4:4")
+	addF("Yankee Doodle", "Dünya Halk Şarkıları", 126, "C4:1 C4:1 D4:1 E4:1 C4:1 E4:1 D4:1 G3:1 C4:1 C4:1 D4:1 E4:1 C4:2 B3:2 C4:1 C4:1 D4:1 E4:1 F4:1 E4:1 D4:1 C4:1 B3:1 G3:1 A3:1 B3:1 C4:2 C4:2")
+	addF("Sakura Sakura (Japon Halk Ezgisi)", "Dünya Halk Şarkıları", 76, "A4:1 A4:1 B4:2 A4:1 A4:1 B4:2 A4:1 B4:1 C5:1 B4:1 A4:1 B4:1 A4:2 F4:1 E4:1 E4:1 C4:1 B3:1 A3:3 A4:1 B4:1 C5:2 B4:1 A4:1 B4:1 A4:1 E4:1 F4:1 E4:1 D4:1 E4:3")
+	addF("La Cucaracha", "Dünya Halk Şarkıları", 132, "C4:.5 C4:.5 C4:.5 F4:1.5 A4:1 C4:.5 C4:.5 C4:.5 F4:1.5 A4:2 F4:.5 F4:.5 E4:.5 E4:.5 D4:.5 D4:.5 C4:2")
+	addF("We Wish You a Merry Christmas", "Noel & Kış", 112, "D4:1 G4:1 G4:.5 A4:.5 G4:.5 F#4:.5 E4:1 E4:1 E4:1 A4:1 A4:.5 B4:.5 A4:.5 G4:.5 F#4:1 D4:1 D4:1 B4:1 B4:.5 C5:.5 B4:.5 A4:.5 G4:1 E4:1 D4:.5 D4:.5 E4:1 A4:1 F#4:1 G4:3")
+	addF("Deck the Halls", "Noel & Kış", 116, "G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 C4:1 B3:1 C4:3")
+	addF("Joy to the World", "Noel & Kış", 112, "C5:1.5 B4:.5 A4:1.5 G4:.5 F4:1 E4:1 D4:1 C4:2 G4:1 A4:1 A4:1 B4:1 B4:1 C5:2 C5:.5 B4:.5 A4:.5 G4:.5 G4:1.5 F4:.5 E4:.5 C5:.5 C5:.5 B4:.5 A4:.5 G4:.5 G4:1.5 F4:.5 E4:1 E4:1 E4:1 E4:1 E4:.5 F4:.5 G4:2 F4:.5 E4:.5 D4:1 D4:1 D4:1 D4:.5 E4:.5 F4:2 E4:.5 D4:.5 C4:3")
+	addF("Adeste Fideles (Gel Ey Sadık Olanlar)", "Noel & Kış", 92, "G4:1 G4:1 D4:1 G4:1 A4:1 D4:2 B4:1 A4:1 B4:1 C5:1 B4:1 G4:2 G4:1 A4:1 G4:1 F#4:1 G4:1 D4:2 E4:1 F#4:1 G4:1 A4:1 G4:2 F#4:1 G4:1 D4:3")
+	addF("Beethoven 5. Senfoni (Kader)", "Klasik & Barok", 108, "G4:.5 G4:.5 G4:.5 D#4:3 R:.5 F4:.5 F4:.5 F4:.5 D4:3 R:.5 G4:.5 G4:.5 G4:.5 D#4:3 R:.5 F4:.5 F4:.5 F4:.5 D4:3 G5:.5 G5:.5 G5:.5 D#5:3 R:.5 F5:.5 F5:.5 F5:.5 D5:3")
+	addF("Toccata ve Füg Re Minör (Bach)", "Klasik & Barok", 76, "A5:.25 G5:.25 A5:2 G5:.25 F5:.25 E5:.25 D5:.25 C#5:.5 D5:3 R:.5 A4:.25 G4:.25 A4:2 G4:.25 F4:.25 E4:.25 D4:.25 C#4:.5 D4:3")
+	addF("Minuet in G (Bach)", "Klasik & Barok", 108, "D5:1 G4:.5 A4:.5 B4:.5 C5:.5 D5:1 G4:1 G4:1 E5:1 C5:.5 D5:.5 E5:.5 F#5:.5 G5:1 G4:1 G4:1 C5:1 D5:.5 C5:.5 B4:.5 A4:.5 B4:1 C5:.5 B4:.5 A4:.5 G4:.5 F#4:1 G4:.5 A4:.5 B4:.5 G4:.5 B4:2")
+	addF("Senfoni No.40 (Mozart)", "Klasik & Barok", 132, "D#5:.5 D5:.5 D5:1 D#5:.5 D5:.5 D5:1 D#5:.5 D5:.5 D5:1 A#4:2 C5:.5 A#4:.5 A#4:1 C5:.5 A#4:.5 A#4:1 C5:.5 A#4:.5 A#4:1 G4:2")
+	addF("Row Row Row Your Boat", "Çocuk & Ninniler", 108, "C4:1 C4:1 C4:.75 D4:.25 E4:1 E4:.75 D4:.25 E4:.75 F4:.25 G4:2 C5:.33 C5:.33 C5:.33 G4:.33 G4:.33 G4:.33 E4:.33 E4:.33 E4:.33 C4:.33 C4:.33 C4:.33 G4:.75 F4:.25 E4:.75 D4:.25 C4:2")
+	addF("Oh My Darling Clementine", "Dünya Halk Şarkıları", 104, "D4:1 D4:1 D4:1 G4:3 B4:1 B4:1 B4:1 G4:3 D4:1 G4:1 F#4:1 E4:1 D4:1 D4:3 D4:1 D4:1 D4:1 G4:3 B4:1 B4:1 B4:1 G4:3 D4:1 G4:1 E4:1 D4:1 C4:1 G3:3")
+
 end
 
 -- "Populer" sekmesindeki sira (var olmayan adlar sessizce atlanir)
 Hub.popular = {
-	"Für Elise", "Carol of the Bells", "Buz Fırtınası (Hızlı Rus Tarzı, Orijinal)", "Ay Işığı Sonatı (arpej)", "Eine Kleine Nachtmusik (Mozart)", "Kuğu Gölü Teması", "Pachelbel Canon", "Türk Marşı (Mozart)",
+	"Für Elise", "Carol of the Bells", "Buz Fırtınası (Hızlı Rus Tarzı, Orijinal)", "Ay Işığı Sonatı (arpej)", "Brahms'ın Ninnisi (Brahms)", "Auld Lang Syne", "Oh When the Saints", "Yankee Doodle", "Sakura Sakura (Japon Halk Ezgisi)", "La Cucaracha", "We Wish You a Merry Christmas", "Deck the Halls", "Joy to the World", "Adeste Fideles (Gel Ey Sadık Olanlar)", "Beethoven 5. Senfoni (Kader)", "Toccata ve Füg Re Minör (Bach)", "Minuet in G (Bach)", "Senfoni No.40 (Mozart)", "Row Row Row Your Boat", "Oh My Darling Clementine", "Eine Kleine Nachtmusik (Mozart)", "Kuğu Gölü Teması", "Pachelbel Canon", "Türk Marşı (Mozart)",
 	"Korobeiniki (Tetris A)", "Neşeye Övgü (Beethoven)", "Jingle Bells", "Bumblebee Uçuşu (Rimsky-Korsakov) ~", "Dağ Kralının Salonunda (Grieg)",
 	"The Entertainer ~", "Can-Can (Offenbach)", "Happy Birthday", "Nocturne Op.9 No.2 (Chopin)", "Gymnopédie No.1 (Satie)", "Clair de Lune (Debussy) ~",
 	"Wilhelm Tell Uvertürü Finali", "Şeker Perisi Dansı (Çaykovski)", "Greensleeves", "Sessiz Gece (Silent Night)", "Üsküdar'a Gider İken ~",
@@ -6823,6 +6890,7 @@ local function diffText()
 	return table.concat(out, "\n")
 end
 Hub.aboutFn = function() return "X HUB " .. VERSION .. "  -  By ripdeath + XTurkX\n\n"
+	.. L("v1.3: +3.060 şarkı (toplam 21.060), 16 sevilen telifsiz parça, pencere gölgesi, düğme efektleri, canlı ekolayzer.") .. "\n"
 	.. L("v1.2: yeni modern menü (cam efekti, Aurora arka plan, yeni temalar), büyük açılış, kaydırılabilir alt oynatma çubuğu, 18 kategori × 1000 şarkı (18.000), daha müzikal besteci.") .. "\n"
 	.. L("v1.1: çalma listeleri, içe/dışa aktarma, nota görselleştirici, parça başına hız/transpoze, geri sayım, özel tema, mobil düğmeler, güncelleme kontrolü, hata raporu, 8 yeni tam parça.") .. "\n"
 	.. L("v1.0: yeni ad X Hub; her kategoride 250 şarkı (13.500+ parça, süreleri 1 dakikadan uzun); Popüler sekmesi (Für Elise, Carol of the Bells, Canon, Türk Marşı...); Şarkı Ekle sekmesi (tekrar eklemeyi engeller); 5 dil (TR, EN, ES, PT, ID); PC / Mobil (yatay-dikey) düzen; piyanolu açılış; yeni arka planlar; zorluk etiketleri kaldırıldı; hız/transpoze çalarken değişebilir; 'Tuşa basılı kalma süresi' ayarı; sohbet yazarken tuş basmaz; ragdoll boyun düzeltmesi ve birçok hata düzeltmesi.") .. "\n"
@@ -6960,6 +7028,15 @@ do
 		Font = Enum.Font.GothamBold, TextSize = 11, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd,
 		Text = "♪ " .. TOTALSONGS })
 	bind(chip, "TextColor3", "sub")
+	Hub.eq = {}
+	local eqf = new("Frame", { Parent = header, BackgroundTransparency = 1, Position = UDim2.fromOffset(Hub.mobile and 172 or 178, 14), Size = UDim2.fromOffset(32, 16), ZIndex = 6 })
+	for i = 1, 5 do
+		local bar = new("Frame", { Parent = eqf, AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromOffset((i - 1) * 6, 16), Size = UDim2.fromOffset(4, 3),
+			BorderSizePixel = 0, ZIndex = 6 })
+		bind(bar, "BackgroundColor3", "acc")
+		corner(bar, 2)
+		Hub.eq[i] = bar
+	end
 
 	-- ===== menu arka plan dekoru =====
 	local decor = new("Frame", { Name = "Decor", Parent = main, BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), BorderSizePixel = 0,
@@ -7050,6 +7127,7 @@ do
 
 	local acc6, t0 = 0, os.clock()
 	connect(RunService.RenderStepped, function(dt)
+		Hub.syncShadow()
 		if not main.Visible then return end
 		if animOn() then
 			local t = os.clock() - t0
@@ -7507,6 +7585,9 @@ connect(RunService.RenderStepped, function(dt)
 		orbStroke.Thickness = 3 + math.sin(t * 3) * 1.5
 		if main.Visible then
 			grad.Rotation = (t * 10) % 360
+			for i, bar in ipairs(Hub.eq) do
+				bar.Size = UDim2.fromOffset(4, (pState == "play") and math.floor(4 + 11 * math.abs(math.sin(t * (3 + i * 1.3) + i))) or 3)
+			end
 			if Hub.strokeGrad then Hub.strokeGrad.Rotation = (t * 40) % 360 end
 			glow1.Position = UDim2.fromScale(0.25 + 0.15 * math.sin(t * 0.6), 0.35 + 0.2 * math.cos(t * 0.5))
 			glow2.Position = UDim2.fromScale(0.75 + 0.12 * math.cos(t * 0.7), 0.65 + 0.18 * math.sin(t * 0.45))
