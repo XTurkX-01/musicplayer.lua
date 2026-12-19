@@ -40,7 +40,7 @@ local function connect(sig, fn)
 	return c
 end
 
-local VERSION = "v1.3"
+local VERSION = "v1.4"
 local FILE = "XHub_v1.json"
 local OLDFILE = "ScriptHub_v1.json"
 local canFS = typeof(writefile) == "function" and typeof(readfile) == "function" and typeof(isfile) == "function"
@@ -808,7 +808,7 @@ T("Alt oynatma çubuğu", "Bottom player bar", "Barra de reproducción inferior"
 T("Alt Oynatma Çubuğu", "Bottom Player Bar", "Barra de reproducción inferior", "Barra de reprodução inferior", "Bilah Pemutar Bawah")
 T("Şarkı açılınca ekranın altında kaydırılabilir oynatma çubuğu gelir (X ile kapatılır, yeni şarkıda tekrar gelir). Açık: hep görünür, Kapalı: hiç görünmez.", "When a song starts, a draggable player bar appears at the bottom (close with X; it returns on the next song). On: always visible, Off: never shown.", "Al iniciar una pieza aparece abajo una barra de reproducción deslizable (se cierra con X; vuelve en la siguiente). Abierto: siempre visible, Cerrado: nunca.", "Ao iniciar uma peça aparece embaixo uma barra de reprodução deslizável (fecha com X; volta na próxima). Aberto: sempre visível, Fechado: nunca.", "Saat lagu dimulai, bilah pemutar yang bisa digeser muncul di bawah (tutup dengan X; muncul lagi di lagu berikutnya). Buka: selalu terlihat, Tutup: tidak pernah.")
 T("v1.2: yeni modern menü (cam efekti, Aurora arka plan, yeni temalar), büyük açılış, kaydırılabilir alt oynatma çubuğu, 18 kategori × 1000 şarkı (18.000), daha müzikal besteci.", "v1.2: new modern menu (glass effect, Aurora background, new themes), bigger intro, draggable bottom player bar, 18 categories × 1000 songs (18,000), more musical composer.", "v1.2: nuevo menú moderno (efecto cristal, fondo Aurora, temas nuevos), inicio más grande, barra inferior deslizable, 18 categorías × 1000 canciones (18.000), compositor más musical.", "v1.2: novo menu moderno (efeito vidro, fundo Aurora, novos temas), abertura maior, barra inferior deslizável, 18 categorias × 1000 músicas (18.000), compositor mais musical.", "v1.2: menu modern baru (efek kaca, latar Aurora, tema baru), pembuka lebih besar, bilah pemutar bawah yang bisa digeser, 18 kategori × 1000 lagu (18.000), komposer lebih musikal.")
-T("v1.3: +3.060 şarkı (toplam 21.060), 16 sevilen telifsiz parça, pencere gölgesi, düğme efektleri, canlı ekolayzer.", "v1.3: +3,060 songs (21,060 total), 16 beloved public-domain pieces, window shadow, button effects, live equalizer.", "v1.3: +3.060 canciones (21.060 en total), 16 piezas queridas de dominio público, sombra de ventana, efectos de botones, ecualizador en vivo.", "v1.3: +3.060 músicas (21.060 no total), 16 peças queridas de domínio público, sombra da janela, efeitos nos botões, equalizador ao vivo.", "v1.3: +3.060 lagu (total 21.060), 16 karya domain publik yang disukai, bayangan jendela, efek tombol, equalizer langsung.")
+T("v1.4: +10.008 şarkı (toplam 31.068). v1.3: 16 sevilen telifsiz parça, pencere gölgesi, düğme efektleri, canlı ekolayzer.", "v1.4: +10,008 songs (31,068 total). v1.3: 16 beloved public-domain pieces, window shadow, button effects, live equalizer.", "v1.4: +10.008 canciones (31.068 en total). v1.3: 16 piezas queridas de dominio público, sombra de ventana, efectos de botones, ecualizador en vivo.", "v1.4: +10.008 músicas (31.068 no total). v1.3: 16 peças queridas de domínio público, sombra da janela, efeitos nos botões, equalizador ao vivo.", "v1.4: +10.008 lagu (total 31.068). v1.3: 16 karya domain publik yang disukai, bayangan jendela, efek tombol, equalizer langsung.")
 T("İnsanların en çok aradığı parçaların tam piyano hali: Für Elise, Carol of the Bells, Canon, Türk Marşı ve daha fazlası.", "The full piano versions of what people search for most: Für Elise, Carol of the Bells, Canon, Turkish March and more.")
 T("Kapalıyken piano çalmaz. ÇAL'a basmak da bunu otomatik açar.", "When off, the piano does not play. Pressing PLAY also turns it on automatically.")
 T("Seçili parçayı çalar. Duraklatılmışsa kaldığı notadan devam eder. Auto Piano kapalıysa kendisi açar.", "Plays the selected piece. If paused, resumes from where it stopped. Turns Auto Piano on if it is off.")
@@ -3478,7 +3478,7 @@ addSongs("Efsane Boss Savaşı (Orijinal)", {
 do
 	local XGEN = {}
 	Hub.gen = XGEN
-	local PER_CAT = 1170
+	local PER_CAT = 1726
 	local ADJ = { "Mavi", "Kızıl", "Altın", "Gümüş", "Sessiz", "Parlak", "Derin", "Uzak", "Gizli", "Serin", "Sıcak", "Yorgun", "Neşeli", "Hüzünlü",
 		"Cesur", "Kayıp", "Eski", "Yeni", "Mor", "Yeşil", "Beyaz", "Kara", "Pembe", "Turuncu", "Hızlı", "Yavaş", "Büyülü", "Özgür", "Sonsuz", "Küçük",
 		"Büyük", "İnce", "Tatlı", "Vahşi", "Sakin", "Coşkulu", "Kristal", "Bulutlu", "Yıldızlı", "Rüzgârlı",
@@ -6890,7 +6890,7 @@ local function diffText()
 	return table.concat(out, "\n")
 end
 Hub.aboutFn = function() return "X HUB " .. VERSION .. "  -  By ripdeath + XTurkX\n\n"
-	.. L("v1.3: +3.060 şarkı (toplam 21.060), 16 sevilen telifsiz parça, pencere gölgesi, düğme efektleri, canlı ekolayzer.") .. "\n"
+	.. L("v1.4: +10.008 şarkı (toplam 31.068). v1.3: 16 sevilen telifsiz parça, pencere gölgesi, düğme efektleri, canlı ekolayzer.") .. "\n"
 	.. L("v1.2: yeni modern menü (cam efekti, Aurora arka plan, yeni temalar), büyük açılış, kaydırılabilir alt oynatma çubuğu, 18 kategori × 1000 şarkı (18.000), daha müzikal besteci.") .. "\n"
 	.. L("v1.1: çalma listeleri, içe/dışa aktarma, nota görselleştirici, parça başına hız/transpoze, geri sayım, özel tema, mobil düğmeler, güncelleme kontrolü, hata raporu, 8 yeni tam parça.") .. "\n"
 	.. L("v1.0: yeni ad X Hub; her kategoride 250 şarkı (13.500+ parça, süreleri 1 dakikadan uzun); Popüler sekmesi (Für Elise, Carol of the Bells, Canon, Türk Marşı...); Şarkı Ekle sekmesi (tekrar eklemeyi engeller); 5 dil (TR, EN, ES, PT, ID); PC / Mobil (yatay-dikey) düzen; piyanolu açılış; yeni arka planlar; zorluk etiketleri kaldırıldı; hız/transpoze çalarken değişebilir; 'Tuşa basılı kalma süresi' ayarı; sohbet yazarken tuş basmaz; ragdoll boyun düzeltmesi ve birçok hata düzeltmesi.") .. "\n"
