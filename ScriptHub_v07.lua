@@ -40,7 +40,7 @@ local function connect(sig, fn)
 	return c
 end
 
-local VERSION = "v1.5"
+local VERSION = "v1.6"
 local FILE = "XHub_v1.json"
 local OLDFILE = "ScriptHub_v1.json"
 local canFS = typeof(writefile) == "function" and typeof(readfile) == "function" and typeof(isfile) == "function"
@@ -854,6 +854,9 @@ T("Kozmik", "Cosmic", "Cósmico", "Cósmico", "Kosmik")
 T("Noel & Tatil", "Holiday & Winter", "Navidad y Vacaciones", "Natal e Férias", "Natal & Liburan")
 T("Marşlar & Halk", "Marches & Folk", "Marchas y Folk", "Marchas e Folk", "Mars & Folk")
 T("Lo-fi & Sakin", "Lo-fi & Calm", "Lo-fi y Calma", "Lo-fi e Calma", "Lo-fi & Tenang")
+T("Sayfa", "Page", "Página", "Página", "Halaman")
+T("• Keman: 100 → 10.000 şarkı (gerçek eserler önce, sonra melodiler)\n• Davul: 100 → 10.000 ritim (20 türden türetilmiş)\n• Piano: +10.005 şarkı, toplam 41.085\n• Keman ve davul listelerinde sayfalama (50'şer), 🎲 rastgele çal", "• Violin: 100 → 10,000 songs (real pieces first, then melodies)\n• Drums: 100 → 10,000 beats (derived from 20 styles)\n• Piano: +10,005 songs, 41,085 total\n• Paging in violin and drum lists (50 per page), 🎲 random play", "• Violín: 100 → 10.000 canciones (primero obras reales, luego melodías)\n• Batería: 100 → 10.000 ritmos (derivados de 20 estilos)\n• Piano: +10.005 canciones, 41.085 en total\n• Páginas en las listas de violín y batería (50 por página), 🎲 aleatorio", "• Violino: 100 → 10.000 músicas (obras reais primeiro, depois melodias)\n• Bateria: 100 → 10.000 ritmos (derivados de 20 estilos)\n• Piano: +10.005 músicas, 41.085 no total\n• Páginas nas listas de violino e bateria (50 por página), 🎲 aleatório", "• Biola: 100 → 10.000 lagu (karya asli dulu, lalu melodi)\n• Drum: 100 → 10.000 ritme (dari 20 gaya)\n• Piano: +10.005 lagu, total 41.085\n• Halaman pada daftar biola dan drum (50 per halaman), 🎲 acak")
+T("v1.6: keman 10.000 şarkı, davul 10.000 ritim, piano +10.005 şarkı (toplam 41.085), sayfalı listeler.", "v1.6: violin 10,000 songs, drums 10,000 beats, piano +10,005 songs (41,085 total), paged lists.", "v1.6: violín 10.000 canciones, batería 10.000 ritmos, piano +10.005 canciones (41.085 en total), listas con páginas.", "v1.6: violino 10.000 músicas, bateria 10.000 ritmos, piano +10.005 músicas (41.085 no total), listas paginadas.", "v1.6: biola 10.000 lagu, drum 10.000 ritme, piano +10.005 lagu (total 41.085), daftar berhalaman.")
 T("İnsanların en çok aradığı parçaların tam piyano hali: Für Elise, Carol of the Bells, Canon, Türk Marşı ve daha fazlası.", "The full piano versions of what people search for most: Für Elise, Carol of the Bells, Canon, Turkish March and more.")
 T("Kapalıyken piano çalmaz. ÇAL'a basmak da bunu otomatik açar.", "When off, the piano does not play. Pressing PLAY also turns it on automatically.")
 T("Seçili parçayı çalar. Duraklatılmışsa kaldığı notadan devam eder. Auto Piano kapalıysa kendisi açar.", "Plays the selected piece. If paused, resumes from where it stopped. Turns Auto Piano on if it is off.")
@@ -3537,7 +3540,7 @@ addSongs("Efsane Boss Savaşı (Orijinal)", {
 do
 	local XGEN = {}
 	Hub.gen = XGEN
-	local PER_CAT = 2072
+	local PER_CAT = 2739
 	local ADJ = { "Mavi", "Kızıl", "Altın", "Gümüş", "Sessiz", "Parlak", "Derin", "Uzak", "Gizli", "Serin", "Sıcak", "Yorgun", "Neşeli", "Hüzünlü",
 		"Cesur", "Kayıp", "Eski", "Yeni", "Mor", "Yeşil", "Beyaz", "Kara", "Pembe", "Turuncu", "Hızlı", "Yavaş", "Büyülü", "Özgür", "Sonsuz", "Küçük",
 		"Büyük", "İnce", "Tatlı", "Vahşi", "Sakin", "Coşkulu", "Kristal", "Bulutlu", "Yıldızlı", "Rüzgârlı",
@@ -6726,36 +6729,44 @@ Hub.addons3 = function()
 	end
 
 	------------------------------------------------------------ KEMAN SARKILARI
+	local KN_MAX = 10000
 	local function buildKeman()
 		local pri = { "Klasik & Barok", "Romantik & Opera", "Marşlar & Halk", "Türk & Doğu Ezgileri", "Noel & Tatil", "Çocuk & Ninniler",
 			"Anime & Epik", "Oyun & Retro", "Lo-fi & Sakin", "Caz & Blues", "Pop & Balad", "Gizem & Korku" }
-		local out, seen = {}, {}
-		local function add(nm) if not seen[nm] and #out < 100 then seen[nm] = true; out[#out + 1] = nm end end
-		for _, minDur in ipairs({ 55, 40 }) do
+		local out, seen, durs = {}, {}, {}
+		local function add(nm, dur) if not seen[nm] and #out < KN_MAX then seen[nm] = true; out[#out + 1] = nm; durs[#out] = dur end end
+		-- once elle yazilmis (gercek) parcalar
+		for _, minDur in ipairs({ 55, 40, 25 }) do
 			for _, cn in ipairs(pri) do
 				for _, sg in ipairs(libCat(cn).songs) do
 					local s = SONGIDX[sg[1]]
-					if s and not s.seed and not sg[1]:find("~", 1, true) and songInfo(sg[1]).dur >= minDur then add(sg[1]) end
+					if s and not s.seed and not sg[1]:find("~", 1, true) and not seen[sg[1]] then
+						local d = songInfo(sg[1]).dur
+						if d >= minDur then add(sg[1], d) end
+					end
 				end
 			end
 		end
-		-- kalan yer: uretilen melodilerden (kategori basina esit)
-		local per = 1
-		while #out < 100 and per < 60 do
+		-- kalan yer: uretilen melodiler (kategoriler arasi dengeli)
+		local cur, n = {}, 0
+		for _, cn in ipairs(pri) do cur[cn] = 1 end
+		local guard = 0
+		while #out < KN_MAX and guard < 4000 do
+			guard = guard + 1
+			local any = false
 			for _, cn in ipairs(pri) do
-				local c = libCat(cn)
-				local picked = 0
-				for i = #c.songs, 1, -1 do
-					local s = SONGIDX[c.songs[i][1]]
-					if s and s.seed and not seen[s.name] then add(s.name); picked = picked + 1; if picked >= 1 then break end end
+				local c = libCat(cn).songs
+				while cur[cn] <= #c do
+					local s = SONGIDX[c[cur[cn]][1]]
+					cur[cn] = cur[cn] + 1
+					if s and s.seed and not seen[s.name] then add(s.name, nil); any = true; break end
 				end
 			end
-			per = per + 1
+			if not any then break end
 		end
 		local songs = {}
-		for _, nm in ipairs(out) do
-			local inf = songInfo(nm)
-			songs[#songs + 1] = { name = nm, bpm = SONGIDX[nm].bpm, dur = inf.dur }
+		for i, nm in ipairs(out) do
+			songs[i] = { name = nm, bpm = SONGIDX[nm].bpm, dur = durs[i] }
 		end
 		return songs
 	end
@@ -6839,13 +6850,38 @@ Hub.addons3 = function()
 		end
 		return table.concat(out, " "), bpm
 	end
+	local DR_MAX = 10000
+	local function specFor(i)
+		if i <= 100 then
+			local g = GR[(i - 1) % 20 + 1]
+			return g, (i - 1) // 20 + 1, g[1] .. " " .. ROM[(i - 1) // 20 + 1]
+		end
+		local x = (i * 7919 + 13) % 2147483647
+		local function r() x = (x * 48271) % 2147483647; return x / 2147483647 end
+		local base = GR[(i - 1) % 20 + 1]
+		local g = { base[1], math.floor(base[2] * (0.8 + 0.45 * r()) + 0.5) }
+		for _, k in ipairs({ "H", "D", "K", "S", "O", "T" }) do g[k] = base[k] end
+		local function flip(key, st, on)
+			local p = g[key] or string.rep(".", 16)
+			g[key] = p:sub(1, st - 1) .. (on and "x" or ".") .. p:sub(st + 1)
+		end
+		for _ = 1, 1 + math.floor(r() * 3) do
+			local st = 2 + math.floor(r() * 15)
+			if st ~= 5 and st ~= 13 then flip("K", st, true) end
+		end
+		if r() < 0.4 then local st = ({ 4, 8, 12, 16 })[1 + math.floor(r() * 4)]; if not (g.K and g.K:sub(st, st) == "x") then flip("S", st, true) end end
+		if g.H and r() < 0.3 then g.H = "xxxxxxxxxxxxxxxx" end
+		if r() < 0.25 then flip("O", ({ 7, 15 })[1 + math.floor(r() * 2)], true) end
+		if r() < 0.2 then flip("T", 16, true) end
+		local v = 1 + math.floor(r() * 5)
+		return g, v, g[1] .. " #" .. i
+	end
 	local function buildDavul()
 		local songs = {}
-		for v = 1, 5 do
-			for _, g in ipairs(GR) do
-				local bpm, bars = drumSpec(g, v)
-				songs[#songs + 1] = { name = g[1] .. " " .. ROM[v], bpm = bpm, dur = bars * 4 * 60 / bpm, spec = g, v = v }
-			end
+		for i = 1, DR_MAX do
+			local g, v, nm = specFor(i)
+			local bpm, bars = drumSpec(g, v)
+			songs[i] = { name = nm, bpm = bpm, dur = bars * 4 * 60 / bpm, i = i }
 		end
 		return songs
 	end
@@ -6957,7 +6993,8 @@ Hub.addons3 = function()
 		return evs, t
 	end)
 	mk("davul", "dr_sel", "dr_speed", "dr_mode", buildDavul, function(sg)
-		local text = drumText(sg.spec, sg.v)
+		local gs, gv = specFor(sg.i)
+		local text = drumText(gs, gv)
 		local map = drumMap()
 		local evs, t = {}, 0
 		for tok in text:gmatch("%S+") do
@@ -7430,6 +7467,7 @@ local function diffText()
 	return table.concat(out, "\n")
 end
 Hub.aboutFn = function() return "X HUB " .. VERSION .. "  -  By ripdeath + XTurkX\n\n"
+	.. L("v1.6: keman 10.000 şarkı, davul 10.000 ritim, piano +10.005 şarkı (toplam 41.085), sayfalı listeler.") .. "\n"
 	.. L("v1.5: yeni yan menü + Kozmik tema, Piano/Keman/Davul geçişi, 100 keman şarkısı, 100 davul ritmi, kaydırma düzeltmeleri, 15 kategori, Güncellemeler sekmesi.") .. "\n"
 	.. L("v1.4: +10.008 şarkı (toplam 31.068). v1.3: 16 sevilen telifsiz parça, pencere gölgesi, düğme efektleri, canlı ekolayzer.") .. "\n"
 	.. L("v1.2: yeni modern menü (cam efekti, Aurora arka plan, yeni temalar), büyük açılış, kaydırılabilir alt oynatma çubuğu, 18 kategori × 1000 şarkı (18.000), daha müzikal besteci.") .. "\n"
@@ -7929,22 +7967,51 @@ do
 			bind(barFill, "BackgroundColor3", "acc")
 			corner(barFill, 3)
 			local top = yL + 36
-			local list = new("ScrollingFrame", { Parent = row, Position = UDim2.fromOffset(6, top), Size = UDim2.new(1, -12, 1, -(top + 6)), BackgroundTransparency = 1,
+			local songs = inst.list()
+			local PAGE = 50
+			local pages = math.max(1, math.ceil(#songs / PAGE))
+			local page = 1
+			local items = {}
+			local list
+			local pgLbl
+			local function fmtD(sg) return sg.dur and fmtTime(sg.dur / spdOfInst(inst)) or "" end
+			local function buildPage(pg)
+				page = math.clamp(pg, 1, pages)
+				for k, it in pairs(items) do it:Destroy(); items[k] = nil end
+				list.CanvasPosition = Vector2.new(0, 0)
+				for i = (page - 1) * PAGE + 1, math.min(#songs, page * PAGE) do
+					local sg = songs[i]
+					local it = new("TextButton", { Parent = list, LayoutOrder = i, Size = UDim2.new(1, -6, 0, 34), Font = Enum.Font.Gotham, TextSize = 13,
+						TextXAlignment = Enum.TextXAlignment.Left, BorderSizePixel = 0, AutoButtonColor = false, RichText = true, TextColor3 = Color3.new(1, 1, 1),
+						TextTruncate = Enum.TextTruncate.AtEnd, Text = "" })
+					corner(it, 6)
+					new("UIPadding", { Parent = it, PaddingLeft = UDim.new(0, 10) })
+					it.Text = "<b>" .. i .. ".</b> " .. esc(sg.name) .. "   <font size=\"10\">" .. fmtD(sg) .. "</font>"
+					it.Activated:Connect(function() inst.play(i) end)
+					items[i] = it
+				end
+				if pgLbl then pgLbl.Text = L("Sayfa") .. " " .. page .. " / " .. pages .. "   (" .. #songs .. ")" end
+				if Hub.instMark then Hub.instMark() end
+			end
+			local function pbtn(x, right, w, txt, fn)
+				local b = btn(row, 0, top, w, 28, txt)
+				b.Position = right and UDim2.new(1, -x, 0, top) or UDim2.fromOffset(x, top)
+				if right then b.AnchorPoint = Vector2.new(1, 0) end
+				b.Activated:Connect(fn)
+				return b
+			end
+			pbtn(8, false, 36, "«", function() buildPage(page - 10) end)
+			pbtn(48, false, 36, "‹", function() buildPage(page - 1) end)
+			pbtn(8, true, 36, "»", function() buildPage(page + 10) end)
+			pbtn(48, true, 36, "›", function() buildPage(page + 1) end)
+			pbtn(88, true, 40, "🎲", function() inst.play(math.random(#songs)); buildPage(math.ceil(inst.idx / PAGE)) end)
+			pgLbl = new("TextLabel", { Parent = row, BackgroundTransparency = 1, Position = UDim2.fromOffset(90, top), Size = UDim2.new(1, -90 - 140, 0, 28),
+				Font = Enum.Font.GothamBold, TextSize = 12, Text = "" })
+			bind(pgLbl, "TextColor3", "sub")
+			list = new("ScrollingFrame", { Parent = row, Position = UDim2.fromOffset(6, top + 32), Size = UDim2.new(1, -12, 1, -(top + 38)), BackgroundTransparency = 1,
 				BorderSizePixel = 0, ScrollBarThickness = 4, CanvasSize = UDim2.new(0, 0, 0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y })
 			bind(list, "ScrollBarImageColor3", "acc")
 			new("UIListLayout", { Parent = list, Padding = UDim.new(0, 3), SortOrder = Enum.SortOrder.LayoutOrder })
-			local songs = inst.list()
-			local items = {}
-			for i, sg in ipairs(songs) do
-				local it = new("TextButton", { Parent = list, LayoutOrder = i, Size = UDim2.new(1, -6, 0, 34), Font = Enum.Font.Gotham, TextSize = 13,
-					TextXAlignment = Enum.TextXAlignment.Left, BorderSizePixel = 0, AutoButtonColor = false, RichText = true, TextColor3 = Color3.new(1, 1, 1),
-					TextTruncate = Enum.TextTruncate.AtEnd, Text = "" })
-				corner(it, 6)
-				new("UIPadding", { Parent = it, PaddingLeft = UDim.new(0, 10) })
-				it.Text = "<b>" .. i .. ".</b> " .. esc(sg.name) .. "   <font size=\"10\">" .. fmtTime(sg.dur / spdOfInst(inst)) .. "</font>"
-				it.Activated:Connect(function() inst.play(i) end)
-				items[i] = it
-			end
 			local function spd() return tostring(S[inst.speedId] or "1x") end
 			local function cycle(id, opts)
 				local cur = S[id]
@@ -7966,7 +8033,7 @@ do
 				if not info.Parent then return false end
 				local sg = songs[inst.idx]
 				local pos = (inst.state == "play") and math.min(os.clock() - inst.t0, inst.total) or 0
-				local tot = (inst.state == "play" and inst.total > 0) and inst.total or ((sg and sg.dur or 0) / spdOfInst(inst))
+				local tot = (inst.state == "play" and inst.total > 0) and inst.total or (((sg and sg.dur) or 0) / spdOfInst(inst))
 				info.Text = (inst.state == "play" and "▶ " or "■ ") .. esc(sg and sg.name or "-") .. "   " .. fmtTime(pos) .. " / " .. fmtTime(tot)
 				barFill.Size = UDim2.fromScale(tot > 0 and math.clamp(pos / tot, 0, 1) or 0, 1)
 				return true
@@ -7979,13 +8046,9 @@ do
 			bMode.Activated:Connect(function() cycle(inst.modeId, { "Tek", "Tekrar", "Sırayla", "Karışık" }); mark() end)
 			inst.idx = math.clamp(tonumber(S[inst.selId]) or 1, 1, #songs)
 			Hub.instUI[inst.id] = { tick = tick, mark = mark }
+			buildPage(math.ceil(inst.idx / PAGE))
 			mark()
 			tick()
-			if list.CanvasPosition and inst.idx > 6 then
-				task.delay(0.1, function()
-					if list.Parent then list.CanvasPosition = Vector2.new(0, math.max(0, (inst.idx - 3) * 37)) end
-				end)
-			end
 		end
 		Hub.instMark = function()
 			for _, u in pairs(Hub.instUI) do pcall(u.mark) end
@@ -8005,6 +8068,7 @@ do
 
 		-- ===== GUNCELLEMELER SEKMESI (en yeni en ustte)
 		local UP = {
+			{ "Update 7  ·  v1.6", "• Keman: 100 → 10.000 şarkı (gerçek eserler önce, sonra melodiler)\n• Davul: 100 → 10.000 ritim (20 türden türetilmiş)\n• Piano: +10.005 şarkı, toplam 41.085\n• Keman ve davul listelerinde sayfalama (50'şer), 🎲 rastgele çal" },
 			{ "Update 6  ·  v1.5", "• Yeni menü düzeni: sol yan menü, yeni Kozmik renk teması\n• Üstte Piano / Keman / Davul geçişi\n• Keman menüsü: 100 şarkı, tek sesli melodi, tuşlar ayarlanabilir\n• Davul menüsü: 100 ritim (20 tür × 5 hız), tuşlar ayarlanabilir\n• Kaydırma hataları düzeltildi: sayfa en üste atlamıyor, kaydırma kilitlenmiyor\n• Kategoriler 18 → 15 (Noel & Tatil, Marşlar & Halk, Lo-fi & Sakin)\n• Yeni: Uyku zamanlayıcı, Anti-AFK, Güncellemeler sekmesi\n• Piano kütüphanesi: 31.080 şarkı" },
 			{ "Update 5  ·  v1.4", "• +10.008 şarkı (toplam 31.068)" },
 			{ "Update 4  ·  v1.3", "• +3.060 şarkı (toplam 21.060)\n• 16 sevilen telifsiz parça: Brahms Ninni, Auld Lang Syne, Sakura, Beethoven 5. Senfoni, Bach Toccata...\n• Pencere gölgesi, düğme efektleri, canlı ekolayzer" },
