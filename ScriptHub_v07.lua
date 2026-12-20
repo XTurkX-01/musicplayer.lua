@@ -40,7 +40,7 @@ local function connect(sig, fn)
 	return c
 end
 
-local VERSION = "v1.6"
+local VERSION = "v1.7"
 local FILE = "XHub_v1.json"
 local OLDFILE = "ScriptHub_v1.json"
 local canFS = typeof(writefile) == "function" and typeof(readfile) == "function" and typeof(isfile) == "function"
@@ -857,6 +857,8 @@ T("Lo-fi & Sakin", "Lo-fi & Calm", "Lo-fi y Calma", "Lo-fi e Calma", "Lo-fi & Te
 T("Sayfa", "Page", "Página", "Página", "Halaman")
 T("• Keman: 100 → 10.000 şarkı (gerçek eserler önce, sonra melodiler)\n• Davul: 100 → 10.000 ritim (20 türden türetilmiş)\n• Piano: +10.005 şarkı, toplam 41.085\n• Keman ve davul listelerinde sayfalama (50'şer), 🎲 rastgele çal", "• Violin: 100 → 10,000 songs (real pieces first, then melodies)\n• Drums: 100 → 10,000 beats (derived from 20 styles)\n• Piano: +10,005 songs, 41,085 total\n• Paging in violin and drum lists (50 per page), 🎲 random play", "• Violín: 100 → 10.000 canciones (primero obras reales, luego melodías)\n• Batería: 100 → 10.000 ritmos (derivados de 20 estilos)\n• Piano: +10.005 canciones, 41.085 en total\n• Páginas en las listas de violín y batería (50 por página), 🎲 aleatorio", "• Violino: 100 → 10.000 músicas (obras reais primeiro, depois melodias)\n• Bateria: 100 → 10.000 ritmos (derivados de 20 estilos)\n• Piano: +10.005 músicas, 41.085 no total\n• Páginas nas listas de violino e bateria (50 por página), 🎲 aleatório", "• Biola: 100 → 10.000 lagu (karya asli dulu, lalu melodi)\n• Drum: 100 → 10.000 ritme (dari 20 gaya)\n• Piano: +10.005 lagu, total 41.085\n• Halaman pada daftar biola dan drum (50 per halaman), 🎲 acak")
 T("v1.6: keman 10.000 şarkı, davul 10.000 ritim, piano +10.005 şarkı (toplam 41.085), sayfalı listeler.", "v1.6: violin 10,000 songs, drums 10,000 beats, piano +10,005 songs (41,085 total), paged lists.", "v1.6: violín 10.000 canciones, batería 10.000 ritmos, piano +10.005 canciones (41.085 en total), listas con páginas.", "v1.6: violino 10.000 músicas, bateria 10.000 ritmos, piano +10.005 músicas (41.085 no total), listas paginadas.", "v1.6: biola 10.000 lagu, drum 10.000 ritme, piano +10.005 lagu (total 41.085), daftar berhalaman.")
+T("• Piano: +20.010 şarkı, toplam 61.095\n• Keman: 30.000 şarkı\n• Davul: 30.000 ritim\n• « » düğmeleri 40 sayfa atlar, 🎲 rastgele çalar", "• Piano: +20,010 songs, 61,095 total\n• Violin: 30,000 songs\n• Drums: 30,000 beats\n• « » buttons jump 40 pages, 🎲 plays random", "• Piano: +20.010 canciones, 61.095 en total\n• Violín: 30.000 canciones\n• Batería: 30.000 ritmos\n• Los botones « » saltan 40 páginas, 🎲 reproduce al azar", "• Piano: +20.010 músicas, 61.095 no total\n• Violino: 30.000 músicas\n• Bateria: 30.000 ritmos\n• Os botões « » pulam 40 páginas, 🎲 toca aleatório", "• Piano: +20.010 lagu, total 61.095\n• Biola: 30.000 lagu\n• Drum: 30.000 ritme\n• Tombol « » lompat 40 halaman, 🎲 putar acak")
+T("v1.7: piano 61.095 şarkı, keman 30.000 şarkı, davul 30.000 ritim.", "v1.7: piano 61,095 songs, violin 30,000 songs, drums 30,000 beats.", "v1.7: piano 61.095 canciones, violín 30.000 canciones, batería 30.000 ritmos.", "v1.7: piano 61.095 músicas, violino 30.000 músicas, bateria 30.000 ritmos.", "v1.7: piano 61.095 lagu, biola 30.000 lagu, drum 30.000 ritme.")
 T("İnsanların en çok aradığı parçaların tam piyano hali: Für Elise, Carol of the Bells, Canon, Türk Marşı ve daha fazlası.", "The full piano versions of what people search for most: Für Elise, Carol of the Bells, Canon, Turkish March and more.")
 T("Kapalıyken piano çalmaz. ÇAL'a basmak da bunu otomatik açar.", "When off, the piano does not play. Pressing PLAY also turns it on automatically.")
 T("Seçili parçayı çalar. Duraklatılmışsa kaldığı notadan devam eder. Auto Piano kapalıysa kendisi açar.", "Plays the selected piece. If paused, resumes from where it stopped. Turns Auto Piano on if it is off.")
@@ -3540,7 +3542,7 @@ addSongs("Efsane Boss Savaşı (Orijinal)", {
 do
 	local XGEN = {}
 	Hub.gen = XGEN
-	local PER_CAT = 2739
+	local PER_CAT = 4073
 	local ADJ = { "Mavi", "Kızıl", "Altın", "Gümüş", "Sessiz", "Parlak", "Derin", "Uzak", "Gizli", "Serin", "Sıcak", "Yorgun", "Neşeli", "Hüzünlü",
 		"Cesur", "Kayıp", "Eski", "Yeni", "Mor", "Yeşil", "Beyaz", "Kara", "Pembe", "Turuncu", "Hızlı", "Yavaş", "Büyülü", "Özgür", "Sonsuz", "Küçük",
 		"Büyük", "İnce", "Tatlı", "Vahşi", "Sakin", "Coşkulu", "Kristal", "Bulutlu", "Yıldızlı", "Rüzgârlı",
@@ -6729,7 +6731,7 @@ Hub.addons3 = function()
 	end
 
 	------------------------------------------------------------ KEMAN SARKILARI
-	local KN_MAX = 10000
+	local KN_MAX = 30000
 	local function buildKeman()
 		local pri = { "Klasik & Barok", "Romantik & Opera", "Marşlar & Halk", "Türk & Doğu Ezgileri", "Noel & Tatil", "Çocuk & Ninniler",
 			"Anime & Epik", "Oyun & Retro", "Lo-fi & Sakin", "Caz & Blues", "Pop & Balad", "Gizem & Korku" }
@@ -6850,7 +6852,7 @@ Hub.addons3 = function()
 		end
 		return table.concat(out, " "), bpm
 	end
-	local DR_MAX = 10000
+	local DR_MAX = 30000
 	local function specFor(i)
 		if i <= 100 then
 			local g = GR[(i - 1) % 20 + 1]
@@ -7467,6 +7469,7 @@ local function diffText()
 	return table.concat(out, "\n")
 end
 Hub.aboutFn = function() return "X HUB " .. VERSION .. "  -  By ripdeath + XTurkX\n\n"
+	.. L("v1.7: piano 61.095 şarkı, keman 30.000 şarkı, davul 30.000 ritim.") .. "\n"
 	.. L("v1.6: keman 10.000 şarkı, davul 10.000 ritim, piano +10.005 şarkı (toplam 41.085), sayfalı listeler.") .. "\n"
 	.. L("v1.5: yeni yan menü + Kozmik tema, Piano/Keman/Davul geçişi, 100 keman şarkısı, 100 davul ritmi, kaydırma düzeltmeleri, 15 kategori, Güncellemeler sekmesi.") .. "\n"
 	.. L("v1.4: +10.008 şarkı (toplam 31.068). v1.3: 16 sevilen telifsiz parça, pencere gölgesi, düğme efektleri, canlı ekolayzer.") .. "\n"
@@ -8000,9 +8003,9 @@ do
 				b.Activated:Connect(fn)
 				return b
 			end
-			pbtn(8, false, 36, "«", function() buildPage(page - 10) end)
+			pbtn(8, false, 36, "«", function() buildPage(page - 40) end)
 			pbtn(48, false, 36, "‹", function() buildPage(page - 1) end)
-			pbtn(8, true, 36, "»", function() buildPage(page + 10) end)
+			pbtn(8, true, 36, "»", function() buildPage(page + 40) end)
 			pbtn(48, true, 36, "›", function() buildPage(page + 1) end)
 			pbtn(88, true, 40, "🎲", function() inst.play(math.random(#songs)); buildPage(math.ceil(inst.idx / PAGE)) end)
 			pgLbl = new("TextLabel", { Parent = row, BackgroundTransparency = 1, Position = UDim2.fromOffset(90, top), Size = UDim2.new(1, -90 - 140, 0, 28),
@@ -8068,6 +8071,7 @@ do
 
 		-- ===== GUNCELLEMELER SEKMESI (en yeni en ustte)
 		local UP = {
+			{ "Update 8  ·  v1.7", "• Piano: +20.010 şarkı, toplam 61.095\n• Keman: 30.000 şarkı\n• Davul: 30.000 ritim\n• « » düğmeleri 40 sayfa atlar, 🎲 rastgele çalar" },
 			{ "Update 7  ·  v1.6", "• Keman: 100 → 10.000 şarkı (gerçek eserler önce, sonra melodiler)\n• Davul: 100 → 10.000 ritim (20 türden türetilmiş)\n• Piano: +10.005 şarkı, toplam 41.085\n• Keman ve davul listelerinde sayfalama (50'şer), 🎲 rastgele çal" },
 			{ "Update 6  ·  v1.5", "• Yeni menü düzeni: sol yan menü, yeni Kozmik renk teması\n• Üstte Piano / Keman / Davul geçişi\n• Keman menüsü: 100 şarkı, tek sesli melodi, tuşlar ayarlanabilir\n• Davul menüsü: 100 ritim (20 tür × 5 hız), tuşlar ayarlanabilir\n• Kaydırma hataları düzeltildi: sayfa en üste atlamıyor, kaydırma kilitlenmiyor\n• Kategoriler 18 → 15 (Noel & Tatil, Marşlar & Halk, Lo-fi & Sakin)\n• Yeni: Uyku zamanlayıcı, Anti-AFK, Güncellemeler sekmesi\n• Piano kütüphanesi: 31.080 şarkı" },
 			{ "Update 5  ·  v1.4", "• +10.008 şarkı (toplam 31.068)" },
