@@ -32,6 +32,7 @@ if genv and genv.__SCRIPTHUB then pcall(genv.__SCRIPTHUB.Destroy) end
 local Hub = { Features = {}, Order = {}, Conns = {}, State = {}, CatList = {}, Cleanups = {} }
 if genv then genv.__SCRIPTHUB = Hub end
 local S = Hub.State
+local L
 Hub.notify = function() end
 
 local function connect(sig, fn)
@@ -40,7 +41,7 @@ local function connect(sig, fn)
 	return c
 end
 
-local VERSION = "v1.7"
+local VERSION = "v1.8"
 local FILE = "XHub_v1.json"
 local OLDFILE = "ScriptHub_v1.json"
 local canFS = typeof(writefile) == "function" and typeof(readfile) == "function" and typeof(isfile) == "function"
@@ -206,7 +207,7 @@ end
 S.lang = Hub.lang
 Hub.LANGS, Hub.LANGNAME = LANGS, LANGNAME
 -- L("Turkce metin", ...): secili dile cevirir (sozlukte yoksa Ingilizce, o da yoksa Turkce); ... varsa string.format uygular
-local function L(s, ...)
+L = function(s, ...)
 	if type(s) ~= "string" then return s end
 	local r = s
 	if Hub.lang ~= "tr" then
@@ -859,6 +860,11 @@ T("• Keman: 100 → 10.000 şarkı (gerçek eserler önce, sonra melodiler)\n�
 T("v1.6: keman 10.000 şarkı, davul 10.000 ritim, piano +10.005 şarkı (toplam 41.085), sayfalı listeler.", "v1.6: violin 10,000 songs, drums 10,000 beats, piano +10,005 songs (41,085 total), paged lists.", "v1.6: violín 10.000 canciones, batería 10.000 ritmos, piano +10.005 canciones (41.085 en total), listas con páginas.", "v1.6: violino 10.000 músicas, bateria 10.000 ritmos, piano +10.005 músicas (41.085 no total), listas paginadas.", "v1.6: biola 10.000 lagu, drum 10.000 ritme, piano +10.005 lagu (total 41.085), daftar berhalaman.")
 T("• Piano: +20.010 şarkı, toplam 61.095\n• Keman: 30.000 şarkı\n• Davul: 30.000 ritim\n• « » düğmeleri 40 sayfa atlar, 🎲 rastgele çalar", "• Piano: +20,010 songs, 61,095 total\n• Violin: 30,000 songs\n• Drums: 30,000 beats\n• « » buttons jump 40 pages, 🎲 plays random", "• Piano: +20.010 canciones, 61.095 en total\n• Violín: 30.000 canciones\n• Batería: 30.000 ritmos\n• Los botones « » saltan 40 páginas, 🎲 reproduce al azar", "• Piano: +20.010 músicas, 61.095 no total\n• Violino: 30.000 músicas\n• Bateria: 30.000 ritmos\n• Os botões « » pulam 40 páginas, 🎲 toca aleatório", "• Piano: +20.010 lagu, total 61.095\n• Biola: 30.000 lagu\n• Drum: 30.000 ritme\n• Tombol « » lompat 40 halaman, 🎲 putar acak")
 T("v1.7: piano 61.095 şarkı, keman 30.000 şarkı, davul 30.000 ritim.", "v1.7: piano 61,095 songs, violin 30,000 songs, drums 30,000 beats.", "v1.7: piano 61.095 canciones, violín 30.000 canciones, batería 30.000 ritmos.", "v1.7: piano 61.095 músicas, violino 30.000 músicas, bateria 30.000 ritmos.", "v1.7: piano 61.095 lagu, biola 30.000 lagu, drum 30.000 ritme.")
+T("• Alt oynatma çubuğu kaldırıldı\n• Yeni mini panel: şarkı açılınca otomatik gelir (piano, keman, davul)\n• Mini panelde durdur, geç, geri, BPM ±5 ve orijinal BPM'e dön, KAPAT\n• Çalma tempoyu daha doğru tutar (hızlı notalarda yavaşlama giderildi)\n• Hatalar giderildi: hata bildirimi ve özel tema uygulama düğmesi", "• Bottom player bar removed\n• New mini panel: opens automatically when a song starts (piano, violin, drums)\n• Mini panel: stop, next/previous, BPM ±5, back to original BPM, CLOSE\n• More accurate tempo (slowdown on fast notes fixed)\n• Bugs fixed: error notification and the custom theme apply button", "• Barra inferior eliminada\n• Nuevo mini panel: se abre solo al empezar una canción (piano, violín, batería)\n• Mini panel: parar, siguiente/anterior, BPM ±5, volver al BPM original, CERRAR\n• Tempo más preciso (corregida la ralentización en notas rápidas)\n• Errores corregidos: aviso de error y botón del tema personalizado", "• Barra inferior removida\n• Novo mini painel: abre sozinho quando a música começa (piano, violino, bateria)\n• Mini painel: parar, próxima/anterior, BPM ±5, voltar ao BPM original, FECHAR\n• Andamento mais preciso (lentidão em notas rápidas corrigida)\n• Erros corrigidos: aviso de erro e botão do tema personalizado", "• Bilah pemutar bawah dihapus\n• Mini panel baru: terbuka otomatis saat lagu mulai (piano, biola, drum)\n• Mini panel: stop, berikut/sebelumnya, BPM ±5, kembali ke BPM asli, TUTUP\n• Tempo lebih akurat (perlambatan pada nada cepat diperbaiki)\n• Bug diperbaiki: notifikasi error dan tombol tema kustom")
+T("v1.8: alt çubuk kalktı, otomatik açılan mini panel (BPM ayarı, geç, durdur, kapat), tempo düzeltmesi, hata düzeltmeleri.", "v1.8: bottom bar removed, auto-opening mini panel (BPM, skip, stop, close), tempo fix, bug fixes.", "v1.8: barra inferior eliminada, mini panel automático (BPM, saltar, parar, cerrar), arreglo de tempo y errores.", "v1.8: barra inferior removida, mini painel automático (BPM, pular, parar, fechar), correção de andamento e erros.", "v1.8: bilah bawah dihapus, mini panel otomatis (BPM, lewati, stop, tutup), perbaikan tempo dan bug.")
+T("ORİJİNAL", "ORIGINAL", "ORIGINAL", "ORIGINAL", "ASLI")
+T("Mini panel (şarkı açılınca otomatik gelir)", "Mini panel (opens automatically with a song)", "Mini panel (se abre solo con la canción)", "Mini painel (abre sozinho com a música)", "Mini panel (terbuka otomatis saat lagu)")
+T("Şarkı başlayınca küçük, sürüklenebilir bir panel açılır: durdur, önceki/sonraki, BPM ayarı. KAPAT: o şarkı için gizler, yeni şarkıda tekrar gelir.", "A small draggable panel opens when a song starts: stop, previous/next, BPM. CLOSE hides it for that song; it returns on the next song.", "Al empezar una canción se abre un panel pequeño y arrastrable: parar, anterior/siguiente, BPM. CERRAR lo oculta para esa canción y vuelve con la siguiente.", "Ao iniciar a música abre um painel pequeno e arrastável: parar, anterior/próxima, BPM. FECHAR oculta nessa música e volta na próxima.", "Panel kecil yang bisa digeser terbuka saat lagu mulai: stop, sebelumnya/berikut, BPM. TUTUP menyembunyikannya untuk lagu itu dan muncul lagi di lagu berikutnya.")
 T("İnsanların en çok aradığı parçaların tam piyano hali: Für Elise, Carol of the Bells, Canon, Türk Marşı ve daha fazlası.", "The full piano versions of what people search for most: Für Elise, Carol of the Bells, Canon, Turkish March and more.")
 T("Kapalıyken piano çalmaz. ÇAL'a basmak da bunu otomatik açar.", "When off, the piano does not play. Pressing PLAY also turns it on automatically.")
 T("Seçili parçayı çalar. Duraklatılmışsa kaldığı notadan devam eder. Auto Piano kapalıysa kendisi açar.", "Plays the selected piece. If paused, resumes from where it stopped. Turns Auto Piano on if it is off.")
@@ -5645,7 +5651,7 @@ end
 -- tek parca; false = durduruldu/degistirildi, true = bitti. Hiz ve transpoze calarken de degistirilebilir.
 local function playEvents(ev, bpm, my, startIdx)
 	beatT0 = os.clock()
-	local t0, acc = os.clock(), 0
+	local t0, acc, lag = os.clock(), 0, 0
 	for i = startIdx, #ev do
 		if playToken ~= my then return false end
 		local spb = 60 / (bpm * speedMul())
@@ -5681,7 +5687,7 @@ local function playEvents(ev, bpm, my, startIdx)
 		end
 		acc = acc + dur
 		local rem = t0 + acc - os.clock()
-		if rem > 0 then task.wait(rem) else task.wait() end
+		if rem > 0 then task.wait(rem) else lag = lag + 1; if lag % 6 == 0 then task.wait() end end
 	end
 	curIdx = #ev + 1
 	return playToken == my
@@ -6000,7 +6006,7 @@ local function delMySong()
 end
 
 -- mini oynatici (kucuk panel): ust satir = baslik + PLAY (paneli ac/kapa) + KAPAT
-local MINI_CLOSED, MINI_OPEN = 40, 236
+local MINI_CLOSED, MINI_OPEN = 40, 282
 local mini
 do
 local W = {}
@@ -6038,12 +6044,12 @@ corner(W.mKnob, 8)
 
 do
 	local defs = {
-		{ "-10", function() PT.seekRel(-10) end },
-		{ "|<", function() playPrev() end },
-		{ ">", function() if pState == "play" then pauseSong() else playCurrent() end end },
-		{ "[]", function() stopSong() end },
-		{ ">|", function() playNext() end },
-		{ "+10", function() PT.seekRel(10) end },
+		{ "-10", function() if not Hub.miniInst() then PT.seekRel(-10) end end },
+		{ "|<", function() local a = Hub.miniInst(); if a then a.next(-1) else playPrev() end end },
+		{ ">", function() local a = Hub.miniInst(); if a then a.stop() else if pState == "play" then pauseSong() else playCurrent() end end end },
+		{ "[]", function() local a = Hub.miniInst(); if a then a.stop() else stopSong() end end },
+		{ ">|", function() local a = Hub.miniInst(); if a then a.next(1) else playNext() end end },
+		{ "+10", function() if not Hub.miniInst() then PT.seekRel(10) end end },
 	}
 	for i, df in ipairs(defs) do
 		local b = new("TextButton", { Parent = W.mBody, ZIndex = 17, Position = UDim2.new(0, 12 + (i - 1) * 49, 0, 58), Size = UDim2.fromOffset(44, 32),
@@ -6055,12 +6061,44 @@ do
 	end
 end
 
+-- BPM satiri: -5 / +5 / orijinale don
+Hub.miniInst = function() local a = Hub.activeInst; if a and a.state == "play" then return a end end
+do
+	local function curBase()
+		local a = Hub.miniInst()
+		if a then
+			local sg = a.list()[a.idx]
+			return sg and sg.bpm or 100, a.speedId, (tonumber((tostring(S[a.speedId] or "1x"):gsub("x", ""))) or 1)
+		end
+		return (curBpm or 100), "pn_speed", speedMul()
+	end
+	local function bump(d)
+		local base, id, mul = curBase()
+		if base <= 0 then return end
+		local nm = math.clamp(((base * mul) + d) / base, 0.25, 3)
+		Hub.set(id, string.format("%.2fx", nm))
+	end
+	local function mk(x, w, txt, fn)
+		local b = new("TextButton", { Parent = W.mBody, ZIndex = 17, Position = UDim2.fromOffset(x, 98), Size = UDim2.fromOffset(w, 32), Font = Enum.Font.GothamBlack,
+			TextSize = 12, Text = txt, TextColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, AutoButtonColor = false })
+		bind(b, "BackgroundColor3", "line")
+		corner(b, 8)
+		b.Activated:Connect(fn)
+		return b
+	end
+	mk(12, 44, "-5", function() bump(-5) end)
+	W.mBpm = new("TextLabel", { Parent = W.mBody, ZIndex = 17, BackgroundTransparency = 1, Position = UDim2.fromOffset(60, 98), Size = UDim2.fromOffset(116, 32),
+		Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = Color3.new(1, 1, 1), Text = "BPM" })
+	mk(180, 44, "+5", function() bump(5) end)
+	mk(232, 76, "ORİJİNAL", function() local _, id = curBase(); Hub.set(id, "1x") end)
+end
+
 -- hata payi cubugu (0-100)
-W.mErrL = new("TextLabel", { Parent = W.mBody, ZIndex = 17, BackgroundTransparency = 1, Position = UDim2.fromOffset(12, 100), Size = UDim2.new(0.6, 0, 0, 16),
+W.mErrL = new("TextLabel", { Parent = W.mBody, ZIndex = 17, BackgroundTransparency = 1, Position = UDim2.fromOffset(12, 144), Size = UDim2.new(0.6, 0, 0, 16),
 	Font = Enum.Font.GothamBold, TextSize = 11, TextColor3 = Color3.fromRGB(170, 170, 185), TextXAlignment = Enum.TextXAlignment.Left, Text = "HATA PAYI (insan gibi çal)" })
-W.mErrV = new("TextLabel", { Parent = W.mBody, ZIndex = 17, BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 100), Size = UDim2.fromOffset(80, 16),
+W.mErrV = new("TextLabel", { Parent = W.mBody, ZIndex = 17, BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 144), Size = UDim2.fromOffset(80, 16),
 	Font = Enum.Font.GothamBlack, TextSize = 12, TextColor3 = Color3.new(1, 1, 1), TextXAlignment = Enum.TextXAlignment.Right, Text = "0 / 100" })
-W.mSegs = new("Frame", { Parent = W.mBody, ZIndex = 17, BackgroundTransparency = 1, Position = UDim2.fromOffset(12, 120), Size = UDim2.new(1, -24, 0, 18) })
+W.mSegs = new("Frame", { Parent = W.mBody, ZIndex = 17, BackgroundTransparency = 1, Position = UDim2.fromOffset(12, 164), Size = UDim2.new(1, -24, 0, 18) })
 new("UIListLayout", { Parent = W.mSegs, FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 3), SortOrder = Enum.SortOrder.LayoutOrder })
 local segs = {}
 for i = 1, 10 do
@@ -6068,8 +6106,8 @@ for i = 1, 10 do
 	corner(sg, 4)
 	segs[i] = sg
 end
-W.mErrHit = new("TextButton", { Parent = W.mBody, ZIndex = 20, Text = "", BackgroundTransparency = 1, Position = UDim2.fromOffset(12, 116), Size = UDim2.new(1, -24, 0, 26), AutoButtonColor = false })
-W.mErrInfo = new("TextLabel", { Parent = W.mBody, ZIndex = 17, BackgroundTransparency = 1, Position = UDim2.fromOffset(12, 146), Size = UDim2.new(1, -24, 0, 34),
+W.mErrHit = new("TextButton", { Parent = W.mBody, ZIndex = 20, Text = "", BackgroundTransparency = 1, Position = UDim2.fromOffset(12, 160), Size = UDim2.new(1, -24, 0, 26), AutoButtonColor = false })
+W.mErrInfo = new("TextLabel", { Parent = W.mBody, ZIndex = 17, BackgroundTransparency = 1, Position = UDim2.fromOffset(12, 190), Size = UDim2.new(1, -24, 0, 34),
 	Font = Enum.Font.Gotham, TextSize = 11, TextColor3 = Color3.fromRGB(200, 200, 212), TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, TextWrapped = true, Text = "" })
 
 local lastErrShown = -1
@@ -6097,8 +6135,8 @@ local function setMiniOpen(v)
 end
 W.mToggle.Activated:Connect(function() setMiniOpen(not miniOpen) end)
 W.mClose.Activated:Connect(function()
-	setMiniOpen(false)
-	Hub.set("pn_mini", false)
+	Hub.miniClosed = true
+	mini.Visible = false
 end)
 W.mSeekHit.InputBegan:Connect(function(i)
 	if not isDown(i) then return end
@@ -6155,19 +6193,64 @@ function Hub.pianoTick(dt)
 	orbLight.Visible = S.pn_enable == true
 	orbBadge.Visible = pState ~= "stop"
 	orbBadge.Text = (pState == "pause") and "II" or ">"
-	if mini.Visible then
-		local nm = PT.activeName()
-		W.mTitle.Text = (pState == "play" and ">> " or (pState == "pause" and "II " or "")) .. tostring(nowPlaying or (S.pn_usecustom and L("Özel metin")) or nm or L("Çalar"))
-		if miniOpen then
-			local total = PT.totalSecs()
-			local pos = seekDrag and (seekFrac * total) or PT.posSecs()
-			W.mTime.Text = L("%s / %s   (%d sn)", fmtTime(pos), fmtTime(total), math.floor(pos + 0.5))
-			if not seekDrag then W.mFill.Size = UDim2.fromScale(total > 0 and math.clamp(pos / total, 0, 1) or 0, 1) end
-			W.mPlay.Text = (pState == "play") and "II" or ">"
-			local sg = SONGIDX[nm]
-			W.mTag.Text = S.pn_usecustom and L("Özel metin") or L(sg and sg.cat or "")
-			paintErr()
-			W.mErrInfo.Text = PT.errInfo() .. (errCount > 0 and ("  ·  " .. L("bu şarkıda %d hata", errCount)) or "") .. "\n" .. L("Yanlış tuş, geç basış veya atlanan nota olarak yansır.")
+	do
+		local ai = Hub.miniInst()
+		local key = (pState ~= "stop") and ("p:" .. tostring(nowPlaying or curName)) or (ai and ("i:" .. ai.id .. ":" .. ai.idx)) or nil
+		if key ~= Hub.miniKey then
+			Hub.miniKey = key
+			if key then
+				Hub.miniClosed = false
+				if S.pn_mini ~= false then mini.Visible = true; setMiniOpen(true) end
+			end
+		end
+		if not key then
+			if mini.Visible then mini.Visible = false end
+		elseif Hub.miniClosed then
+			if mini.Visible then mini.Visible = false end
+		elseif S.pn_mini ~= false and not mini.Visible then
+			mini.Visible = true
+		end
+		if mini.Visible then
+			local ins = ai and pState == "stop"
+			for _, k in ipairs({ "mErrL", "mErrV", "mSegs", "mErrHit", "mErrInfo" }) do W[k].Visible = not ins end
+			local nm = PT.activeName()
+			if ins then
+				local sg = ai.list()[ai.idx]
+				W.mTitle.Text = ">> " .. tostring(sg and sg.name or "")
+			else
+				W.mTitle.Text = (pState == "play" and ">> " or (pState == "pause" and "II " or "")) .. tostring(nowPlaying or (S.pn_usecustom and L("Özel metin")) or nm or L("Çalar"))
+			end
+			if miniOpen then
+				local total, pos
+				if ins then
+					total = ai.total
+					pos = math.min(os.clock() - ai.t0, ai.total)
+				else
+					total = PT.totalSecs()
+					pos = seekDrag and (seekFrac * total) or PT.posSecs()
+				end
+				W.mTime.Text = L("%s / %s   (%d sn)", fmtTime(pos), fmtTime(total), math.floor(pos + 0.5))
+				if not seekDrag then W.mFill.Size = UDim2.fromScale(total > 0 and math.clamp(pos / total, 0, 1) or 0, 1) end
+				W.mPlay.Text = (ins or pState == "play") and "II" or ">"
+				do
+					local base, mul
+					if ins then
+						local sg = ai.list()[ai.idx]
+						base, mul = sg and sg.bpm or 100, tonumber((tostring(S[ai.speedId] or "1x"):gsub("x", ""))) or 1
+					else
+						base, mul = curBpm or 100, speedMul()
+					end
+					W.mBpm.Text = string.format("♩ %d BPM  (%.2fx)", math.floor(base * mul + 0.5), mul)
+				end
+				if ins then
+					W.mTag.Text = L(ai.id == "keman" and "Keman" or "Davul")
+				else
+					local sg = SONGIDX[nm]
+					W.mTag.Text = S.pn_usecustom and L("Özel metin") or L(sg and sg.cat or "")
+					paintErr()
+					W.mErrInfo.Text = PT.errInfo() .. (errCount > 0 and ("  ·  " .. L("bu şarkıda %d hata", errCount)) or "") .. "\n" .. L("Yanlış tuş, geç basış veya atlanan nota olarak yansır.")
+				end
+			end
 		end
 	end
 end
@@ -6240,16 +6323,16 @@ Hub.add { id = "pn_custom", cat = "Şarkı Ekle", group = "Hızlı Özel Metin",
 	placeholder = "C4 D#4:2 R C4+E4+G4" }
 Hub.add { id = "pn_cbpm", cat = "Şarkı Ekle", group = "Hızlı Özel Metin", name = "Özel metin BPM", kind = "slider", default = 120, min = 40, max = 300, step = 1 }
 
-Hub.add { id = "pn_mini", cat = "Piano", group = "Mini Oynatıcı", name = "Mini oynatıcı (PLAY / KAPAT)", kind = "toggle", default = true, new = true,
-	desc = "Küçük sürüklenebilir çubuk. PLAY'a bas: panel açılır (dakika/saniye, geri sarma, hata payı), tekrar bas: kapanır. KAPAT: tamamen gizler.",
-	onChange = function(v) mini.Visible = v end }
+Hub.add { id = "pn_mini", cat = "Piano", group = "Mini Oynatıcı", name = "Mini panel (şarkı açılınca otomatik gelir)", kind = "toggle", default = true, new = true,
+	desc = "Şarkı başlayınca küçük, sürüklenebilir bir panel açılır: durdur, önceki/sonraki, BPM ayarı. KAPAT: o şarkı için gizler, yeni şarkıda tekrar gelir.",
+	onChange = function(v) if not v then mini.Visible = false end end }
 Hub.add { id = "pn_err", cat = "Piano", group = "İnsan Gibi Çalma", name = "Hata payı (0-100)", kind = "slider", default = 0, min = 0, max = 100, step = 1, new = true,
 	desc = "0 = kusursuz. Arttıkça piano zaman zaman yanlış tuşa basar, geç basar ya da notayı atlar. Süre değişmez." }
 Hub.add { id = "pn_errinfo", cat = "Piano", group = "İnsan Gibi Çalma", name = "Hata sıklığı", kind = "info", textFn = function() return PT.errInfo() .. (errCount > 0 and ("\nBu şarkıda şu ana kadar: " .. errCount .. " hata") or "") end, new = true }
 Hub.add { id = "pn_back10", cat = "Piano", group = "Oynatma", name = "10 SN GERİ SAR", kind = "button", onClick = function() PT.seekRel(-10) end, new = true }
 Hub.add { id = "pn_fwd10", cat = "Piano", group = "Oynatma", name = "10 SN İLERİ SAR", kind = "button", onClick = function() PT.seekRel(10) end, new = true }
 
-mini.Visible = S.pn_mini == true
+mini.Visible = false
 Hub.add { id = "pn_key", cat = "Piano", group = "Tuşlar", name = "Başlat/Duraklat tuşu", kind = "key", default = "F6",
 	onPress = function() if pState == "play" then pauseSong() else playCurrent() end end }
 Hub.add { id = "pn_next_key", cat = "Piano", group = "Tuşlar", name = "Sonraki parça tuşu", kind = "key", default = "Period", onPress = playNext }
@@ -6619,7 +6702,7 @@ Hub.addons = function()
 		end
 	end)
 	local function dockVis()
-		local m = S.ui_bigbtn or "Otomatik"
+		local m = "Kapalı"
 		if m == "Kapalı" then return false end
 		if m == "Açık" then return true end
 		return pState ~= "stop" and not dockClosed
@@ -6666,9 +6749,6 @@ Hub.addons = function()
 			end
 		end
 	end)
-	Hub.add { id = "ui_bigbtn", cat = "Piano", group = "Alt Oynatma Çubuğu", name = "Alt oynatma çubuğu", kind = "dropdown", default = "Otomatik",
-		options = { "Otomatik", "Açık", "Kapalı" }, new = V11,
-		desc = "Şarkı açılınca ekranın altında kaydırılabilir oynatma çubuğu gelir (X ile kapatılır, yeni şarkıda tekrar gelir). Açık: hep görünür, Kapalı: hiç görünmez." }
 end
 Hub.addons()
 
@@ -6917,6 +6997,7 @@ Hub.addons3 = function()
 			o.token = o.token + 1
 			local my = o.token
 			o.state = "play"
+			Hub.activeInst = o
 			task.spawn(function()
 				local ok, err = pcall(function()
 					while o.token == my do
@@ -7375,7 +7456,8 @@ Hub.orbPaint = function(force)
 	orbStroke.Color = c:Lerp(Color3.new(1, 1, 1), 0.4)
 	orb.TextColor3 = (pick == "Beyaz") and Color3.fromRGB(30, 30, 36) or Color3.new(1, 1, 1)
 end
-local function applyTheme()
+local applyTheme
+applyTheme = function()
 	Theme = buildTheme(S.ui_theme or "Kırmızı")
 	for i = #binds, 1, -1 do
 		local b = binds[i]
@@ -7394,6 +7476,7 @@ if not S.ui_v15 then
 	S.ui_v15 = true
 	if saved.ui_theme == nil or saved.ui_theme == "Kırmızı" then saved.ui_theme = "Kozmik" end
 end
+Hub.applyTheme = applyTheme
 Hub.add { id = "ui_theme", cat = "Ayarlar", group = "Tema", name = "Renk teması", kind = "dropdown", default = "Kozmik", options = THEMENAMES, onChange = applyTheme }
 Hub.add { id = "ui_bright", cat = "Ayarlar", group = "Tema", name = "Vurgu (kırmızı) parlaklığı", kind = "slider", default = 1, min = 0.5, max = 1.5, step = 0.05,
 	onChange = applyTheme, new = V3 }
@@ -7469,6 +7552,7 @@ local function diffText()
 	return table.concat(out, "\n")
 end
 Hub.aboutFn = function() return "X HUB " .. VERSION .. "  -  By ripdeath + XTurkX\n\n"
+	.. L("v1.8: alt çubuk kalktı, otomatik açılan mini panel (BPM ayarı, geç, durdur, kapat), tempo düzeltmesi, hata düzeltmeleri.") .. "\n"
 	.. L("v1.7: piano 61.095 şarkı, keman 30.000 şarkı, davul 30.000 ritim.") .. "\n"
 	.. L("v1.6: keman 10.000 şarkı, davul 10.000 ritim, piano +10.005 şarkı (toplam 41.085), sayfalı listeler.") .. "\n"
 	.. L("v1.5: yeni yan menü + Kozmik tema, Piano/Keman/Davul geçişi, 100 keman şarkısı, 100 davul ritmi, kaydırma düzeltmeleri, 15 kategori, Güncellemeler sekmesi.") .. "\n"
@@ -7846,7 +7930,7 @@ do
 				for _, id in ipairs({ "ui_cacc", "ui_cbg", "ui_ctext" }) do
 					if not Hub.hex(S[id], nil) then Hub.notify("Geçersiz renk (örnek: #FF3366)"); return end
 				end
-				if S.ui_theme == "Özel" then applyTheme() else Hub.set("ui_theme", "Özel") end
+				if S.ui_theme == "Özel" then Hub.applyTheme() else Hub.set("ui_theme", "Özel") end
 				Hub.notify("Özel tema uygulandı")
 			end }
 
@@ -8071,6 +8155,7 @@ do
 
 		-- ===== GUNCELLEMELER SEKMESI (en yeni en ustte)
 		local UP = {
+			{ "Update 9  ·  v1.8", "• Alt oynatma çubuğu kaldırıldı\n• Yeni mini panel: şarkı açılınca otomatik gelir (piano, keman, davul)\n• Mini panelde durdur, geç, geri, BPM ±5 ve orijinal BPM'e dön, KAPAT\n• Çalma tempoyu daha doğru tutar (hızlı notalarda yavaşlama giderildi)\n• Hatalar giderildi: hata bildirimi ve özel tema uygulama düğmesi" },
 			{ "Update 8  ·  v1.7", "• Piano: +20.010 şarkı, toplam 61.095\n• Keman: 30.000 şarkı\n• Davul: 30.000 ritim\n• « » düğmeleri 40 sayfa atlar, 🎲 rastgele çalar" },
 			{ "Update 7  ·  v1.6", "• Keman: 100 → 10.000 şarkı (gerçek eserler önce, sonra melodiler)\n• Davul: 100 → 10.000 ritim (20 türden türetilmiş)\n• Piano: +10.005 şarkı, toplam 41.085\n• Keman ve davul listelerinde sayfalama (50'şer), 🎲 rastgele çal" },
 			{ "Update 6  ·  v1.5", "• Yeni menü düzeni: sol yan menü, yeni Kozmik renk teması\n• Üstte Piano / Keman / Davul geçişi\n• Keman menüsü: 100 şarkı, tek sesli melodi, tuşlar ayarlanabilir\n• Davul menüsü: 100 ritim (20 tür × 5 hız), tuşlar ayarlanabilir\n• Kaydırma hataları düzeltildi: sayfa en üste atlamıyor, kaydırma kilitlenmiyor\n• Kategoriler 18 → 15 (Noel & Tatil, Marşlar & Halk, Lo-fi & Sakin)\n• Yeni: Uyku zamanlayıcı, Anti-AFK, Güncellemeler sekmesi\n• Piano kütüphanesi: 31.080 şarkı" },
