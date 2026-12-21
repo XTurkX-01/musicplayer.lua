@@ -41,7 +41,7 @@ local function connect(sig, fn)
 	return c
 end
 
-local VERSION = "v1.9"
+local VERSION = "v2.0"
 local FILE = "XHub_v1.json"
 local OLDFILE = "ScriptHub_v1.json"
 local canFS = typeof(writefile) == "function" and typeof(readfile) == "function" and typeof(isfile) == "function"
@@ -912,6 +912,42 @@ T("Toplam çalma süresi", "Total play time", "Tiempo total", "Tempo total", "To
 T("Henüz kayıt yok", "No data yet", "Sin datos", "Sem dados", "Belum ada data")
 T("Dinleme özeti", "Listening summary", "Resumen", "Resumo", "Ringkasan")
 T("v1.9: filtreler, günün şarkısı, A-B tekrar, kayıt modu, Virtual Piano aktarma, kısayollar, istatistik.", "v1.9: filters, song of the day, A-B repeat, recording mode, Virtual Piano import, shortcuts, statistics.", "v1.9: filtros, canción del día, repetición A-B, grabación, importar Virtual Piano, atajos, estadísticas.", "v1.9: filtros, música do dia, repetição A-B, gravação, importar Virtual Piano, atalhos, estatísticas.", "v1.9: filter, lagu hari ini, ulang A-B, rekam, impor Virtual Piano, pintasan, statistik.")
+T("Gitar", "Guitar", "Guitarra", "Violão", "Gitar")
+T("Flüt", "Flute", "Flauta", "Flauta", "Seruling")
+T("Saz", "Saz", "Saz", "Saz", "Saz")
+T("Org", "Organ", "Órgano", "Órgão", "Organ")
+T("🎼 Diğer", "🎼 More", "🎼 Más", "🎼 Mais", "🎼 Lainnya")
+T("Diğer", "More", "Más", "Mais", "Lainnya")
+T("Gitar Şarkıları", "Guitar Songs", "Canciones de guitarra", "Músicas de violão", "Lagu Gitar")
+T("Flüt Şarkıları", "Flute Songs", "Canciones de flauta", "Músicas de flauta", "Lagu Seruling")
+T("Saz Şarkıları", "Saz Songs", "Canciones de saz", "Músicas de saz", "Lagu Saz")
+T("Org Şarkıları", "Organ Songs", "Canciones de órgano", "Músicas de órgão", "Lagu Organ")
+T("Gitar Ayarları", "Guitar Settings", "Ajustes de guitarra", "Ajustes do violão", "Pengaturan Gitar")
+T("Flüt Ayarları", "Flute Settings", "Ajustes de flauta", "Ajustes da flauta", "Pengaturan Seruling")
+T("Saz Ayarları", "Saz Settings", "Ajustes de saz", "Ajustes do saz", "Pengaturan Saz")
+T("Org Ayarları", "Organ Settings", "Ajustes de órgano", "Ajustes do órgão", "Pengaturan Organ")
+T("Akor tutma süresi", "Chord hold time", "Duración del acorde", "Duração do acorde", "Durasi tahan akor")
+T("Şarkı ara...", "Search songs...", "Buscar canciones...", "Buscar músicas...", "Cari lagu...")
+T("Piano Eşliği", "Piano Backing", "Acompañamiento de piano", "Acompanhamento de piano", "Iringan Piano")
+T("Piano çalarken davul eşlik etsin", "Drums accompany piano", "Batería acompaña al piano", "Bateria acompanha o piano", "Drum mengiringi piano")
+T("Eşlik ritmi", "Backing groove", "Ritmo de acompañamiento", "Ritmo de acompanhamento", "Ritme iringan")
+T("Rastgele Ritim", "Random Rhythm", "Ritmo aleatorio", "Ritmo aleatório", "Ritme Acak")
+T("Tür", "Style", "Estilo", "Estilo", "Gaya")
+T("Tempo (BPM)", "Tempo (BPM)", "Tempo (BPM)", "Tempo (BPM)", "Tempo (BPM)")
+T("Yoğunluk", "Density", "Densidad", "Densidade", "Kepadatan")
+T("RASTGELE RİTİM ÜRET VE ÇAL", "GENERATE RANDOM RHYTHM AND PLAY", "GENERAR RITMO ALEATORIO Y TOCAR", "GERAR RITMO ALEATÓRIO E TOCAR", "BUAT RITME ACAK DAN PUTAR")
+T("Görünüm", "Display", "Visualización", "Exibição", "Tampilan")
+T("Klavye göstergesi (basılan tuşlar)", "Keyboard display (pressed keys)", "Teclado en pantalla (teclas pulsadas)", "Teclado na tela (teclas pressionadas)", "Tampilan keyboard (tombol ditekan)")
+T("Çerçeve tempoyla atsın", "Frame pulses with tempo", "El marco late con el tempo", "A moldura pulsa com o tempo", "Bingkai berdenyut sesuai tempo")
+T("Ritim Oyunu", "Rhythm Game", "Juego de ritmo", "Jogo de ritmo", "Game Ritme")
+T("Oyun modu", "Game mode", "Modo de juego", "Modo de jogo", "Mode game")
+T("Oyun hızı", "Game speed", "Velocidad", "Velocidade", "Kecepatan game")
+T("OYUNU BAŞLAT", "START GAME", "INICIAR JUEGO", "INICIAR JOGO", "MULAI GAME")
+T("Puan", "Score", "Puntos", "Pontos", "Skor")
+T("Kombo", "Combo", "Combo", "Combo", "Kombo")
+T("İsabet", "Accuracy", "Precisión", "Precisão", "Akurasi")
+T("BİTİR", "END", "TERMINAR", "ENCERRAR", "SELESAI")
+T("v2.0: Gitar, Flüt, Saz, Org menüleri, ritim oyunu, davul eşliği, klavye göstergesi, arama ve favoriler.", "v2.0: Guitar, Flute, Saz and Organ menus, rhythm game, drum backing, keyboard display, search and favorites.", "v2.0: menús de guitarra, flauta, saz y órgano, juego de ritmo, acompañamiento de batería, teclado en pantalla, búsqueda y favoritos.", "v2.0: menus de violão, flauta, saz e órgão, jogo de ritmo, acompanhamento de bateria, teclado na tela, busca e favoritos.", "v2.0: menu Gitar, Seruling, Saz, Organ, game ritme, iringan drum, tampilan keyboard, pencarian dan favorit.")
 T("İnsanların en çok aradığı parçaların tam piyano hali: Für Elise, Carol of the Bells, Canon, Türk Marşı ve daha fazlası.", "The full piano versions of what people search for most: Für Elise, Carol of the Bells, Canon, Turkish March and more.")
 T("Kapalıyken piano çalmaz. ÇAL'a basmak da bunu otomatik açar.", "When off, the piano does not play. Pressing PLAY also turns it on automatically.")
 T("Seçili parçayı çalar. Duraklatılmışsa kaldığı notadan devam eder. Auto Piano kapalıysa kendisi açar.", "Plays the selected piece. If paused, resumes from where it stopped. Turns Auto Piano on if it is off.")
@@ -1368,6 +1404,7 @@ Hub.langBtn = new("TextButton", { Parent = header, AnchorPoint = Vector2.new(1, 
 	Font = Enum.Font.GothamBold, TextSize = 12, Text = "TR", BorderSizePixel = 0, TextColor3 = Color3.new(1, 1, 1), ZIndex = 6 })
 bind(Hub.langBtn, "BackgroundColor3", "acc")
 corner(Hub.langBtn, 8)
+Hub.extraModes = { ["Gitar"] = "🎸", ["Flüt"] = "🪈", ["Saz"] = "🪕", ["Org"] = "🎛" }
 Hub.modeBtns = {}
 for i, m in ipairs({ { "Piano", "🎹" }, { "Keman", "🎻" }, { "Davul", "🥁" } }) do
 	local b = new("TextButton", { Parent = header, Position = UDim2.fromOffset(150 + (i - 1) * 74, 8), Size = UDim2.fromOffset(70, 28), Font = Enum.Font.GothamBold, TextSize = 12,
@@ -1376,6 +1413,29 @@ for i, m in ipairs({ { "Piano", "🎹" }, { "Keman", "🎻" }, { "Davul", "🥁"
 	corner(b, 14)
 	b.Activated:Connect(function() if Hub.setMode then Hub.setMode(m[1]) end end)
 	Hub.modeBtns[m[1]] = { b = b, icon = m[2], i = i }
+end
+do
+	local b = new("TextButton", { Parent = header, Position = UDim2.fromOffset(150 + 3 * 74, 8), Size = UDim2.fromOffset(60, 28), Font = Enum.Font.GothamBold, TextSize = 11,
+		Text = "🎼 Diğer", BorderSizePixel = 0, TextColor3 = Color3.new(1, 1, 1), ZIndex = 6, AutoButtonColor = false })
+	bind(b, "BackgroundColor3", "acc")
+	corner(b, 14)
+	Hub.modeBtns["Diğer"] = { b = b, icon = "🎼", i = 4, w = 60 }
+	local order = { "Gitar", "Flüt", "Saz", "Org" }
+	local pop = new("Frame", { Name = "ModePop", Parent = main, ZIndex = 60, Visible = false, Size = UDim2.fromOffset(120, #order * 34 + 8), BorderSizePixel = 0 })
+	bind(pop, "BackgroundColor3", "bg2")
+	corner(pop, 10)
+	stroke(pop, 1, "acc")
+	for i, nm in ipairs(order) do
+		local ob = new("TextButton", { Parent = pop, ZIndex = 61, Position = UDim2.fromOffset(6, 4 + (i - 1) * 34), Size = UDim2.new(1, -12, 0, 30), Font = Enum.Font.GothamBold, TextSize = 13,
+			Text = Hub.extraModes[nm] .. " " .. nm, TextColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, AutoButtonColor = false })
+		bind(ob, "BackgroundColor3", "line")
+		corner(ob, 8)
+		ob.Activated:Connect(function() pop.Visible = false; if Hub.setMode then Hub.setMode(nm) end end)
+	end
+	b.Activated:Connect(function()
+		pop.Position = UDim2.fromOffset(b.AbsolutePosition.X - main.AbsolutePosition.X, 42)
+		pop.Visible = not pop.Visible
+	end)
 end
 
 local sidebar = new("ScrollingFrame", { Parent = main, Position = UDim2.fromOffset(8, 50), Size = UDim2.new(1, -16, 0, 34), BackgroundTransparency = 1,
@@ -4147,7 +4207,7 @@ local openDetail
 local rowD, homeRefs = nil, {}
 local HOME = "Ana Sayfa"
 local TABICON = { [HOME] = "🏠", ["Piano"] = "🎹", ["Popüler"] = "🔥", ["Şarkı Ekle"] = "➕", ["Hareket"] = "🏃", ["Animasyon"] = "💃", ["Kamera"] = "🎥", ["Karakter"] = "🧍",
-	["Görsel / HUD"] = "📊", ["Nişangah"] = "🎯", ["Grafik"] = "🖥", ["Ayarlar"] = "⚙️", ["Keman"] = "🎻", ["Davul"] = "🥁", ["Güncellemeler"] = "🆕" }
+	["Görsel / HUD"] = "📊", ["Nişangah"] = "🎯", ["Grafik"] = "🖥", ["Ayarlar"] = "⚙️", ["Keman"] = "🎻", ["Davul"] = "🥁", ["Gitar"] = "🎸", ["Flüt"] = "🪈", ["Saz"] = "🪕", ["Org"] = "🎛", ["Güncellemeler"] = "🆕" }
 local function hexOf(c)
 	return string.format("#%02X%02X%02X", math.floor(c.R * 255 + 0.5), math.floor(c.G * 255 + 0.5), math.floor(c.B * 255 + 0.5))
 end
@@ -4998,7 +5058,7 @@ local function tabsFor(mode)
 	if mode == "Piano" then
 		tabs[1] = HOME
 		for _, c in ipairs(Hub.CatList) do
-			if c ~= "Keman" and c ~= "Davul" and c ~= "Güncellemeler" and c ~= "Ayarlar" then tabs[#tabs + 1] = c end
+			if c ~= "Keman" and c ~= "Davul" and c ~= "Güncellemeler" and c ~= "Ayarlar" and not Hub.extraModes[c] then tabs[#tabs + 1] = c end
 		end
 	elseif has(mode) then
 		tabs[1] = mode
@@ -5011,12 +5071,14 @@ Hub.paintModes = function()
 	local mode = S.ui_mode or "Piano"
 	local narrow = Hub.mobile and Hub.portrait
 	for name, m in pairs(Hub.modeBtns) do
-		local sel = (name == mode)
+		local sel = (name == mode) or (name == "Diğer" and Hub.extraModes[mode] ~= nil)
 		m.b.BackgroundTransparency = sel and 0 or 0.75
 		m.b.TextColor3 = sel and Color3.new(1, 1, 1) or Theme.text
-		m.b.Text = narrow and m.icon or (m.icon .. " " .. L(name))
-		m.b.Size = UDim2.fromOffset(narrow and 38 or 70, 28)
-		m.b.Position = UDim2.fromOffset((narrow and 130 or 150) + (m.i - 1) * (narrow and 41 or 74), 8)
+		local ic, lb = m.icon, name
+		if name == "Diğer" and Hub.extraModes[mode] then ic, lb = Hub.extraModes[mode], mode end
+		m.b.Text = narrow and ic or (ic .. " " .. L(lb))
+		m.b.Size = UDim2.fromOffset(narrow and 30 or (m.w or 70), 28)
+		m.b.Position = UDim2.fromOffset((narrow and 130 or 150) + (m.i - 1) * (narrow and 33 or 74), 8)
 	end
 end
 Hub.applyShell = function()
@@ -5064,7 +5126,7 @@ end
 buildSidebar = function()
 	for k, b in pairs(catButtons) do b:Destroy(); catButtons[k] = nil end
 	local mode = S.ui_mode
-	if mode ~= "Piano" and mode ~= "Keman" and mode ~= "Davul" then mode = "Piano"; S.ui_mode = mode end
+	if mode ~= "Piano" and mode ~= "Keman" and mode ~= "Davul" and not Hub.extraModes[mode] then mode = "Piano"; S.ui_mode = mode end
 	local tabs = tabsFor(mode)
 	for i, cat in ipairs(tabs) do
 		local b = new("TextButton", { Parent = sidebar, LayoutOrder = i, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, 32), Font = Enum.Font.GothamBold,
@@ -6292,7 +6354,7 @@ function Hub.pianoTick(dt)
 					W.mBpm.Text = string.format("♩ %d BPM  (%.2fx)", math.floor(base * mul + 0.5), mul)
 				end
 				if ins then
-					W.mTag.Text = L(ai.id == "keman" and "Keman" or "Davul")
+					W.mTag.Text = L(ai.title or "Davul")
 				else
 					local sg = SONGIDX[nm]
 					W.mTag.Text = S.pn_usecustom and L("Özel metin") or L(sg and sg.cat or "")
@@ -6823,11 +6885,13 @@ Hub.addons3 = function()
 			sendKC(kcOf(ch), true)
 		end
 		heldI[ch] = true
+		if Hub.keyLight then pcall(Hub.keyLight, ch, true) end
 	end
 	local function relCh(ch)
 		if heldI[ch] then
 			sendKC(kcOf(ch), false)
 			heldI[ch] = nil
+			if Hub.keyLight then pcall(Hub.keyLight, ch, false) end
 		end
 	end
 	local function relAll()
@@ -7125,7 +7189,8 @@ Hub.addons3 = function()
 		return evs, t
 	end)
 	mk("davul", "dr_sel", "dr_speed", "dr_mode", buildDavul, function(sg)
-		local gs, gv = specFor(sg.i)
+		local gs, gv
+		if sg.custom then gs, gv = sg.custom, 3 else gs, gv = specFor(sg.i) end
 		local text = drumText(gs, gv)
 		local map = drumMap()
 		local evs, t = {}, 0
@@ -7144,7 +7209,7 @@ Hub.addons3 = function()
 		end
 		return evs, t
 	end)
-	-- davul vurus suresi saniye degil vurus cinsinden: cok kisa tutulur
+	I._h = { mk = mk, pressCh = pressCh, relCh = relCh, keyFor = keyFor, monoOf = monoOf, midiOf = midiOf, spdOf = spdOf, drumText = drumText, drumMap = drumMap, drumSpec = drumSpec, GR = GR, specFor = specFor, SPEEDS = SPEEDS, MODES = MODES }
 	Hub.instStopAll = function()
 		for _, o in pairs(I) do
 			if o.state == "play" then o.stop() end
@@ -7232,7 +7297,7 @@ Hub.addons4 = function()
 		Hub.notify(ok and ok1 or ("Kopyalanamadı: " .. tostring(e)))
 		return ok
 	end
-	S.stats = type(S.stats) == "table" and S.stats or {}
+	S.stats = tbl(saved.stats)
 	S.stats.sec = tonumber(S.stats.sec) or 0
 	S.stats.plays = type(S.stats.plays) == "table" and S.stats.plays or {}
 
@@ -7398,6 +7463,7 @@ Hub.addons4 = function()
 		if pState ~= "stop" and Hub.ab.a then local b = PT.posSecs(); if b > Hub.ab.a + 0.5 then Hub.ab.b = b; Hub.ab.on = true; Hub.notify("Döngü: %s - %s", fmtTime(Hub.ab.a), fmtTime(b)) end end end }
 
 	-- mini panel konumunu hatirla
+	S.ui_mx, S.ui_my = tonumber(saved.ui_mx), tonumber(saved.ui_my)
 	if type(S.ui_mx) == "number" and type(S.ui_my) == "number" then
 		pcall(function() mini.Position = UDim2.fromScale(math.clamp(S.ui_mx, 0.1, 0.9), math.clamp(S.ui_my, 0.02, 0.9)) end)
 	end
@@ -7652,6 +7718,535 @@ Hub.addons4 = function()
 	end
 end
 Hub.addons4()
+
+
+------------------------------------------------------------------ X HUB v2.0: GITAR/FLUT/SAZ/ORG, RITIM OYUNU, DAVUL ESLIGI, KLAVYE GOSTERIMI ...
+Hub.addons5 = function()
+	local V20 = "v2.0"
+	local I = Hub.inst
+	local h = I._h
+	local SPEEDS, MODES = h.SPEEDS, h.MODES
+	S.instfav = tbl(saved.instfav)
+	S.instrec = tbl(saved.instrec)
+	S.instmem = tbl(saved.instmem)
+	I.keman.title = "Keman"
+	I.davul.title = "Davul"
+
+	-------------------------------------------------- YENI ENSTRUMANLAR
+	local function buildList(def)
+		local out, seen, durs = {}, {}, {}
+		local MAX = def.max
+		local function add(nm, dur) if not seen[nm] and #out < MAX then seen[nm] = true; out[#out + 1] = nm; durs[#out] = dur end end
+		for _, minDur in ipairs({ 55, 40, 25 }) do
+			for _, cn in ipairs(def.pri) do
+				for _, sg in ipairs(libCat(cn).songs) do
+					local s = SONGIDX[sg[1]]
+					if s and not s.seed and not sg[1]:find("~", 1, true) and not seen[sg[1]] then
+						local d = songInfo(sg[1]).dur
+						if d >= minDur then add(sg[1], d) end
+					end
+				end
+			end
+		end
+		local cur = {}
+		for _, cn in ipairs(def.pri) do cur[cn] = 1 end
+		local guard = 0
+		while #out < MAX and guard < 4000 do
+			guard = guard + 1
+			local any = false
+			for _, cn in ipairs(def.pri) do
+				local c = libCat(cn).songs
+				while cur[cn] <= #c do
+					local s = SONGIDX[c[cur[cn]][1]]
+					cur[cn] = cur[cn] + 1
+					if s and s.seed and not seen[s.name] then add(s.name, nil); any = true; break end
+				end
+			end
+			if not any then break end
+		end
+		local songs = {}
+		for i, nm in ipairs(out) do songs[i] = { name = nm, bpm = SONGIDX[nm].bpm, dur = durs[i] } end
+		return songs
+	end
+	local function keysOf(def)
+		local k = tostring(S[def.pfx .. "_keys"] or ""):gsub("[^%w]", "")
+		if #k < 7 then k = KEYS end
+		return k
+	end
+	local function evsMono(sg, def)
+		local mono = h.monoOf(Hub.noteText(SONGIDX[sg.name]))
+		local keys, tr, leg = keysOf(def), tonumber(S[def.pfx .. "_tr"]) or 0, tonumber(S[def.pfx .. "_legato"]) or def.legato
+		local evs, t = {}, 0
+		for _, e in ipairs(mono) do
+			if e.midi then
+				local m = e.midi + tr
+				while m < def.lo do m = m + 12 end
+				while m > def.hi do m = m - 12 end
+				local ch, sh = h.keyFor(m, keys)
+				if ch then
+					evs[#evs + 1] = { t = t, d = e.beats * leg, on = function() h.pressCh(ch, sh and S[def.pfx .. "_shift"] ~= false) end, off = function() h.relCh(ch) end }
+				end
+			end
+			t = t + e.beats
+		end
+		return evs, t
+	end
+	local function evsPoly(sg, def)
+		local ev = parse(Hub.noteText(SONGIDX[sg.name]))
+		local keys, tr, leg = keysOf(def), tonumber(S[def.pfx .. "_tr"]) or 0, tonumber(S[def.pfx .. "_legato"]) or def.legato
+		local shiftOk = S[def.pfx .. "_shift"] ~= false
+		local evs, t = {}, 0
+		for _, e in ipairs(ev) do
+			if not e.rest then
+				local ms = {}
+				for _, nm in ipairs(e.names) do
+					local m = h.midiOf(nm)
+					if m then ms[#ms + 1] = m + tr end
+				end
+				table.sort(ms)
+				while #ms > def.voices do table.remove(ms, 1) end
+				local chs, seen = {}, {}
+				for _, m in ipairs(ms) do
+					while m < def.lo do m = m + 12 end
+					while m > def.hi do m = m - 12 end
+					local ch, sh = h.keyFor(m, keys)
+					if ch then
+						local k = ch .. (sh and "#" or "")
+						if not seen[k] then seen[k] = true; chs[#chs + 1] = { ch, sh } end
+					end
+				end
+				if #chs > 0 then
+					evs[#evs + 1] = { t = t, d = e.beats * leg,
+						on = function()
+							for i, c in ipairs(chs) do
+								h.pressCh(c[1], c[2] and shiftOk)
+								if def.strum and i < #chs then task.wait(def.strum) end
+							end
+						end,
+						off = function() for _, c in ipairs(chs) do h.relCh(c[1]) end end }
+				end
+			end
+			t = t + e.beats
+		end
+		return evs, t
+	end
+	local DEF = {
+		{ id = "gitar", cat = "Gitar", pfx = "gt", title = "Gitar", poly = true, voices = 5, strum = 0.012, lo = 40, hi = 88, legato = 0.9, max = 10000,
+			pri = { "Pop & Balad", "Rock & Spor", "Lo-fi & Sakin", "Caz & Blues", "Marşlar & Halk", "Türk & Doğu Ezgileri", "Hip-Hop & Eğlence", "Çocuk & Ninniler", "Klasik & Barok", "Oyun & Retro", "Anime & Epik", "Noel & Tatil" },
+			info = "Gitar akorları hızlıca tek tek basar (strum). Oyundaki gitar tuşları farklıysa 'Tuş sırası'nı düzenle." },
+		{ id = "flut", cat = "Flüt", pfx = "fu", title = "Flüt", poly = false, lo = 72, hi = 100, legato = 0.85, max = 10000,
+			pri = { "Klasik & Barok", "Çocuk & Ninniler", "Türk & Doğu Ezgileri", "Noel & Tatil", "Romantik & Opera", "Lo-fi & Sakin", "Anime & Epik", "Gizem & Korku", "Marşlar & Halk", "Oyun & Retro", "Pop & Balad", "Caz & Blues" },
+			info = "Flüt tek ses (melodi) ve tiz oktavda çalar." },
+		{ id = "saz", cat = "Saz", pfx = "sz", title = "Saz", poly = false, lo = 52, hi = 88, legato = 0.55, max = 10000,
+			pri = { "Türk & Doğu Ezgileri", "Marşlar & Halk", "Romantik & Opera", "Lo-fi & Sakin", "Gizem & Korku", "Çocuk & Ninniler", "Klasik & Barok", "Pop & Balad", "Noel & Tatil", "Oyun & Retro", "Anime & Epik", "Caz & Blues" },
+			info = "Saz/bağlama kısa ve vurmalı notalarla çalar; Türk ve halk ezgileri önde. Nota uzunluğunu kısa tut." },
+		{ id = "org", cat = "Org", pfx = "og", title = "Org", poly = true, voices = 8, lo = 36, hi = 96, legato = 1, max = 10000,
+			pri = { "Klasik & Barok", "Romantik & Opera", "Noel & Tatil", "Gizem & Korku", "Lo-fi & Sakin", "Marşlar & Halk", "Çocuk & Ninniler", "Türk & Doğu Ezgileri", "Oyun & Retro", "Anime & Epik", "Pop & Balad", "Caz & Blues" },
+			info = "Org akorları sonuna kadar basılı tutar. 'Akor tutma süresi' 1 olunca notalar bitene dek basılı kalır." },
+	}
+	for _, def in ipairs(DEF) do
+		local o = h.mk(def.id, def.pfx .. "_sel", def.pfx .. "_speed", def.pfx .. "_mode", function() return buildList(def) end,
+			function(sg) return (def.poly and evsPoly or evsMono)(sg, def) end)
+		o.title = def.title
+		local c, p = def.cat, def.pfx
+		Hub.add { id = p .. "_ui", cat = c, group = def.title .. " Şarkıları", name = def.title, kind = "instr", inst = def.id, new = V20 }
+		Hub.add { id = p .. "_sel", cat = c, name = "Seçili", kind = "hidden", default = 1 }
+		Hub.add { id = p .. "_speed", cat = c, group = def.title .. " Ayarları", name = "Hız", kind = "dropdown", default = "1x", options = SPEEDS, new = V20 }
+		Hub.add { id = p .. "_mode", cat = c, group = def.title .. " Ayarları", name = "Çalma modu", kind = "dropdown", default = "Tek", options = MODES, new = V20 }
+		Hub.add { id = p .. "_tr", cat = c, group = def.title .. " Ayarları", name = "Transpoze (yarım ton)", kind = "slider", default = 0, min = -12, max = 12, step = 1, new = V20 }
+		Hub.add { id = p .. "_legato", cat = c, group = def.title .. " Ayarları", name = (def.id == "org") and "Akor tutma süresi" or "Nota uzunluğu (bağlı çalma)",
+			kind = "slider", default = def.legato, min = 0.3, max = 1, step = 0.05, new = V20 }
+		Hub.add { id = p .. "_shift", cat = c, group = def.title .. " Ayarları", name = "Diyez notalar için Shift bas", kind = "toggle", default = true, new = V20 }
+		Hub.add { id = p .. "_keys", cat = c, group = "Tuş Ayarları", name = "Tuş sırası (alçak → tiz)", kind = "text", default = KEYS, placeholder = KEYS, new = V20 }
+		Hub.add { id = p .. "_info", cat = c, group = "Bilgi", name = "Nasıl çalışır", kind = "info", new = V20, textFn = function() return L(def.info) end }
+	end
+
+	-------------------------------------------------- KEMAN/DAVUL/YENILER: sarki basi hiz hafizasi + son calinanlar
+	local pollAcc = 0
+	connect(RunService.Heartbeat, function(dt)
+		pollAcc = pollAcc + dt
+		if pollAcc < 0.25 then return end
+		pollAcc = 0
+		for id, o in pairs(I) do
+			if type(o) == "table" and o.speedId and o.songs then
+				local sg = o.songs[o.idx]
+				if sg then
+					local nm = sg.name
+					local mem = S.instmem[id]
+					if not mem then mem = {}; S.instmem[id] = mem end
+					local cur = S[o.speedId]
+					if o._ks ~= nm then
+						o._ks = nm
+						if mem[nm] and mem[nm] ~= cur then
+							Hub.set(o.speedId, mem[nm], true)
+							cur = mem[nm]
+							if Hub.instMark then Hub.instMark() end
+						end
+					elseif cur ~= o._sp then
+						mem[nm] = (cur ~= "1x") and cur or nil
+						Hub.save()
+					end
+					o._sp = cur
+					if o.state == "play" and o._rn ~= nm then
+						o._rn = nm
+						local rec = S.instrec[id]
+						if not rec then rec = {}; S.instrec[id] = rec end
+						for i = #rec, 1, -1 do if rec[i] == nm then table.remove(rec, i) end end
+						table.insert(rec, 1, nm)
+						while #rec > 30 do table.remove(rec) end
+						Hub.save()
+					elseif o.state ~= "play" then
+						o._rn = nil
+					end
+				end
+			end
+		end
+	end)
+
+	-------------------------------------------------- DAVUL: PIANO ESLIGI
+	local GRN = {}
+	for _, g in ipairs(h.GR) do GRN[#GRN + 1] = g[1] end
+	local dk = { token = 0, running = false, warned = false }
+	local function dkLoop(my)
+		local spec = h.GR[2]
+		for _, g in ipairs(h.GR) do if g[1] == S.dk_style then spec = g end end
+		local map = h.drumMap()
+		local lanes = { "K", "S", "H", "D", "O", "T" }
+		local step = 0
+		local t = (beatT0 and beatT0 > 0) and beatT0 or os.clock()
+		while dk.token == my and S.dk_on and pState ~= "stop" do
+			if pState == "pause" then
+				task.wait(0.1)
+				t = os.clock()
+			else
+				local now = os.clock()
+				if now - t > 0.6 then t = now end
+				if now >= t then
+					local st = step % 16 + 1
+					local chs = {}
+					for _, l in ipairs(lanes) do
+						if spec[l] and spec[l]:sub(st, st) == "x" and map[l] then chs[#chs + 1] = map[l] end
+					end
+					if step % 128 == 0 and map.C then chs[#chs + 1] = map.C end
+					for _, c in ipairs(chs) do h.pressCh(c, false) end
+					task.delay(0.05, function() for _, c in ipairs(chs) do h.relCh(c) end end)
+					t = t + 60 / (math.max(1, curBpm) * speedMul()) / 4
+					step = step + 1
+				end
+				task.wait()
+			end
+		end
+		if dk.token == my then dk.running = false end
+	end
+	local dkName
+	connect(RunService.Heartbeat, function()
+		if S.dk_on and pState == "play" then
+			if dkName ~= curName then dkName = curName; dk.token = dk.token + 1; dk.running = false end
+			if not dk.running then
+				dk.running = true
+				if not dk.warned then
+					dk.warned = true
+					Hub.notify("Davul eşliği: davul tuşları piano tuşlarıyla aynıysa oyunda çakışır; 'Davul tuşları'nı ayarla")
+				end
+				local my = dk.token
+				task.spawn(dkLoop, my)
+			end
+		elseif pState == "stop" then
+			dkName = nil
+		end
+	end)
+	Hub.add { id = "dk_on", cat = "Davul", group = "Piano Eşliği", name = "Piano çalarken davul eşlik etsin", kind = "toggle", default = false, new = V20,
+		desc = "Piano şarkısı çalarken seçili ritmi şarkının tempoyla birlikte çalar. Davul tuşları oyundaki ayrı davul tuşlarına ayarlı olmalı." }
+	Hub.add { id = "dk_style", cat = "Davul", group = "Piano Eşliği", name = "Eşlik ritmi", kind = "dropdown", default = "Pop Vuruşu", options = GRN, new = V20 }
+
+	-------------------------------------------------- DAVUL: RASTGELE RITIM URETICI
+	Hub.add { id = "rr_style", cat = "Davul", group = "Rastgele Ritim", name = "Tür", kind = "dropdown", default = "Karışık", options = (function()
+		local t = { "Karışık" }; for _, n in ipairs(GRN) do t[#t + 1] = n end; return t end)(), new = V20 }
+	Hub.add { id = "rr_bpm", cat = "Davul", group = "Rastgele Ritim", name = "Tempo (BPM)", kind = "slider", default = 110, min = 60, max = 200, step = 5, new = V20 }
+	Hub.add { id = "rr_dens", cat = "Davul", group = "Rastgele Ritim", name = "Yoğunluk", kind = "slider", default = 3, min = 1, max = 5, step = 1, new = V20 }
+	local function genSpec()
+		local base = h.GR[math.random(#h.GR)]
+		for _, g in ipairs(h.GR) do if g[1] == S.rr_style then base = g end end
+		local d = tonumber(S.rr_dens) or 3
+		local function row(fn)
+			local s = {}
+			for st = 1, 16 do s[st] = fn(st) and "x" or "." end
+			return table.concat(s)
+		end
+		local g = { "Rastgele", tonumber(S.rr_bpm) or 110 }
+		g.K = row(function(st) if st == 1 or (base.K and base.K:sub(st, st) == "x" and math.random() < 0.8) then return true end return math.random() < 0.04 * d end)
+		g.S = row(function(st) if st == 5 or st == 13 then return true end return math.random() < 0.025 * d end)
+		g.H = row(function(st) if st % 2 == 1 then return true end return math.random() < 0.08 * d end)
+		g.O = row(function(st) return (st == 8 or st == 16) and math.random() < 0.12 * d end)
+		g.T = row(function(st) return st >= 14 and math.random() < 0.1 * d end)
+		return g
+	end
+	Hub.add { id = "rr_go", cat = "Davul", group = "Rastgele Ritim", name = "RASTGELE RİTİM ÜRET VE ÇAL", kind = "button", new = V20,
+		desc = "Ayarlara göre yeni bir ritim üretir ve hemen çalar (listenin en sonunda '★ Üretilen ritim' olarak durur).",
+		onClick = function()
+			local g = genSpec()
+			local bpm, bars = h.drumSpec(g, 3)
+			local entry = { name = "★ Üretilen ritim", bpm = bpm, dur = bars * 4 * 60 / bpm, i = 0, custom = g }
+			local list = I.davul.list()
+			if list[#list] and list[#list].custom then list[#list] = entry else list[#list + 1] = entry end
+			I.davul.play(#list)
+		end }
+
+	-------------------------------------------------- KLAVYE GOSTERIMI + TEMPO NABZI
+	local cells, ov = {}, nil
+	do
+		local cw, ch = 22, 28
+		ov = new("Frame", { Name = "KeyOverlay", Parent = gui, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 8),
+			Size = UDim2.fromOffset(18 * cw + 12, 2 * ch + 12), BorderSizePixel = 0, ZIndex = 40, Visible = false, BackgroundTransparency = 0.15 })
+		bind(ov, "BackgroundColor3", "bg2")
+		corner(ov, 8)
+		for i = 1, #KEYS do
+			local c = KEYS:sub(i, i)
+			local r, col = (i - 1) // 18, (i - 1) % 18
+			local f = new("TextLabel", { Parent = ov, Position = UDim2.fromOffset(6 + col * cw, 6 + r * ch), Size = UDim2.fromOffset(cw - 2, ch - 2), BorderSizePixel = 0, ZIndex = 41,
+				Font = Enum.Font.GothamBold, TextSize = 11, Text = c:upper(), TextColor3 = Color3.fromRGB(230, 230, 240), BackgroundColor3 = Theme.line })
+			corner(f, 4)
+			cells[c] = f
+		end
+	end
+	local lit = {}
+	local function light(ch, on)
+		local c = cells[tostring(ch):lower()]
+		if not c then return end
+		c.BackgroundColor3 = on and Theme.acc or Theme.line
+		lit[ch] = on or nil
+	end
+	Hub.keyLight = light
+	do
+		local old = Hub.onNote
+		Hub.onNote = function(keys, dur)
+			if old then pcall(old, keys, dur) end
+			if S.ov_on then
+				for _, k in ipairs(keys) do
+					light(k.ch, true)
+					task.delay(math.min(dur or 0.2, 0.35), function() light(k.ch, false) end)
+				end
+			end
+		end
+	end
+	Hub.add { id = "ov_on", cat = "Piano", group = "Görünüm", name = "Klavye göstergesi (basılan tuşlar)", kind = "toggle", default = false, new = V20,
+		desc = "Ekranın üstünde 36 tuşu gösterir; çalan notaların tuşları yanar (piano, keman, davul, gitar ve diğerleri)." }
+	Hub.add { id = "ui_pulse", cat = "Piano", group = "Görünüm", name = "Çerçeve tempoyla atsın", kind = "toggle", default = false, new = V20,
+		desc = "Şarkı çalarken menü çerçevesi tempoyla birlikte vurur (renk nabzı)." }
+	connect(RunService.Heartbeat, function()
+		local a = Hub.miniInst and Hub.miniInst()
+		local playing = (pState == "play") or a ~= nil
+		if ov then ov.Visible = S.ov_on == true and playing end
+		if not playing and next(lit) then for ch in pairs(lit) do light(ch, false) end end
+		if S.ui_pulse and playing then
+			local phase
+			if pState == "play" and curSpb and curSpb > 0 then
+				phase = ((os.clock() - beatT0) / curSpb) % 1
+			elseif a and a.list()[a.idx] then
+				local bpm = (a.list()[a.idx].bpm or 100) * ((tonumber((tostring(S[a.speedId] or "1x"):gsub("x", ""))) or 1))
+				phase = ((os.clock() - a.t0) * bpm / 60) % 1
+			end
+			if phase then
+				local k = 1 - phase
+				mainStroke.Thickness = 2 + 3 * k
+				mainStroke.Color = Theme.acc:Lerp(Color3.new(1, 1, 1), 0.6 * k)
+				Hub._pulsed = true
+			end
+		elseif Hub._pulsed then
+			Hub._pulsed = false
+			mainStroke.Thickness = 2
+			mainStroke.Color = Theme.acc
+		end
+	end)
+
+	-------------------------------------------------- RITIM OYUNU
+	local kcToCh = {}
+	for i = 1, #KEYS do
+		local c = KEYS:sub(i, i)
+		local ok, kc = pcall(kcOf, c)
+		if ok and kc then kcToCh[kc.Name] = c end
+	end
+	local RG = { on = false }
+	local FALL = 1.8
+	local function rgEvents(mode)
+		local out = {}
+		if mode == "Piano" then
+			local sg = SONGIDX[S.pn_song]
+			if not sg then return nil, "Önce bir piano şarkısı seç" end
+			local spb = 60 / math.max(1, sg.bpm)
+			local t = 0
+			for _, e in ipairs(parse(Hub.noteText(sg))) do
+				if not e.rest then for _, k in ipairs(evKeys(e, 0)) do out[#out + 1] = { t = t * spb, ch = k.ch } end end
+				t = t + e.beats
+			end
+		elseif mode == "Keman" then
+			local o = I.keman
+			local sg = o.list()[o.idx]
+			if not sg then return nil, "Keman şarkısı seçili değil" end
+			local keys = tostring(S.kn_keys or ""):gsub("[^%w]", "")
+			if #keys < 7 then keys = KEYS end
+			local spb, t = 60 / math.max(1, sg.bpm), 0
+			for _, e in ipairs(h.monoOf(Hub.noteText(SONGIDX[sg.name]))) do
+				if e.midi then
+					local m = e.midi
+					while m < 55 do m = m + 12 end
+					while m > 100 do m = m - 12 end
+					local ch = h.keyFor(m, keys)
+					if ch then out[#out + 1] = { t = t * spb, ch = ch } end
+				end
+				t = t + e.beats
+			end
+		else
+			local o = I.davul
+			local sg = o.list()[o.idx]
+			if not sg then return nil, "Davul ritmi seçili değil" end
+			local gs, gv
+			if sg.custom then gs, gv = sg.custom, 3 else gs, gv = h.specFor(sg.i) end
+			local text, bpm = h.drumText(gs, gv)
+			local map, t = h.drumMap(), 0
+			for tok in text:gmatch("%S+") do
+				local body, dur = tok:match("^(.-):([%d%.]+)$")
+				dur = tonumber(dur) or 0.25
+				if body ~= "-" then
+					for l in body:gmatch("[^+]+") do if map[l] then out[#out + 1] = { t = t * 60 / bpm, ch = map[l] } end end
+				end
+				t = t + dur
+			end
+		end
+		local lim = {}
+		for _, n in ipairs(out) do if n.t <= 120 then n.ch = tostring(n.ch):lower(); if KEYS:find(n.ch, 1, true) then lim[#lim + 1] = n end end end
+		if #lim == 0 then return nil, "Şarkıda nota yok" end
+		return lim
+	end
+	local rgUI
+	local function rgClose()
+		RG.on = false
+		if RG.vis then for _, f in pairs(RG.vis) do f:Destroy() end end
+		RG.vis = {}
+		if rgUI then rgUI.frame.Visible = false end
+	end
+	local function rgBuild()
+		if rgUI then return end
+		local W = math.min(640, (gui.AbsoluteSize.X > 0 and gui.AbsoluteSize.X or 800) - 20)
+		local fr = new("Frame", { Name = "RhythmGame", Parent = gui, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(W, 330),
+			BorderSizePixel = 0, ZIndex = 50, Visible = false, BackgroundTransparency = 0.05 })
+		bind(fr, "BackgroundColor3", "bg")
+		corner(fr, 10)
+		stroke(fr, 2, "acc")
+		local field = new("Frame", { Parent = fr, Position = UDim2.fromOffset(6, 34), Size = UDim2.new(1, -12, 1, -40), BorderSizePixel = 0, ClipsDescendants = true, ZIndex = 51 })
+		bind(field, "BackgroundColor3", "bg2")
+		corner(field, 6)
+		local line = new("Frame", { Parent = field, AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 0, 1, -24), Size = UDim2.new(1, 0, 0, 2), BorderSizePixel = 0, ZIndex = 53 })
+		bind(line, "BackgroundColor3", "acc")
+		local score = new("TextLabel", { Parent = fr, BackgroundTransparency = 1, Position = UDim2.fromOffset(10, 6), Size = UDim2.new(1, -90, 0, 24), Font = Enum.Font.GothamBold,
+			TextSize = 13, TextXAlignment = Enum.TextXAlignment.Left, Text = "", ZIndex = 52 })
+		bind(score, "TextColor3", "text")
+		local x = new("TextButton", { Parent = fr, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -8, 0, 5), Size = UDim2.fromOffset(70, 24), Font = Enum.Font.GothamBold,
+			TextSize = 12, Text = "BİTİR", TextColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, ZIndex = 52, AutoButtonColor = false })
+		bind(x, "BackgroundColor3", "acc")
+		corner(x, 8)
+		x.Activated:Connect(function() rgClose() end)
+		rgUI = { frame = fr, field = field, score = score }
+	end
+	local function rgJudge(ch)
+		local now = os.clock() - RG.t0
+		local best, bd
+		for _, n in ipairs(RG.notes) do
+			if not n.done and n.ch == ch then
+				local d = math.abs(n.t - now)
+				if d <= 0.3 and (not bd or d < bd) then best, bd = n, d end
+			end
+		end
+		if not best then RG.combo = 0; RG.wrong = (RG.wrong or 0) + 1; return end
+		best.done = true
+		RG.hit = RG.hit + 1
+		RG.combo = RG.combo + 1
+		RG.maxc = math.max(RG.maxc, RG.combo)
+		local pts = bd <= 0.07 and 300 or (bd <= 0.15 and 100 or 50)
+		if bd <= 0.07 then RG.perf = RG.perf + 1 end
+		RG.score = RG.score + pts + RG.combo
+		if RG.vis[best] then RG.vis[best]:Destroy(); RG.vis[best] = nil end
+	end
+	connect(UIS.InputBegan, function(input)
+		if not RG.on or typing() or input.UserInputType ~= Enum.UserInputType.Keyboard then return end
+		local ch = kcToCh[input.KeyCode.Name]
+		if ch then rgJudge(ch) end
+	end)
+	connect(RunService.Heartbeat, function()
+		if not RG.on then return end
+		local now = os.clock() - RG.t0
+		local field = rgUI.field
+		local H = field.AbsoluteSize.Y
+		local colW = math.max(8, field.AbsoluteSize.X / 36)
+		local missed, lastT = 0, 0
+		for _, n in ipairs(RG.notes) do
+			lastT = n.t
+			if not n.done then
+				local dt = n.t - now
+				if dt < -0.3 then
+					n.done = true
+					RG.combo = 0
+					RG.miss = RG.miss + 1
+					if RG.vis[n] then RG.vis[n]:Destroy(); RG.vis[n] = nil end
+				elseif dt < FALL then
+					local f = RG.vis[n]
+					if not f then
+						f = new("TextLabel", { Parent = field, Size = UDim2.fromOffset(colW - 2, 18), BorderSizePixel = 0, ZIndex = 52, Font = Enum.Font.GothamBold, TextSize = 10,
+							Text = n.ch:upper(), TextColor3 = Color3.new(1, 1, 1) })
+						bind(f, "BackgroundColor3", "acc")
+						corner(f, 4)
+						RG.vis[n] = f
+						f.Position = UDim2.fromOffset((KEYS:find(n.ch, 1, true) - 1) * colW + 1, -20)
+					end
+					f.Position = UDim2.fromOffset((KEYS:find(n.ch, 1, true) - 1) * colW + 1, (1 - dt / FALL) * (H - 42))
+				end
+			end
+		end
+		local total = RG.hit + RG.miss
+		rgUI.score.Text = string.format("%s %d   %s x%d   %s %%%d", L("Puan"), RG.score, L("Kombo"), RG.combo, L("İsabet"), total > 0 and math.floor(RG.hit * 100 / total) or 100)
+		if now > lastT + 1 then
+			local acc = total > 0 and math.floor(RG.hit * 100 / total) or 0
+			Hub.notify("Oyun bitti: %d puan, %%%d isabet, en iyi kombo %d", RG.score, acc, RG.maxc)
+			rgClose()
+		end
+	end)
+	Hub.add { id = "rg_mode", cat = "Piano", group = "Ritim Oyunu", name = "Oyun modu", kind = "dropdown", default = "Piano", options = { "Piano", "Keman", "Davul" }, new = V20,
+		desc = "Düşen notaları klavyeden doğru tuşa basarak yakala. Piano modu Piano sekmesinde seçili şarkıyı, Keman/Davul seçili parçayı kullanır." }
+	Hub.add { id = "rg_speed", cat = "Piano", group = "Ritim Oyunu", name = "Oyun hızı", kind = "slider", default = 1, min = 0.5, max = 1.5, step = 0.1, new = V20 }
+	Hub.add { id = "rg_go", cat = "Piano", group = "Ritim Oyunu", name = "OYUNU BAŞLAT", kind = "button", new = V20,
+		desc = "Notalar yeşil çizgiye gelince tuşa bas. Diyezli notalarda Shift gerekmez, sadece tuşa bas.",
+		onClick = function()
+			if RG.on then rgClose(); return end
+			if Hub.instStopAll then Hub.instStopAll() end
+			if pState ~= "stop" then stopSong() end
+			local notes, err = rgEvents(S.rg_mode or "Piano")
+			if not notes then Hub.notify(err or "Oyun başlatılamadı"); return end
+			local sp = tonumber(S.rg_speed) or 1
+			for _, n in ipairs(notes) do n.t = n.t / sp; n.done = false end
+			rgBuild()
+			RG = { on = true, notes = notes, t0 = os.clock() + 2, score = 0, combo = 0, maxc = 0, hit = 0, miss = 0, perf = 0, vis = {} }
+			rgUI.frame.Visible = true
+			Hub.notify("Oyun başladı: düşen tuşlara bas")
+		end }
+	table.insert(Hub.Cleanups, function() if rgUI then rgUI.frame.Visible = false end; RG.on = false; if ov then ov.Visible = false end end)
+
+	-------------------------------------------------- MOZART PAKETI (telifsiz, basit girisler)
+	do
+		local PACK = {
+			{ "Alla Turca - giriş (Mozart)", 118, "B4:0.25 A4:0.25 G#4:0.25 A4:0.25 C5:1 D5:0.25 C5:0.25 B4:0.25 C5:0.25 E5:1 F5:0.25 E5:0.25 D#5:0.25 E5:0.25 B5:0.25 A5:0.25 G#5:0.25 A5:0.25 B5:0.25 A5:0.25 G#5:0.25 A5:0.25 C6:1 R:1" },
+			{ "Eine kleine Nachtmusik - giriş (Mozart)", 140, "G4:1 R:0.5 D4:0.5 G4:1 R:0.5 D4:0.5 G4:0.5 D4:0.5 G4:0.5 B4:0.5 D5:2 C5:1 R:0.5 A4:0.5 C5:1 R:0.5 A4:0.5 C5:0.5 A4:0.5 F#4:0.5 A4:0.5 D4:2" },
+		}
+		local cat = libCat("Klasik & Barok")
+		for _, p in ipairs(PACK) do
+			if not SONGIDX[p[1]] then
+				table.insert(cat.songs, { p[1], p[2], p[3] })
+				SONGIDX[p[1]] = { cat = "Klasik & Barok", bpm = p[2], notes = p[3], name = p[1] }
+				table.insert(ALLNAMES, p[1])
+			end
+		end
+	end
+end
+Hub.addons5()
 
 end
 local orig, rig, mvApply, applyWalk = {}, {}, nil, nil
@@ -8034,7 +8629,7 @@ local function diffText()
 	return table.concat(out, "\n")
 end
 Hub.aboutFn = function() return "X HUB " .. VERSION .. "  -  By ripdeath + XTurkX\n\n"
-	.. L("v1.9: filtreler, günün şarkısı, A-B tekrar, kayıt modu, Virtual Piano aktarma, kısayollar, istatistik.") .. "\n" .. L("v1.8: alt çubuk kalktı, otomatik açılan mini panel (BPM ayarı, geç, durdur, kapat), tempo düzeltmesi, hata düzeltmeleri.") .. "\n"
+	.. L("v2.0: Gitar, Flüt, Saz, Org menüleri, ritim oyunu, davul eşliği, klavye göstergesi, arama ve favoriler.") .. "\n" .. L("v1.9: filtreler, günün şarkısı, A-B tekrar, kayıt modu, Virtual Piano aktarma, kısayollar, istatistik.") .. "\n" .. L("v1.8: alt çubuk kalktı, otomatik açılan mini panel (BPM ayarı, geç, durdur, kapat), tempo düzeltmesi, hata düzeltmeleri.") .. "\n"
 	.. L("v1.7: piano 61.095 şarkı, keman 30.000 şarkı, davul 30.000 ritim.") .. "\n"
 	.. L("v1.6: keman 10.000 şarkı, davul 10.000 ritim, piano +10.005 şarkı (toplam 41.085), sayfalı listeler.") .. "\n"
 	.. L("v1.5: yeni yan menü + Kozmik tema, Piano/Keman/Davul geçişi, 100 keman şarkısı, 100 davul ritmi, kaydırma düzeltmeleri, 15 kategori, Güncellemeler sekmesi.") .. "\n"
@@ -8535,20 +9130,25 @@ do
 			local barFill = new("Frame", { Parent = barBg, Size = UDim2.fromScale(0, 1), BorderSizePixel = 0 })
 			bind(barFill, "BackgroundColor3", "acc")
 			corner(barFill, 3)
-			local top = yL + 36
+			local yS = yL + 36
+			local top = yS + 34
 			local songs = inst.list()
 			local PAGE = 50
 			local pages = math.max(1, math.ceil(#songs / PAGE))
 			local page = 1
+			local view = nil
 			local items = {}
 			local list
 			local pgLbl
 			local function fmtD(sg) return sg.dur and fmtTime(sg.dur / spdOfInst(inst)) or "" end
 			local function buildPage(pg)
+				local cnt = view and #view or #songs
+				pages = math.max(1, math.ceil(cnt / PAGE))
 				page = math.clamp(pg, 1, pages)
 				for k, it in pairs(items) do it:Destroy(); items[k] = nil end
 				list.CanvasPosition = Vector2.new(0, 0)
-				for i = (page - 1) * PAGE + 1, math.min(#songs, page * PAGE) do
+				for k = (page - 1) * PAGE + 1, math.min(cnt, page * PAGE) do
+					local i = view and view[k] or k
 					local sg = songs[i]
 					local it = new("TextButton", { Parent = list, LayoutOrder = i, Size = UDim2.new(1, -6, 0, 34), Font = Enum.Font.Gotham, TextSize = 13,
 						TextXAlignment = Enum.TextXAlignment.Left, BorderSizePixel = 0, AutoButtonColor = false, RichText = true, TextColor3 = Color3.new(1, 1, 1),
@@ -8559,7 +9159,7 @@ do
 					it.Activated:Connect(function() inst.play(i) end)
 					items[i] = it
 				end
-				if pgLbl then pgLbl.Text = L("Sayfa") .. " " .. page .. " / " .. pages .. "   (" .. #songs .. ")" end
+				if pgLbl then pgLbl.Text = L("Sayfa") .. " " .. page .. " / " .. pages .. "   (" .. cnt .. ")" end
 				if Hub.instMark then Hub.instMark() end
 			end
 			local function pbtn(x, right, w, txt, fn)
@@ -8573,7 +9173,7 @@ do
 			pbtn(48, false, 36, "‹", function() buildPage(page - 1) end)
 			pbtn(8, true, 36, "»", function() buildPage(page + 40) end)
 			pbtn(48, true, 36, "›", function() buildPage(page + 1) end)
-			pbtn(88, true, 40, "🎲", function() inst.play(math.random(#songs)); buildPage(math.ceil(inst.idx / PAGE)) end)
+			pbtn(88, true, 40, "🎲", function() if view then inst.play(view[math.random(#view)]) else inst.play(math.random(#songs)); buildPage(math.ceil(inst.idx / PAGE)) end end)
 			pgLbl = new("TextLabel", { Parent = row, BackgroundTransparency = 1, Position = UDim2.fromOffset(90, top), Size = UDim2.new(1, -90 - 140, 0, 28),
 				Font = Enum.Font.GothamBold, TextSize = 12, Text = "" })
 			bind(pgLbl, "TextColor3", "sub")
@@ -8613,6 +9213,68 @@ do
 			bNext.Activated:Connect(function() inst.next(1) end)
 			bSpd.Activated:Connect(function() cycle(inst.speedId, { "0.5x", "0.75x", "1x", "1.25x", "1.5x", "2x" }); mark() end)
 			bMode.Activated:Connect(function() cycle(inst.modeId, { "Tek", "Tekrar", "Sırayla", "Karışık" }); mark() end)
+			local qBox = new("TextBox", { Parent = row, Position = UDim2.fromOffset(8, yS), Size = UDim2.new(1, -150, 0, 28), Font = Enum.Font.Gotham, TextSize = 13, PlaceholderText = L("Şarkı ara..."),
+				Text = "", ClearTextOnFocus = false, BorderSizePixel = 0, TextColor3 = Color3.new(1, 1, 1), PlaceholderColor3 = Color3.fromRGB(150, 150, 160) })
+			bind(qBox, "BackgroundColor3", "line")
+			corner(qBox, 8)
+			new("UIPadding", { Parent = qBox, PaddingLeft = UDim.new(0, 8) })
+			local nIdx
+			local function idxOf(nm)
+				if not nIdx then nIdx = {}; for i, sg in ipairs(songs) do nIdx[sg.name] = i end end
+				return nIdx[nm]
+			end
+			local function favKey(nm) return inst.id .. "|" .. nm end
+			local function setView(v) view = v; buildPage(1) end
+			local function rbtn(x, txt, fn)
+				local bb = btn(row, 0, yS, 40, 28, txt)
+				bb.AnchorPoint = Vector2.new(1, 0)
+				bb.Position = UDim2.new(1, -x, 0, yS)
+				bb.Activated:Connect(fn)
+				return bb
+			end
+			local vmode = nil
+			qBox.FocusLost:Connect(function()
+				local q = (qBox.Text or ""):lower():match("^%s*(.-)%s*$")
+				vmode = nil
+				if q == "" then setView(nil); return end
+				local v = {}
+				for i, sg in ipairs(songs) do
+					if sg.name:lower():find(q, 1, true) then v[#v + 1] = i; if #v >= 3000 then break end end
+				end
+				setView(v)
+			end)
+			local favBtn
+			local function paintFav()
+				local sg = songs[inst.idx]
+				favBtn.Text = (sg and S.instfav[favKey(sg.name)]) and "★" or "☆"
+			end
+			favBtn = rbtn(98, "☆", function()
+				local sg = songs[inst.idx]
+				if not sg then return end
+				local k = favKey(sg.name)
+				S.instfav[k] = (not S.instfav[k]) or nil
+				Hub.save()
+				paintFav()
+			end)
+			rbtn(52, "★≡", function()
+				if vmode == "fav" then vmode = nil; setView(nil); return end
+				vmode = "fav"
+				local v, pre = {}, inst.id .. "|"
+				for k in pairs(S.instfav) do
+					if k:sub(1, #pre) == pre then local i = idxOf(k:sub(#pre + 1)); if i then v[#v + 1] = i end end
+				end
+				table.sort(v)
+				setView(v)
+			end)
+			rbtn(6, "🕘", function()
+				if vmode == "rec" then vmode = nil; setView(nil); return end
+				vmode = "rec"
+				local v = {}
+				for _, nm in ipairs(S.instrec[inst.id] or {}) do local i = idxOf(nm); if i then v[#v + 1] = i end end
+				setView(v)
+			end)
+			local oldMark = mark
+			mark = function() oldMark(); pcall(paintFav) end
 			inst.idx = math.clamp(tonumber(S[inst.selId]) or 1, 1, #songs)
 			Hub.instUI[inst.id] = { tick = tick, mark = mark }
 			buildPage(math.ceil(inst.idx / PAGE))
@@ -8637,7 +9299,7 @@ do
 
 		-- ===== GUNCELLEMELER SEKMESI (en yeni en ustte)
 		local UP = {
-			{ "Update 10  ·  v1.9", "• Ruh haline ve süreye göre şarkı süzgeci\n• Günün şarkısı ve benzer şarkılar\n• A-B tekrar (bir bölümü döngüyle çal)\n• Tuş kısayolları: BPM ±5, durdur, geç, A/B\n• Kayıt modu: klavyeden çaldığın şarkıyı kaydet\n• Virtual Piano notası yapıştırıp şarkı ekleme\n• Şarkı düzenleyici, çalıyor kartı, dinleme istatistiği\n• Tema kodu, arkadaşla zamanlı başlatma, tuş testi\n• Mini panel konumu hatırlanır, ölünce durdur seçeneği\n• Telifsiz mini paket (halk ezgileri + Bach)" },
+			{ "Update 11  ·  v2.0", "• Yeni menüler: Gitar, Flüt, Saz (bağlama), Org (üstteki 🎼 Diğer düğmesi)\n• Ritim oyunu: düşen notaları doğru tuşla yakala (piano, keman, davul)\n• Davul: piano çalarken eşlik, rastgele ritim üretici\n• Klavye göstergesi ve tempoyla atan çerçeve\n• Keman, davul ve yeni menülerde arama, favori ve son çalınanlar\n• Her parça için hız hatırlanır\n• Mozart girişleri eklendi\n• Düzeltme: istatistik ve mini panel konumu artık kalıcı" },
 			{ "Update 10  ·  v1.9", "• Ruh haline ve süreye göre şarkı süzgeci\n• Günün şarkısı ve benzer şarkılar\n• A-B tekrar (bir bölümü döngüyle çal)\n• Tuş kısayolları: BPM ±5, durdur, geç, A/B\n• Kayıt modu: klavyeden çaldığın şarkıyı kaydet\n• Virtual Piano notası yapıştırıp şarkı ekleme\n• Şarkı düzenleyici, çalıyor kartı, dinleme istatistiği\n• Tema kodu, arkadaşla zamanlı başlatma, tuş testi\n• Mini panel konumu hatırlanır, ölünce durdur seçeneği\n• Telifsiz mini paket (halk ezgileri + Bach)" },
 			{ "Update 9  ·  v1.8", "• Alt oynatma çubuğu kaldırıldı\n• Yeni mini panel: şarkı açılınca otomatik gelir (piano, keman, davul)\n• Mini panelde durdur, geç, geri, BPM ±5 ve orijinal BPM'e dön, KAPAT\n• Çalma tempoyu daha doğru tutar (hızlı notalarda yavaşlama giderildi)\n• Hatalar giderildi: hata bildirimi ve özel tema uygulama düğmesi" },
 			{ "Update 8  ·  v1.7", "• Piano: +20.010 şarkı, toplam 61.095\n• Keman: 30.000 şarkı\n• Davul: 30.000 ritim\n• « » düğmeleri 40 sayfa atlar, 🎲 rastgele çalar" },
