@@ -41,7 +41,7 @@ local function connect(sig, fn)
 	return c
 end
 
-local VERSION = "v1.8"
+local VERSION = "v1.9"
 local FILE = "XHub_v1.json"
 local OLDFILE = "ScriptHub_v1.json"
 local canFS = typeof(writefile) == "function" and typeof(readfile) == "function" and typeof(isfile) == "function"
@@ -865,6 +865,53 @@ T("v1.8: alt çubuk kalktı, otomatik açılan mini panel (BPM ayarı, geç, dur
 T("ORİJİNAL", "ORIGINAL", "ORIGINAL", "ORIGINAL", "ASLI")
 T("Mini panel (şarkı açılınca otomatik gelir)", "Mini panel (opens automatically with a song)", "Mini panel (se abre solo con la canción)", "Mini painel (abre sozinho com a música)", "Mini panel (terbuka otomatis saat lagu)")
 T("Şarkı başlayınca küçük, sürüklenebilir bir panel açılır: durdur, önceki/sonraki, BPM ayarı. KAPAT: o şarkı için gizler, yeni şarkıda tekrar gelir.", "A small draggable panel opens when a song starts: stop, previous/next, BPM. CLOSE hides it for that song; it returns on the next song.", "Al empezar una canción se abre un panel pequeño y arrastrable: parar, anterior/siguiente, BPM. CERRAR lo oculta para esa canción y vuelve con la siguiente.", "Ao iniciar a música abre um painel pequeno e arrastável: parar, anterior/próxima, BPM. FECHAR oculta nessa música e volta na próxima.", "Panel kecil yang bisa digeser terbuka saat lagu mulai: stop, sebelumnya/berikut, BPM. TUTUP menyembunyikannya untuk lagu itu dan muncul lagi di lagu berikutnya.")
+T("Süzgeç", "Filter", "Filtro", "Filtro", "Filter")
+T("Ruh haline göre", "By mood", "Por estado de ánimo", "Por humor", "Menurut suasana")
+T("Süreye göre", "By length", "Por duración", "Por duração", "Menurut durasi")
+T("Hepsi", "All", "Todo", "Tudo", "Semua")
+T("Sakin", "Calm", "Tranquilo", "Calmo", "Tenang")
+T("Enerjik", "Energetic", "Enérgico", "Enérgico", "Energik")
+T("Hüzünlü", "Sad", "Triste", "Triste", "Sedih")
+T("0-1 dk", "0-1 min", "0-1 min", "0-1 min", "0-1 mnt")
+T("1-2 dk", "1-2 min", "1-2 min", "1-2 min", "1-2 mnt")
+T("2-4 dk", "2-4 min", "2-4 min", "2-4 min", "2-4 mnt")
+T("4 dk üstü", "4+ min", "4+ min", "4+ min", "4+ mnt")
+T("Öneri", "Suggestions", "Sugerencias", "Sugestões", "Saran")
+T("Günün şarkısı", "Song of the day", "Canción del día", "Música do dia", "Lagu hari ini")
+T("Açılışta günün şarkısını bildir", "Announce song of the day on start", "Avisar la canción del día al iniciar", "Avisar a música do dia ao iniciar", "Umumkan lagu hari ini saat mulai")
+T("BENZER ŞARKILARI ÇAL (kuyruğa)", "PLAY SIMILAR SONGS (queue)", "REPRODUCIR SIMILARES (cola)", "TOCAR SIMILARES (fila)", "PUTAR LAGU SERUPA (antrean)")
+T("A-B Tekrar", "A-B Repeat", "Repetición A-B", "Repetição A-B", "Ulang A-B")
+T("A NOKTASI = ŞİMDİ", "POINT A = NOW", "PUNTO A = AHORA", "PONTO A = AGORA", "TITIK A = SEKARANG")
+T("B NOKTASI = ŞİMDİ (döngüyü başlat)", "POINT B = NOW (start loop)", "PUNTO B = AHORA (iniciar bucle)", "PONTO B = AGORA (iniciar loop)", "TITIK B = SEKARANG (mulai loop)")
+T("DÖNGÜYÜ TEMİZLE", "CLEAR LOOP", "BORRAR BUCLE", "LIMPAR LOOP", "HAPUS LOOP")
+T("Kısayollar", "Shortcuts", "Atajos", "Atalhos", "Pintasan")
+T("BPM -5 tuşu", "BPM -5 key", "Tecla BPM -5", "Tecla BPM -5", "Tombol BPM -5")
+T("BPM +5 tuşu", "BPM +5 key", "Tecla BPM +5", "Tecla BPM +5", "Tombol BPM +5")
+T("Sonraki (geç) tuşu", "Next key", "Tecla siguiente", "Tecla próxima", "Tombol berikutnya")
+T("A noktası tuşu", "Point A key", "Tecla punto A", "Tecla ponto A", "Tombol titik A")
+T("B noktası tuşu (döngü)", "Point B key (loop)", "Tecla punto B (bucle)", "Tecla ponto B (loop)", "Tombol titik B (loop)")
+T("ÇALIYOR KARTINI KOPYALA", "COPY NOW-PLAYING CARD", "COPIAR TARJETA", "COPIAR CARTÃO", "SALIN KARTU PUTAR")
+T("SEÇİLİ ŞARKIYI DÜZENLEYİCİYE YÜKLE", "LOAD SELECTED SONG INTO EDITOR", "CARGAR CANCIÓN EN EL EDITOR", "CARREGAR MÚSICA NO EDITOR", "MUAT LAGU KE EDITOR")
+T("Kayıt Modu", "Recording Mode", "Modo grabación", "Modo gravação", "Mode rekam")
+T("KAYDI BAŞLAT", "START RECORDING", "INICIAR GRABACIÓN", "INICIAR GRAVAÇÃO", "MULAI REKAM")
+T("KAYDI BİTİR VE EKLE", "STOP AND ADD", "DETENER Y AÑADIR", "PARAR E ADICIONAR", "HENTIKAN DAN TAMBAH")
+T("KAYDI BAŞLAT / BİTİR", "START / STOP RECORDING", "INICIAR / DETENER GRABACIÓN", "INICIAR / PARAR GRAVAÇÃO", "MULAI / HENTIKAN REKAM")
+T("Virtual Piano Aktar", "Virtual Piano Import", "Importar Virtual Piano", "Importar Virtual Piano", "Impor Virtual Piano")
+T("VP NOTASINI ŞARKIYA ÇEVİR VE EKLE", "CONVERT VP SHEET TO SONG AND ADD", "CONVERTIR NOTAS VP Y AÑADIR", "CONVERTER NOTAS VP E ADICIONAR", "UBAH NOTA VP JADI LAGU")
+T("Tuş Testi", "Key Test", "Prueba de teclas", "Teste de teclas", "Tes tombol")
+T("PİANO TUŞLARINI SIRAYLA DENE", "TEST PIANO KEYS IN ORDER", "PROBAR TECLAS EN ORDEN", "TESTAR TECLAS EM ORDEM", "UJI TOMBOL PIANO BERURUTAN")
+T("Güvenlik", "Safety", "Seguridad", "Segurança", "Keamanan")
+T("Karakter ölünce müziği durdur", "Stop music when character dies", "Detener música al morir", "Parar música ao morrer", "Hentikan musik saat mati")
+T("Tema Kodu", "Theme Code", "Código de tema", "Código de tema", "Kode tema")
+T("ÖZEL TEMA KODUNU KOPYALA", "COPY CUSTOM THEME CODE", "COPIAR CÓDIGO DE TEMA", "COPIAR CÓDIGO DE TEMA", "SALIN KODE TEMA")
+T("KODU UYGULA", "APPLY CODE", "APLICAR CÓDIGO", "APLICAR CÓDIGO", "TERAPKAN KODE")
+T("Arkadaşla Senkron", "Sync with Friends", "Sincronizar con amigos", "Sincronizar com amigos", "Sinkron dengan teman")
+T("ZAMANLI BAŞLAT", "SCHEDULED START", "INICIO PROGRAMADO", "INÍCIO PROGRAMADO", "MULAI TERJADWAL")
+T("İstatistik", "Statistics", "Estadísticas", "Estatísticas", "Statistik")
+T("Toplam çalma süresi", "Total play time", "Tiempo total", "Tempo total", "Total waktu putar")
+T("Henüz kayıt yok", "No data yet", "Sin datos", "Sem dados", "Belum ada data")
+T("Dinleme özeti", "Listening summary", "Resumen", "Resumo", "Ringkasan")
+T("v1.9: filtreler, günün şarkısı, A-B tekrar, kayıt modu, Virtual Piano aktarma, kısayollar, istatistik.", "v1.9: filters, song of the day, A-B repeat, recording mode, Virtual Piano import, shortcuts, statistics.", "v1.9: filtros, canción del día, repetición A-B, grabación, importar Virtual Piano, atajos, estadísticas.", "v1.9: filtros, música do dia, repetição A-B, gravação, importar Virtual Piano, atalhos, estatísticas.", "v1.9: filter, lagu hari ini, ulang A-B, rekam, impor Virtual Piano, pintasan, statistik.")
 T("İnsanların en çok aradığı parçaların tam piyano hali: Für Elise, Carol of the Bells, Canon, Türk Marşı ve daha fazlası.", "The full piano versions of what people search for most: Für Elise, Carol of the Bells, Canon, Turkish March and more.")
 T("Kapalıyken piano çalmaz. ÇAL'a basmak da bunu otomatik açar.", "When off, the piano does not play. Pressing PLAY also turns it on automatically.")
 T("Seçili parçayı çalar. Duraklatılmışsa kaldığı notadan devam eder. Auto Piano kapalıysa kendisi açar.", "Plays the selected piece. If paused, resumes from where it stopped. Turns Auto Piano on if it is off.")
@@ -4075,6 +4122,7 @@ local function catSongs(cat)
 	else
 		for _, sg in ipairs(libCat(cat).songs) do table.insert(out, sg[1]) end
 	end
+	if Hub.songFilter then out = Hub.songFilter(out) end
 	return out
 end
 local function fmtTime(sec)
@@ -6091,6 +6139,7 @@ do
 		Font = Enum.Font.GothamBold, TextSize = 12, TextColor3 = Color3.new(1, 1, 1), Text = "BPM" })
 	mk(180, 44, "+5", function() bump(5) end)
 	mk(232, 76, "ORİJİNAL", function() local _, id = curBase(); Hub.set(id, "1x") end)
+	Hub.miniBump = bump
 end
 
 -- hata payi cubugu (0-100)
@@ -7171,6 +7220,439 @@ Hub.addons3 = function()
 end
 Hub.addons3()
 
+
+------------------------------------------------------------------ X HUB v1.9: FILTRELER, KAYIT, VP ICE AKTARMA, ISTATISTIK ...
+Hub.addons4 = function()
+	local V19 = "v1.9"
+	local function clip(txt, ok1)
+		local ok, e = pcall(function()
+			if typeof(setclipboard) ~= "function" then error("setclipboard yok") end
+			setclipboard(txt)
+		end)
+		Hub.notify(ok and ok1 or ("Kopyalanamadı: " .. tostring(e)))
+		return ok
+	end
+	S.stats = type(S.stats) == "table" and S.stats or {}
+	S.stats.sec = tonumber(S.stats.sec) or 0
+	S.stats.plays = type(S.stats.plays) == "table" and S.stats.plays or {}
+
+	-------------------------------------------------- 1) RUH HALI + SURE FILTRESI
+	local MOODS = { "Hepsi", "Sakin", "Enerjik", "Hüzünlü", "Epik" }
+	local DURS = { "Hepsi", "0-1 dk", "1-2 dk", "2-4 dk", "4 dk üstü" }
+	local SAD = { ["Lo-fi & Sakin"] = 1, ["Klasik & Barok"] = 1, ["Romantik & Opera"] = 1, ["Gizem & Korku"] = 1, ["Türk & Doğu Ezgileri"] = 1 }
+	local EPIC = { ["Anime & Epik"] = 1, ["Rock & Spor"] = 1, ["Gizem & Korku"] = 1, ["Oyun & Retro"] = 1, ["Noel & Tatil"] = 1 }
+	local function moodOk(nm, m)
+		local sg = SONGIDX[nm]
+		if not sg then return false end
+		local b = tonumber(sg.bpm) or 100
+		if m == "Sakin" then return b <= 92
+		elseif m == "Enerjik" then return b >= 128
+		elseif m == "Hüzünlü" then return SAD[sg.cat] ~= nil and b <= 112
+		elseif m == "Epik" then return EPIC[sg.cat] ~= nil and b >= 100 end
+		return true
+	end
+	local function durOk(nm, d)
+		local s = songInfo(nm).dur or 0
+		if d == "0-1 dk" then return s < 60
+		elseif d == "1-2 dk" then return s >= 60 and s < 120
+		elseif d == "2-4 dk" then return s >= 120 and s < 240
+		elseif d == "4 dk üstü" then return s >= 240 end
+		return true
+	end
+	local warnedBig = false
+	Hub.songFilter = function(out)
+		local m, d = S.fl_mood, S.fl_dur
+		local useM = m and m ~= "Hepsi"
+		local useD = d and d ~= "Hepsi"
+		if not useM and not useD then return out end
+		if useD and #out > 8000 then
+			useD = false
+			if not warnedBig then warnedBig = true; Hub.notify("Süre filtresi için önce bir kategori seç (liste çok büyük)") end
+		end
+		local res = {}
+		for _, nm in ipairs(out) do
+			if (not useM or moodOk(nm, m)) and (not useD or durOk(nm, d)) then res[#res + 1] = nm end
+		end
+		return res
+	end
+	local function refl() Hub.libVer = (Hub.libVer or 0) + 1; refreshBrowser() end
+	Hub.add { id = "fl_mood", cat = "Piano", group = "Süzgeç", name = "Ruh haline göre", kind = "dropdown", default = "Hepsi", options = MOODS, onChange = refl, new = V19,
+		desc = "Şarkı listesini tempoya ve türe göre süzer: Sakin, Enerjik, Hüzünlü, Epik." }
+	Hub.add { id = "fl_dur", cat = "Piano", group = "Süzgeç", name = "Süreye göre", kind = "dropdown", default = "Hepsi", options = DURS, onChange = refl, new = V19,
+		desc = "Şarkı uzunluğuna göre süzer. Çok büyük listelerde (Tümü) önce bir kategori seç." }
+
+	-------------------------------------------------- 2) GUNUN SARKISI + 4) BENZER SARKILAR
+	local function songOfDay()
+		local d = tonumber(os.date("%Y%m%d")) or 1
+		local pool = {}
+		for _, c in ipairs(SONGLIB) do
+			for _, sg in ipairs(c.songs) do if sg[3] then pool[#pool + 1] = sg[1] end end
+		end
+		if #pool == 0 then pool = ALLNAMES end
+		return pool[(d * 7919) % #pool + 1]
+	end
+	local function playNamed(nm)
+		if not nm or not SONGIDX[nm] then return end
+		if Hub.instStopAll then Hub.instStopAll() end
+		if S.pn_usecustom then Hub.set("pn_usecustom", false, true) end
+		Hub.set("pn_song", nm, true)
+		startPlayback(nm, 1, 0)
+	end
+	Hub.add { id = "ds_daily", cat = "Piano", group = "Öneri", name = "Günün şarkısı", kind = "button", new = V19,
+		textFn = function() return "GÜNÜN ŞARKISI: " .. tostring(songOfDay()) end,
+		onClick = function() playNamed(songOfDay()) end, desc = "Her gün değişen önerilen şarkıyı çalar." }
+	Hub.add { id = "ds_daily_note", cat = "Piano", group = "Öneri", name = "Açılışta günün şarkısını bildir", kind = "toggle", default = true, new = V19 }
+	Hub.add { id = "ds_similar", cat = "Piano", group = "Öneri", name = "BENZER ŞARKILARI ÇAL (kuyruğa)", kind = "button", new = V19,
+		desc = "Çalan (veya seçili) şarkıyla aynı kategoriden, tempoya yakın 15 şarkıyı kuyruğa koyup çalar.",
+		onClick = function()
+			local nm = (pState ~= "stop" and curName) or S.pn_song
+			local sg = nm and SONGIDX[nm]
+			if not sg then Hub.notify("Önce bir şarkı seç"); return end
+			local c = {}
+			for _, s2 in ipairs(libCat(sg.cat).songs) do
+				if s2[1] ~= nm and math.abs((tonumber(s2[2]) or 0) - (tonumber(sg.bpm) or 0)) <= 12 then c[#c + 1] = s2[1] end
+			end
+			if #c == 0 then Hub.notify("Benzer şarkı bulunamadı"); return end
+			local q = {}
+			for _ = 1, math.min(15, #c) do table.insert(q, table.remove(c, math.random(#c))) end
+			S.queue = q
+			Hub.save()
+			Hub.notify("%d benzer şarkı kuyruğa alındı", #q)
+			playQueue()
+		end }
+	task.delay(5, function()
+		if S.ds_daily_note then Hub.notify("Günün şarkısı: %s", tostring(songOfDay())) end
+	end)
+
+	-------------------------------------------------- 10) ISTATISTIK + 24) mini panel konumu + 15) kisayollar
+	local lastKey, statAcc, statSave = nil, 0, 0
+	connect(RunService.Heartbeat, function(dt)
+		local playing = (pState == "play") or (Hub.miniInst and Hub.miniInst() ~= nil)
+		if playing then
+			S.stats.sec = S.stats.sec + dt
+			statSave = statSave + dt
+			statAcc = statAcc + dt
+			if statAcc >= 1 then
+				statAcc = 0
+				local a = Hub.miniInst and Hub.miniInst()
+				local key = (pState == "play") and curName or (a and a.list()[a.idx] and a.list()[a.idx].name)
+				if key and key ~= lastKey then
+					lastKey = key
+					S.stats.plays[key] = (S.stats.plays[key] or 0) + 1
+				end
+			end
+		else
+			lastKey = nil
+		end
+		if statSave > 30 then statSave = 0; Hub.save() end
+		-- A-B tekrar
+		local ab = Hub.ab
+		if ab and ab.a and ab.b and ab.on and pState == "play" then
+			local ok, p = pcall(PT.posSecs)
+			if ok and p and p >= ab.b then pcall(PT.seekToSecs, ab.a) end
+		end
+	end)
+	Hub.add { id = "st_info", cat = "Ayarlar", group = "İstatistik", name = "Dinleme özeti", kind = "info", new = V19,
+		textFn = function()
+			local arr = {}
+			for n, c in pairs(S.stats.plays) do arr[#arr + 1] = { n, c } end
+			table.sort(arr, function(a, b) if a[2] ~= b[2] then return a[2] > b[2] end return a[1] < b[1] end)
+			local t = { string.format("%s: %s", L("Toplam çalma süresi"), fmtTime(S.stats.sec)) }
+			for i = 1, math.min(5, #arr) do t[#t + 1] = string.format("%d) %s  (%dx)", i, arr[i][1], arr[i][2]) end
+			if #arr == 0 then t[#t + 1] = L("Henüz kayıt yok") end
+			return table.concat(t, "\n")
+		end }
+	Hub.add { id = "st_reset", cat = "Ayarlar", group = "İstatistik", name = "İstatistiği sıfırla", kind = "button", new = V19,
+		onClick = function() S.stats.sec = 0; S.stats.plays = {}; Hub.save(); refreshFeat("st_info"); Hub.notify("İstatistik sıfırlandı") end }
+
+	-- A-B tekrar
+	Hub.ab = { on = false }
+	Hub.add { id = "ab_a", cat = "Piano", group = "A-B Tekrar", name = "A NOKTASI = ŞİMDİ", kind = "button", new = V19, onClick = function()
+		if pState == "stop" then Hub.notify("Önce bir şarkı çal"); return end
+		Hub.ab.a = PT.posSecs(); Hub.ab.on = Hub.ab.b ~= nil and Hub.ab.b > Hub.ab.a
+		Hub.notify("A: %s", fmtTime(Hub.ab.a)) end }
+	Hub.add { id = "ab_b", cat = "Piano", group = "A-B Tekrar", name = "B NOKTASI = ŞİMDİ (döngüyü başlat)", kind = "button", new = V19, onClick = function()
+		if pState == "stop" then Hub.notify("Önce bir şarkı çal"); return end
+		local b = PT.posSecs()
+		if not Hub.ab.a or b <= Hub.ab.a + 0.5 then Hub.notify("Önce A noktasını B'den önce belirle"); return end
+		Hub.ab.b = b; Hub.ab.on = true
+		Hub.notify("Döngü: %s - %s", fmtTime(Hub.ab.a), fmtTime(b)) end }
+	Hub.add { id = "ab_clear", cat = "Piano", group = "A-B Tekrar", name = "DÖNGÜYÜ TEMİZLE", kind = "button", new = V19, onClick = function()
+		Hub.ab = { on = false }; Hub.notify("A-B döngüsü kapatıldı") end }
+	Hub.add { id = "ab_info", cat = "Piano", group = "A-B Tekrar", name = "Durum", kind = "info", new = V19, textFn = function()
+		local ab = Hub.ab
+		if ab.a and ab.b and ab.on then return string.format("A %s  ->  B %s  (döngü açık)", fmtTime(ab.a), fmtTime(ab.b)) end
+		return ab.a and string.format("A %s (B bekleniyor)", fmtTime(ab.a)) or "Kapalı. Yavaş çalışmak için bir bölümü A-B ile tekrarla." end }
+
+	-- tus kisayollari (Piano sekmesi > Kisayollar), degistirilebilir
+	local function bumpBpm(d) if Hub.miniBump then Hub.miniBump(d) end end
+	Hub.add { id = "ks_bpm_dn", cat = "Piano", group = "Kısayollar", name = "BPM -5 tuşu", kind = "key", default = "Minus", onPress = function() bumpBpm(-5) end, new = V19 }
+	Hub.add { id = "ks_bpm_up", cat = "Piano", group = "Kısayollar", name = "BPM +5 tuşu", kind = "key", default = "Equals", onPress = function() bumpBpm(5) end, new = V19 }
+	Hub.add { id = "ks_stop", cat = "Piano", group = "Kısayollar", name = "Durdur tuşu", kind = "key", default = "Backspace", new = V19, onPress = function()
+		if Hub.miniInst and Hub.miniInst() then Hub.miniInst().stop() else stopSong() end end }
+	Hub.add { id = "ks_next", cat = "Piano", group = "Kısayollar", name = "Sonraki (geç) tuşu", kind = "key", default = "Period", new = V19, onPress = function()
+		local a = Hub.miniInst and Hub.miniInst(); if a then a.next(1) else playNext() end end }
+	Hub.add { id = "ks_a", cat = "Piano", group = "Kısayollar", name = "A noktası tuşu", kind = "key", default = "LeftBracket", new = V19, onPress = function()
+		if pState ~= "stop" then Hub.ab.a = PT.posSecs(); Hub.ab.on = Hub.ab.b ~= nil and Hub.ab.b > Hub.ab.a; Hub.notify("A: %s", fmtTime(Hub.ab.a)) end end }
+	Hub.add { id = "ks_b", cat = "Piano", group = "Kısayollar", name = "B noktası tuşu (döngü)", kind = "key", default = "RightBracket", new = V19, onPress = function()
+		if pState ~= "stop" and Hub.ab.a then local b = PT.posSecs(); if b > Hub.ab.a + 0.5 then Hub.ab.b = b; Hub.ab.on = true; Hub.notify("Döngü: %s - %s", fmtTime(Hub.ab.a), fmtTime(b)) end end end }
+
+	-- mini panel konumunu hatirla
+	if type(S.ui_mx) == "number" and type(S.ui_my) == "number" then
+		pcall(function() mini.Position = UDim2.fromScale(math.clamp(S.ui_mx, 0.1, 0.9), math.clamp(S.ui_my, 0.02, 0.9)) end)
+	end
+	connect(UIS.InputEnded, function(i)
+		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+			local p = mini.Position
+			if p.X.Scale ~= S.ui_mx or p.Y.Scale ~= S.ui_my then
+				S.ui_mx, S.ui_my = p.X.Scale, p.Y.Scale
+				Hub.save()
+			end
+		end
+	end)
+
+	-------------------------------------------------- 7) CALIYOR KARTI + 8) DUZENLEYICI
+	Hub.add { id = "cd_card", cat = "Piano", group = "Paylaş", name = "ÇALIYOR KARTINI KOPYALA", kind = "button", new = V19,
+		desc = "Şu an çalan şarkının adını, kategorisini, BPM ve süresini sohbette paylaşmak için kopyalar.",
+		onClick = function()
+			local nm = (pState ~= "stop" and curName) or S.pn_song
+			local sg = nm and SONGIDX[nm]
+			if not sg then Hub.notify("Şarkı seçili değil"); return end
+			local info = songInfo(nm)
+			clip(string.format("🎹 Şu an çalıyor: %s\n📁 %s  ·  ♩ %d BPM  ·  ⏱ %s\n— X Hub by rip", nm, tostring(sg.cat), tonumber(sg.bpm) or 0, fmtTime(info.dur or 0)), "Kart kopyalandı")
+		end }
+	Hub.add { id = "ed_load", cat = "Şarkı Ekle", group = "Düzenleyici", name = "SEÇİLİ ŞARKIYI DÜZENLEYİCİYE YÜKLE", kind = "button", new = V19,
+		desc = "Seçili şarkının notalarını yukarıdaki 'Benim Şarkılarım' alanlarına yükler; düzenleyip yeni adla ekleyebilirsin.",
+		onClick = function()
+			local nm = S.pn_song
+			local sg = nm and SONGIDX[nm]
+			if not sg then Hub.notify("Önce bir şarkı seç"); return end
+			local txt = Hub.noteText(sg)
+			if not txt or txt == "" then Hub.notify("Bu şarkının notası okunamadı"); return end
+			Hub.set("pn_my_name", (nm:sub(1, 30) .. " (düzenle)"))
+			Hub.set("pn_my_notes", txt)
+			Hub.set("pn_my_bpm", tonumber(sg.bpm) or 120)
+			Hub.notify("Düzenleyiciye yüklendi: %s", nm)
+		end }
+
+	-------------------------------------------------- 19) KAYIT MODU
+	local rev = {}
+	do
+		local PCS = { "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B" }
+		for oct = 2, 7 do
+			for _, pc in ipairs(PCS) do
+				local nm = pc .. oct
+				local k = noteKey(nm, 0)
+				if k then
+					local key = k.ch .. (k.sharp and "#" or "")
+					if not rev[key] then rev[key] = nm end
+				end
+			end
+		end
+	end
+	local kcToCh = {}
+	for i = 1, #KEYS do
+		local ch = KEYS:sub(i, i)
+		local ok, kc = pcall(kcOf, ch)
+		if ok and kc then kcToCh[kc.Name] = ch end
+	end
+	local rec = { on = false, ev = {} }
+	local function recFinish()
+		rec.on = false
+		local ev = rec.ev
+		if #ev == 0 then Hub.notify("Kayıtta nota yok"); return end
+		local bpm = S.rc_bpm or 120
+		local toks, i = {}, 1
+		while i <= #ev do
+			local grp = { ev[i][2] }
+			local t0 = ev[i][1]
+			local j = i + 1
+			while j <= #ev and ev[j][1] - t0 < 0.05 do grp[#grp + 1] = ev[j][2]; j = j + 1 end
+			local gap = (j <= #ev) and (ev[j][1] - t0) or nil
+			local beats = gap and math.max(0.25, math.floor(gap * bpm / 60 * 4 + 0.5) / 4) or 1
+			local rest
+			if beats > 2 then rest = beats - 1; beats = 1 end
+			local seen, names = {}, {}
+			for _, n in ipairs(grp) do if not seen[n] then seen[n] = true; names[#names + 1] = n end end
+			toks[#toks + 1] = table.concat(names, "+") .. ":" .. tostring(beats)
+			if rest then toks[#toks + 1] = "R:" .. tostring(rest) end
+			i = j
+		end
+		rec.count = (rec.count or 0) + 1
+		Hub.set("pn_my_name", "Kayıt " .. os.date("%H%M%S"), true)
+		Hub.set("pn_my_notes", table.concat(toks, " "), true)
+		Hub.set("pn_my_bpm", bpm, true)
+		addMySong()
+	end
+	connect(UIS.InputBegan, function(input, gp)
+		if not rec.on or gp or typing() then return end
+		if input.UserInputType ~= Enum.UserInputType.Keyboard then return end
+		local ch = kcToCh[input.KeyCode.Name]
+		if not ch then return end
+		local sh = UIS:IsKeyDown(Enum.KeyCode.LeftShift) or UIS:IsKeyDown(Enum.KeyCode.RightShift)
+		local nm = rev[ch .. (sh and "#" or "")] or rev[ch]
+		if nm then rec.ev[#rec.ev + 1] = { os.clock(), nm } end
+	end)
+	Hub.add { id = "rc_bpm", cat = "Şarkı Ekle", group = "Kayıt Modu", name = "Kayıt BPM", kind = "slider", min = 50, max = 220, step = 5, default = 120, new = V19,
+		desc = "Süreler bu tempoya göre notaya çevrilir." }
+	Hub.add { id = "rc_start", cat = "Şarkı Ekle", group = "Kayıt Modu", name = "KAYDI BAŞLAT / BİTİR", kind = "button", new = V19,
+		desc = "Başlatınca klavyeden bastığın piano tuşları kaydedilir; bitirince 'Benim Şarkılarım'a eklenir.",
+		textFn = function() return rec.on and "KAYDI BİTİR VE EKLE" or "KAYDI BAŞLAT" end,
+		onClick = function()
+			if rec.on then recFinish() else rec.ev = {}; rec.on = true; Hub.notify("Kayıt başladı: tuşlara bas") end
+			refreshFeat("rc_start")
+		end }
+
+	-------------------------------------------------- 21) VIRTUAL PIANO NOTA YAPISTIRMA
+	local VPS = { ["!"] = "1", ["@"] = "2", ["#"] = "3", ["$"] = "4", ["%"] = "5", ["^"] = "6", ["&"] = "7", ["*"] = "8", ["("] = "9", [")"] = "0" }
+	local function vpName(c)
+		local sharp = false
+		if VPS[c] then c = VPS[c]; sharp = true
+		elseif c:match("%u") then c = c:lower(); sharp = true end
+		return rev[c .. (sharp and "#" or "")]
+	end
+	local function vpConvert(txt)
+		local units, i, n = {}, 1, #txt
+		while i <= n do
+			local c = txt:sub(i, i)
+			if c == "[" then
+				local j = txt:find("]", i, true) or (n + 1)
+				local names = {}
+				for k in txt:sub(i + 1, j - 1):gmatch(".") do
+					local nm = vpName(k)
+					if nm then names[#names + 1] = nm end
+				end
+				if #names > 0 then units[#units + 1] = { names = names } end
+				i = j + 1
+			else
+				if c:match("%s") then
+					if units[#units] then units[#units].sp = true end
+				else
+					local nm = vpName(c)
+					if nm then units[#units + 1] = { names = { nm } } end
+				end
+				i = i + 1
+			end
+		end
+		local toks = {}
+		for k, u in ipairs(units) do
+			local d = (u.sp or k == #units) and 1 or 0.5
+			toks[#toks + 1] = table.concat(u.names, "+") .. ":" .. tostring(d)
+		end
+		return table.concat(toks, " "), #units
+	end
+	Hub.vpConvert = vpConvert
+	Hub.add { id = "vp_name", cat = "Şarkı Ekle", group = "Virtual Piano Aktar", name = "Şarkı adı", kind = "text", default = "", placeholder = "ör: Benim VP şarkım", new = V19 }
+	Hub.add { id = "vp_text", cat = "Şarkı Ekle", group = "Virtual Piano Aktar", name = "VP nota metni", kind = "text", default = "", placeholder = "[tu] o p [ty] ...", new = V19,
+		desc = "virtualpiano.net notasını yapıştır: [ab] = akor, boşluk = 1 vuruş, bitişik = yarım vuruş, BÜYÜK harf = diyez." }
+	Hub.add { id = "vp_bpm", cat = "Şarkı Ekle", group = "Virtual Piano Aktar", name = "BPM", kind = "slider", min = 50, max = 220, step = 5, default = 120, new = V19 }
+	Hub.add { id = "vp_add", cat = "Şarkı Ekle", group = "Virtual Piano Aktar", name = "VP NOTASINI ŞARKIYA ÇEVİR VE EKLE", kind = "button", new = V19, onClick = function()
+		local nm = trim(S.vp_name or "")
+		if nm == "" then Hub.notify("Şarkı adı yaz"); return end
+		local txt, n = vpConvert(S.vp_text or "")
+		if n == 0 then Hub.notify("VP notası okunamadı"); return end
+		Hub.set("pn_my_name", nm, true)
+		Hub.set("pn_my_notes", txt, true)
+		Hub.set("pn_my_bpm", S.vp_bpm or 120, true)
+		addMySong()
+	end }
+
+	-------------------------------------------------- 23) TUS TESTI
+	local testing = false
+	Hub.add { id = "kt_run", cat = "Ayarlar", group = "Tuş Testi", name = "PİANO TUŞLARINI SIRAYLA DENE", kind = "button", new = V19,
+		desc = "Oyunda piyanoyu aç, sonra bas: 36 tuş sırayla çalınır; sesi gelmeyen tuş varsa oyun o tuşu desteklemiyor demektir.",
+		onClick = function()
+			if testing then return end
+			if typing() then Hub.notify("Yazı kutusundan çık"); return end
+			testing = true
+			task.spawn(function()
+				Hub.notify("Tuş testi başladı")
+				for i = 1, #KEYS do
+					local ch = KEYS:sub(i, i)
+					sendKC(kcOf(ch), true)
+					task.wait(0.12)
+					sendKC(kcOf(ch), false)
+					task.wait(0.08)
+				end
+				testing = false
+				Hub.notify("Tuş testi bitti")
+			end)
+		end }
+
+	-------------------------------------------------- 27) OLUNCE DURDUR
+	local function hookDeath(c)
+		local h = c:WaitForChild("Humanoid", 10)
+		if h then connect(h.Died, function()
+			if S.ds_death then
+				pcall(stopSong)
+				if Hub.instStopAll then pcall(Hub.instStopAll) end
+			end
+		end) end
+	end
+	Hub.add { id = "ds_death", cat = "Piano", group = "Güvenlik", name = "Karakter ölünce müziği durdur", kind = "toggle", default = false, new = V19 }
+	if LP.Character then task.spawn(hookDeath, LP.Character) end
+	connect(LP.CharacterAdded, function(c) task.spawn(hookDeath, c) end)
+
+	-------------------------------------------------- 16) TEMA KODU
+	local function hex2(c) return string.format("%02X%02X%02X", math.floor(c.R * 255 + 0.5), math.floor(c.G * 255 + 0.5), math.floor(c.B * 255 + 0.5)) end
+	Hub.add { id = "tc_code", cat = "Ayarlar", group = "Tema Kodu", name = "Tema kodu", kind = "text", default = "", placeholder = "XT1|EB2837|0A0A0E|F0F0F5", new = V19 }
+	Hub.add { id = "tc_copy", cat = "Ayarlar", group = "Tema Kodu", name = "ÖZEL TEMA KODUNU KOPYALA", kind = "button", new = V19, onClick = function()
+		local function h(v) return (tostring(v or ""):gsub("#", "")) end
+		local code = string.format("XT1|%s|%s|%s", h(S.ui_cacc), h(S.ui_cbg), h(S.ui_ctext))
+		Hub.set("tc_code", code, true)
+		clip(code, "Tema kodu kopyalandı")
+	end }
+	Hub.add { id = "tc_apply", cat = "Ayarlar", group = "Tema Kodu", name = "KODU UYGULA", kind = "button", new = V19, onClick = function()
+		local a, b, c = tostring(S.tc_code or ""):match("^%s*XT1|(%x%x%x%x%x%x)|(%x%x%x%x%x%x)|(%x%x%x%x%x%x)%s*$")
+		if not a then Hub.notify("Geçersiz tema kodu"); return end
+		Hub.set("ui_cacc", "#" .. a:upper(), true)
+		Hub.set("ui_cbg", "#" .. b:upper(), true)
+		Hub.set("ui_ctext", "#" .. c:upper(), true)
+		if S.ui_theme == "Özel" then Hub.applyTheme() else Hub.set("ui_theme", "Özel") end
+		Hub.notify("Tema kodu uygulandı")
+	end }
+
+	-------------------------------------------------- 17) ARKADASLARLA SENKRON BASLAT
+	Hub.add { id = "sy_code", cat = "Piano", group = "Arkadaşla Senkron", name = "Senkron kodu", kind = "text", default = "", placeholder = "XS123456", new = V19,
+		desc = "Aynı şarkıyı seçin, biri kod üretip paylaşsın; herkes kodu girip ZAMANLI BAŞLAT'a bassın. Saatleriniz doğruysa aynı anda başlar." }
+	Hub.add { id = "sy_make", cat = "Piano", group = "Arkadaşla Senkron", name = "KOD ÜRET (30 sn sonra) VE KOPYALA", kind = "button", new = V19, onClick = function()
+		local code = string.format("XS%06d", (os.time() + 30) % 1000000)
+		Hub.set("sy_code", code, true)
+		clip(code, "Kod kopyalandı: " .. code)
+		refreshFeat("sy_code")
+	end }
+	Hub.add { id = "sy_go", cat = "Piano", group = "Arkadaşla Senkron", name = "ZAMANLI BAŞLAT", kind = "button", new = V19, onClick = function()
+		local n = tostring(S.sy_code or ""):match("^%s*XS(%d%d%d%d%d%d)%s*$")
+		if not n then Hub.notify("Geçersiz senkron kodu"); return end
+		local delta = (tonumber(n) - os.time() % 1000000) % 1000000
+		if delta > 600 then Hub.notify("Kodun süresi geçmiş"); return end
+		Hub.notify("%d sn sonra başlıyor", delta)
+		task.delay(delta, function()
+			if S.pn_song and SONGIDX[S.pn_song] then playNamed(S.pn_song) end
+		end)
+	end }
+
+	-------------------------------------------------- 26) TELIFSIZ MINI PAKET (halk ezgileri + Bach)
+	do
+		local PACK = {
+			{ "London Bridge Is Falling Down", 110, "G4:1.5 A4:0.5 G4 F4 E4 F4 G4:2 D4 E4 F4:2 E4 F4 G4:2 G4:1.5 A4:0.5 G4 F4 E4 F4 G4:2 D4:2 G4:2 E4 C4:3" },
+			{ "Mary Had a Little Lamb", 110, "E4 D4 C4 D4 E4 E4 E4:2 D4 D4 D4:2 E4 G4 G4:2 E4 D4 C4 D4 E4 E4 E4 E4 D4 D4 E4 D4 C4:4" },
+			{ "Frère Jacques", 112, "C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4:2 E4 F4 G4:2 G4:0.5 A4:0.5 G4:0.5 F4:0.5 E4 C4 G4:0.5 A4:0.5 G4:0.5 F4:0.5 E4 C4 C4 G3 C4:2 C4 G3 C4:2" },
+			{ "Hot Cross Buns", 120, "E4 D4 C4:2 E4 D4 C4:2 C4:0.5 C4:0.5 C4:0.5 C4:0.5 D4:0.5 D4:0.5 D4:0.5 D4:0.5 E4 D4 C4:2" },
+			{ "Prelude in C - ilk 4 ölçü (Bach)", 70, "C4:0.5 E4:0.5 G4:0.5 C5:0.5 E5:0.5 G4:0.5 C5:0.5 E5:0.5 C4:0.5 D4:0.5 A4:0.5 D5:0.5 F5:0.5 A4:0.5 D5:0.5 F5:0.5 B3:0.5 D4:0.5 G4:0.5 D5:0.5 F5:0.5 G4:0.5 D5:0.5 F5:0.5 C4:0.5 E4:0.5 G4:0.5 C5:0.5 E5:0.5 G4:0.5 C5:0.5 E5:0.5 C4:4" },
+		}
+		local cat = libCat("Çocuk & Ninniler")
+		for _, p in ipairs(PACK) do
+			if not SONGIDX[p[1]] then
+				table.insert(cat.songs, { p[1], p[2], p[3] })
+				SONGIDX[p[1]] = { cat = "Çocuk & Ninniler", bpm = p[2], notes = p[3], name = p[1] }
+				table.insert(ALLNAMES, p[1])
+			end
+		end
+	end
+end
+Hub.addons4()
+
 end
 local orig, rig, mvApply, applyWalk = {}, {}, nil, nil
 do
@@ -7552,7 +8034,7 @@ local function diffText()
 	return table.concat(out, "\n")
 end
 Hub.aboutFn = function() return "X HUB " .. VERSION .. "  -  By ripdeath + XTurkX\n\n"
-	.. L("v1.8: alt çubuk kalktı, otomatik açılan mini panel (BPM ayarı, geç, durdur, kapat), tempo düzeltmesi, hata düzeltmeleri.") .. "\n"
+	.. L("v1.9: filtreler, günün şarkısı, A-B tekrar, kayıt modu, Virtual Piano aktarma, kısayollar, istatistik.") .. "\n" .. L("v1.8: alt çubuk kalktı, otomatik açılan mini panel (BPM ayarı, geç, durdur, kapat), tempo düzeltmesi, hata düzeltmeleri.") .. "\n"
 	.. L("v1.7: piano 61.095 şarkı, keman 30.000 şarkı, davul 30.000 ritim.") .. "\n"
 	.. L("v1.6: keman 10.000 şarkı, davul 10.000 ritim, piano +10.005 şarkı (toplam 41.085), sayfalı listeler.") .. "\n"
 	.. L("v1.5: yeni yan menü + Kozmik tema, Piano/Keman/Davul geçişi, 100 keman şarkısı, 100 davul ritmi, kaydırma düzeltmeleri, 15 kategori, Güncellemeler sekmesi.") .. "\n"
@@ -8155,6 +8637,8 @@ do
 
 		-- ===== GUNCELLEMELER SEKMESI (en yeni en ustte)
 		local UP = {
+			{ "Update 10  ·  v1.9", "• Ruh haline ve süreye göre şarkı süzgeci\n• Günün şarkısı ve benzer şarkılar\n• A-B tekrar (bir bölümü döngüyle çal)\n• Tuş kısayolları: BPM ±5, durdur, geç, A/B\n• Kayıt modu: klavyeden çaldığın şarkıyı kaydet\n• Virtual Piano notası yapıştırıp şarkı ekleme\n• Şarkı düzenleyici, çalıyor kartı, dinleme istatistiği\n• Tema kodu, arkadaşla zamanlı başlatma, tuş testi\n• Mini panel konumu hatırlanır, ölünce durdur seçeneği\n• Telifsiz mini paket (halk ezgileri + Bach)" },
+			{ "Update 10  ·  v1.9", "• Ruh haline ve süreye göre şarkı süzgeci\n• Günün şarkısı ve benzer şarkılar\n• A-B tekrar (bir bölümü döngüyle çal)\n• Tuş kısayolları: BPM ±5, durdur, geç, A/B\n• Kayıt modu: klavyeden çaldığın şarkıyı kaydet\n• Virtual Piano notası yapıştırıp şarkı ekleme\n• Şarkı düzenleyici, çalıyor kartı, dinleme istatistiği\n• Tema kodu, arkadaşla zamanlı başlatma, tuş testi\n• Mini panel konumu hatırlanır, ölünce durdur seçeneği\n• Telifsiz mini paket (halk ezgileri + Bach)" },
 			{ "Update 9  ·  v1.8", "• Alt oynatma çubuğu kaldırıldı\n• Yeni mini panel: şarkı açılınca otomatik gelir (piano, keman, davul)\n• Mini panelde durdur, geç, geri, BPM ±5 ve orijinal BPM'e dön, KAPAT\n• Çalma tempoyu daha doğru tutar (hızlı notalarda yavaşlama giderildi)\n• Hatalar giderildi: hata bildirimi ve özel tema uygulama düğmesi" },
 			{ "Update 8  ·  v1.7", "• Piano: +20.010 şarkı, toplam 61.095\n• Keman: 30.000 şarkı\n• Davul: 30.000 ritim\n• « » düğmeleri 40 sayfa atlar, 🎲 rastgele çalar" },
 			{ "Update 7  ·  v1.6", "• Keman: 100 → 10.000 şarkı (gerçek eserler önce, sonra melodiler)\n• Davul: 100 → 10.000 ritim (20 türden türetilmiş)\n• Piano: +10.005 şarkı, toplam 41.085\n• Keman ve davul listelerinde sayfalama (50'şer), 🎲 rastgele çal" },
