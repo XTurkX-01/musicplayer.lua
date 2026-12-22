@@ -41,7 +41,7 @@ local function connect(sig, fn)
 	return c
 end
 
-local VERSION = "v2.0"
+local VERSION = "v2.1"
 local FILE = "XHub_v1.json"
 local OLDFILE = "ScriptHub_v1.json"
 local canFS = typeof(writefile) == "function" and typeof(readfile) == "function" and typeof(isfile) == "function"
@@ -948,6 +948,8 @@ T("Kombo", "Combo", "Combo", "Combo", "Kombo")
 T("İsabet", "Accuracy", "Precisión", "Precisão", "Akurasi")
 T("BİTİR", "END", "TERMINAR", "ENCERRAR", "SELESAI")
 T("v2.0: Gitar, Flüt, Saz, Org menüleri, ritim oyunu, davul eşliği, klavye göstergesi, arama ve favoriler.", "v2.0: Guitar, Flute, Saz and Organ menus, rhythm game, drum backing, keyboard display, search and favorites.", "v2.0: menús de guitarra, flauta, saz y órgano, juego de ritmo, acompañamiento de batería, teclado en pantalla, búsqueda y favoritos.", "v2.0: menus de violão, flauta, saz e órgão, jogo de ritmo, acompanhamento de bateria, teclado na tela, busca e favoritos.", "v2.0: menu Gitar, Seruling, Saz, Organ, game ritme, iringan drum, tampilan keyboard, pencarian dan favorit.")
+T("Mini panel boştayken de açık kalsın", "Keep mini panel open when idle", "Mantener mini panel abierto en reposo", "Manter mini painel aberto parado", "Biarkan mini panel terbuka saat diam")
+T("MİNİ PANELİ AÇ", "OPEN MINI PANEL", "ABRIR MINI PANEL", "ABRIR MINI PAINEL", "BUKA MINI PANEL")
 T("İnsanların en çok aradığı parçaların tam piyano hali: Für Elise, Carol of the Bells, Canon, Türk Marşı ve daha fazlası.", "The full piano versions of what people search for most: Für Elise, Carol of the Bells, Canon, Turkish March and more.")
 T("Kapalıyken piano çalmaz. ÇAL'a basmak da bunu otomatik açar.", "When off, the piano does not play. Pressing PLAY also turns it on automatically.")
 T("Seçili parçayı çalar. Duraklatılmışsa kaldığı notadan devam eder. Auto Piano kapalıysa kendisi açar.", "Plays the selected piece. If paused, resumes from where it stopped. Turns Auto Piano on if it is off.")
@@ -4277,6 +4279,15 @@ local function baseRow(d)
 	bind(row, "BackgroundColor3", "bg2")
 	corner(row, 12)
 	stroke(row, 1, "line").Transparency = 0.55
+	do
+		local ab = new("Frame", { Parent = row, Position = UDim2.fromOffset(0, 10), Size = UDim2.new(0, 3, 1, -20), BorderSizePixel = 0, ZIndex = 2 })
+		bind(ab, "BackgroundColor3", "acc")
+		corner(ab, 2)
+		pcall(function()
+			row.MouseEnter:Connect(function() row.BackgroundTransparency = 0.08 end)
+			row.MouseLeave:Connect(function() row.BackgroundTransparency = 0.22 end)
+		end)
+	end
 	if d and d.kind ~= "info" and d.kind ~= "songlist" and d.kind ~= "instr" then
 		row:SetAttribute("fid", d.id)
 		local star = new("TextButton", { Parent = row, BackgroundTransparency = 1, Position = UDim2.fromOffset(2, 0), Size = UDim2.fromOffset(22, 40),
@@ -6124,6 +6135,12 @@ mini = new("Frame", { Name = "Mini", Parent = gui, ZIndex = 15, Visible = false,
 	Size = UDim2.fromOffset(320, MINI_CLOSED), BackgroundColor3 = Color3.fromRGB(14, 14, 20), BackgroundTransparency = 0.04, BorderSizePixel = 0, ClipsDescendants = true })
 corner(mini, 12)
 stroke(mini, 1.5, "acc")
+do
+	local g = new("UIGradient", { Parent = mini, Rotation = 90 })
+	g.Color = ColorSequence.new(Color3.fromRGB(26, 24, 40), Color3.fromRGB(12, 12, 18))
+	local bar = new("Frame", { Parent = mini, ZIndex = 17, Size = UDim2.new(1, 0, 0, 3), BorderSizePixel = 0 })
+	bind(bar, "BackgroundColor3", "acc")
+end
 local miniOpen = false
 W.mMetro = new("Frame", { Parent = mini, ZIndex = 16, Position = UDim2.fromOffset(10, 15), Size = UDim2.fromOffset(10, 10), BackgroundColor3 = Color3.fromRGB(90, 90, 100), BorderSizePixel = 0 })
 new("UICorner", { Parent = W.mMetro, CornerRadius = UDim.new(0.5, 0) })
@@ -6155,10 +6172,10 @@ corner(W.mKnob, 8)
 do
 	local defs = {
 		{ "-10", function() if not Hub.miniInst() then PT.seekRel(-10) end end },
-		{ "|<", function() local a = Hub.miniInst(); if a then a.next(-1) else playPrev() end end },
-		{ ">", function() local a = Hub.miniInst(); if a then a.stop() else if pState == "play" then pauseSong() else playCurrent() end end end },
+		{ "|<", function() local a = Hub.miniInst() or ((pState == "stop") and Hub.idleInst and Hub.idleInst()); if a then a.next(-1) else playPrev() end end },
+		{ ">", function() local a = Hub.miniInst(); if a then a.stop() else local ia = (pState == "stop") and Hub.idleInst and Hub.idleInst(); if ia then ia.play(ia.idx) elseif pState == "play" then pauseSong() else playCurrent() end end end },
 		{ "[]", function() local a = Hub.miniInst(); if a then a.stop() else stopSong() end end },
-		{ ">|", function() local a = Hub.miniInst(); if a then a.next(1) else playNext() end end },
+		{ ">|", function() local a = Hub.miniInst() or ((pState == "stop") and Hub.idleInst and Hub.idleInst()); if a then a.next(1) else playNext() end end },
 		{ "+10", function() if not Hub.miniInst() then PT.seekRel(10) end end },
 	}
 	for i, df in ipairs(defs) do
@@ -6247,6 +6264,7 @@ end
 W.mToggle.Activated:Connect(function() setMiniOpen(not miniOpen) end)
 W.mClose.Activated:Connect(function()
 	Hub.miniClosed = true
+	Hub.miniIdleClosed = true
 	mini.Visible = false
 end)
 W.mSeekHit.InputBegan:Connect(function(i)
@@ -6315,13 +6333,17 @@ function Hub.pianoTick(dt)
 			end
 		end
 		if not key then
-			if mini.Visible then mini.Visible = false end
+			Hub.miniIdle = S.pn_mini ~= false and S.pn_mini_always ~= false and not Hub.miniIdleClosed
+			if Hub.miniIdle then
+				if not mini.Visible then mini.Visible = true end
+			elseif mini.Visible then mini.Visible = false end
 		elseif Hub.miniClosed then
 			if mini.Visible then mini.Visible = false end
 		elseif S.pn_mini ~= false and not mini.Visible then
 			mini.Visible = true
 		end
 		if mini.Visible then
+			ai = ai or ((pState == "stop") and Hub.idleInst and Hub.idleInst()) or nil
 			local ins = ai and pState == "stop"
 			for _, k in ipairs({ "mErrL", "mErrV", "mSegs", "mErrHit", "mErrInfo" }) do W[k].Visible = not ins end
 			local nm = PT.activeName()
@@ -6334,15 +6356,20 @@ function Hub.pianoTick(dt)
 			if miniOpen then
 				local total, pos
 				if ins then
-					total = ai.total
-					pos = math.min(os.clock() - ai.t0, ai.total)
+					if ai.state == "play" then
+						total = ai.total
+						pos = math.min(os.clock() - ai.t0, ai.total)
+					else
+						local sg0 = ai.list()[ai.idx]
+						total, pos = (sg0 and sg0.dur) or 0, 0
+					end
 				else
 					total = PT.totalSecs()
 					pos = seekDrag and (seekFrac * total) or PT.posSecs()
 				end
 				W.mTime.Text = L("%s / %s   (%d sn)", fmtTime(pos), fmtTime(total), math.floor(pos + 0.5))
 				if not seekDrag then W.mFill.Size = UDim2.fromScale(total > 0 and math.clamp(pos / total, 0, 1) or 0, 1) end
-				W.mPlay.Text = (ins or pState == "play") and "II" or ">"
+				W.mPlay.Text = ((ins and ai.state == "play") or pState == "play") and "II" or ">"
 				do
 					local base, mul
 					if ins then
@@ -8248,6 +8275,22 @@ Hub.addons5 = function()
 end
 Hub.addons5()
 
+
+------------------------------------------------------------------ X HUB v2.1: BOSTA MINI PANEL
+Hub.addons6 = function()
+	local IDLE = { ["Keman"] = "keman", ["Davul"] = "davul", ["Gitar"] = "gitar", ["Flüt"] = "flut", ["Saz"] = "saz", ["Org"] = "org" }
+	Hub.idleInst = function()
+		local k = IDLE[S.ui_mode]
+		return k and Hub.inst[k] or nil
+	end
+	Hub.add { id = "pn_mini_always", cat = "Piano", group = "Mini Oynatıcı", name = "Mini panel boştayken de açık kalsın", kind = "toggle", default = true, new = "v2.1",
+		desc = "Hiçbir şarkı çalmıyorken de mini panel seçili şarkıyla ekranda durur; oradan çalabilir, geçebilirsin. Piano ve tüm enstrümanlarda geçerli.",
+		onChange = function() Hub.miniIdleClosed = false end }
+	Hub.add { id = "pn_mini_open", cat = "Piano", group = "Mini Oynatıcı", name = "MİNİ PANELİ AÇ", kind = "button", new = "v2.1",
+		onClick = function() Hub.miniClosed = false; Hub.miniIdleClosed = false; Hub.set("pn_mini", true, true); mini.Visible = true end }
+end
+Hub.addons6()
+
 end
 local orig, rig, mvApply, applyWalk = {}, {}, nil, nil
 do
@@ -8450,7 +8493,7 @@ Hub.add { id = "ch_launch", cat = "Karakter", name = "Ragdoll itme testi", kind 
 		Hub.set("ch_ragdoll", true)
 		task.delay(0.1, function()
 			local r = hrp()
-			if r then r.AssemblyLinearVelocity = r.CFrame.LookVector * -60 + Vector3.new(0, 40, 0) end
+			if r and r.CFrame then r.AssemblyLinearVelocity = r.CFrame.LookVector * -60 + Vector3.new(0, 40, 0) end
 		end)
 	end }
 Hub.add { id = "ch_fall", cat = "Karakter", name = "Ragdoll düşme testi (60 stud)", kind = "button",
@@ -9299,6 +9342,7 @@ do
 
 		-- ===== GUNCELLEMELER SEKMESI (en yeni en ustte)
 		local UP = {
+			{ "Update 12  ·  v2.1", "• Mini panel artık boştayken de açık (piano ve tüm enstrümanlar)\n• Mini panelde yeni görünüm: renk çubuğu ve gradyan\n• Menü satırlarında vurgu çubuğu ve üzerine gelince parlama\n• Tüm özellikler otomatik taramadan geçirildi, ragdoll itme testi sağlamlaştırıldı\n• Yeni: MİNİ PANELİ AÇ düğmesi" },
 			{ "Update 11  ·  v2.0", "• Yeni menüler: Gitar, Flüt, Saz (bağlama), Org (üstteki 🎼 Diğer düğmesi)\n• Ritim oyunu: düşen notaları doğru tuşla yakala (piano, keman, davul)\n• Davul: piano çalarken eşlik, rastgele ritim üretici\n• Klavye göstergesi ve tempoyla atan çerçeve\n• Keman, davul ve yeni menülerde arama, favori ve son çalınanlar\n• Her parça için hız hatırlanır\n• Mozart girişleri eklendi\n• Düzeltme: istatistik ve mini panel konumu artık kalıcı" },
 			{ "Update 10  ·  v1.9", "• Ruh haline ve süreye göre şarkı süzgeci\n• Günün şarkısı ve benzer şarkılar\n• A-B tekrar (bir bölümü döngüyle çal)\n• Tuş kısayolları: BPM ±5, durdur, geç, A/B\n• Kayıt modu: klavyeden çaldığın şarkıyı kaydet\n• Virtual Piano notası yapıştırıp şarkı ekleme\n• Şarkı düzenleyici, çalıyor kartı, dinleme istatistiği\n• Tema kodu, arkadaşla zamanlı başlatma, tuş testi\n• Mini panel konumu hatırlanır, ölünce durdur seçeneği\n• Telifsiz mini paket (halk ezgileri + Bach)" },
 			{ "Update 9  ·  v1.8", "• Alt oynatma çubuğu kaldırıldı\n• Yeni mini panel: şarkı açılınca otomatik gelir (piano, keman, davul)\n• Mini panelde durdur, geç, geri, BPM ±5 ve orijinal BPM'e dön, KAPAT\n• Çalma tempoyu daha doğru tutar (hızlı notalarda yavaşlama giderildi)\n• Hatalar giderildi: hata bildirimi ve özel tema uygulama düğmesi" },
