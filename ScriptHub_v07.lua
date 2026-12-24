@@ -41,7 +41,7 @@ local function connect(sig, fn)
 	return c
 end
 
-local VERSION = "v2.3"
+local VERSION = "v2.4"
 local FILE = "XHub_v1.json"
 local OLDFILE = "ScriptHub_v1.json"
 local canFS = typeof(writefile) == "function" and typeof(readfile) == "function" and typeof(isfile) == "function"
@@ -952,6 +952,165 @@ T("Mini panel boştayken de açık kalsın", "Keep mini panel open when idle", "
 T("MİNİ PANELİ AÇ", "OPEN MINI PANEL", "ABRIR MINI PANEL", "ABRIR MINI PAINEL", "BUKA MINI PANEL")
 T("v2.2: piano 111.105 şarkı, keman ve davul 80.000, gitar/flüt/saz/org 60.000.", "v2.2: piano 111,105 songs, violin and drums 80,000, guitar/flute/saz/organ 60,000.", "v2.2: piano 111.105 canciones, violín y batería 80.000, guitarra/flauta/saz/órgano 60.000.", "v2.2: piano 111.105 músicas, violino e bateria 80.000, violão/flauta/saz/órgão 60.000.", "v2.2: piano 111.105 lagu, biola dan drum 80.000, gitar/seruling/saz/organ 60.000.")
 T("v2.3: piano 211.110 şarkı, keman ve davul 180.000, gitar/flüt/saz/org 160.000.", "v2.3: piano 211,110 songs, violin and drums 180,000, guitar/flute/saz/organ 160,000.", "v2.3: piano 211.110 canciones, violín y batería 180.000, guitarra/flauta/saz/órgano 160.000.", "v2.3: piano 211.110 músicas, violino e bateria 180.000, violão/flauta/saz/órgão 160.000.", "v2.3: piano 211.110 lagu, biola dan drum 180.000, gitar/seruling/saz/organ 160.000.")
+T("Keşfet", "Discover", "Descubrir", "Descobrir", "Jelajahi")
+T("MÜZİK", "MUSIC", "MÚSICA", "MÚSICA", "MUSIK")
+T("ÇALGI", "INSTRUMENT", "INSTRUMENTO", "INSTRUMENTO", "INSTRUMEN")
+T("OYUN", "GAME", "JUEGO", "JOGO", "GAME")
+T("SİSTEM", "SYSTEM", "SISTEMA", "SISTEMA", "SISTEM")
+T("Günaydın", "Good morning", "Buenos días", "Bom dia", "Selamat pagi")
+T("İyi günler", "Good afternoon", "Buenas tardes", "Boa tarde", "Selamat siang")
+T("İyi akşamlar", "Good evening", "Buenas noches", "Boa noite", "Selamat sore")
+T("İyi geceler", "Good night", "Buenas noches", "Boa noite", "Selamat malam")
+T("parça seni bekliyor", "pieces are waiting for you", "piezas te esperan", "peças esperam por você", "lagu menunggumu")
+T("7 çalgı · 5 dil · tek menü", "7 instruments · 5 languages · one menu", "7 instrumentos · 5 idiomas · un menú", "7 instrumentos · 5 idiomas · um menu", "7 instrumen · 5 bahasa · satu menu")
+T("RASTGELE ÇAL", "PLAY RANDOM", "AL AZAR", "ALEATÓRIA", "PUTAR ACAK")
+T("KÜTÜPHANEYİ AÇ", "OPEN LIBRARY", "ABRIR BIBLIOTECA", "ABRIR BIBLIOTECA", "BUKA PERPUSTAKAAN")
+T("ÇALGILAR", "INSTRUMENTS", "INSTRUMENTOS", "INSTRUMENTOS", "INSTRUMEN")
+T("ŞİMDİ ÇALIYOR", "NOW PLAYING", "SONANDO AHORA", "TOCANDO AGORA", "SEDANG DIPUTAR")
+T("GÜNÜN ŞARKISI", "SONG OF THE DAY", "CANCIÓN DEL DÍA", "MÚSICA DO DIA", "LAGU HARI INI")
+T("KATEGORİLER", "CATEGORIES", "CATEGORÍAS", "CATEGORIAS", "KATEGORI")
+T("İSTATİSTİKLERİN", "YOUR STATS", "TUS ESTADÍSTICAS", "SUAS ESTATÍSTICAS", "STATISTIKMU")
+T("Dinleme süresi", "Listening time", "Tiempo escuchado", "Tempo ouvido", "Waktu dengar")
+T("Farklı şarkı", "Different songs", "Canciones distintas", "Músicas diferentes", "Lagu berbeda")
+T("Favori şarkı", "Favorite songs", "Canciones favoritas", "Músicas favoritas", "Lagu favorit")
+T("Geçmiş", "History", "Historial", "Histórico", "Riwayat")
+T("Tempo", "Tempo", "Tempo", "Tempo", "Tempo")
+T("yavaş", "slow", "lento", "lento", "lambat")
+T("orta", "medium", "medio", "médio", "sedang")
+T("hızlı", "fast", "rápido", "rápido", "cepat")
+T("Süre", "Duration", "Duración", "Duração", "Durasi")
+T("Nota grubu", "Note groups", "Grupos de notas", "Grupos de notas", "Kelompok nada")
+T("Dinlenme", "Times played", "Veces escuchada", "Vezes tocada", "Kali diputar")
+T("İlk notalar", "Opening notes", "Primeras notas", "Primeiras notas", "Nada awal")
+T("FAVORİ", "FAVORITE", "FAVORITA", "FAVORITA", "FAVORIT")
+T("KUYRUĞA EKLE", "ADD TO QUEUE", "A LA COLA", "NA FILA", "KE ANTREAN")
+T("Arama sonuçları", "Search results", "Resultados", "Resultados", "Hasil pencarian")
+T("Günün özeti, hızlı erişim ve istatistiklerin", "Today's overview, quick access and your stats", "Resumen, acceso rápido y estadísticas", "Resumo, acesso rápido e estatísticas", "Ringkasan, akses cepat, dan statistik")
+T("En sevilen parçalar tek yerde", "The most loved pieces in one place", "Las piezas más queridas", "As peças mais queridas", "Lagu paling disukai")
+T("Kütüphane, oynatma, kuyruk ve listeler", "Library, playback, queue and playlists", "Biblioteca, reproducción, cola y listas", "Biblioteca, reprodução, fila e listas", "Perpustakaan, putar, antrean, daftar")
+T("Kendi şarkını yaz, içe ve dışa aktar", "Write, import and export your songs", "Escribe, importa y exporta canciones", "Escreva, importe e exporte músicas", "Tulis, impor, ekspor lagu")
+T("Keman parçaları ve ayarları", "Violin pieces and settings", "Piezas y ajustes de violín", "Peças e ajustes de violino", "Lagu dan pengaturan biola")
+T("Davul ritimleri, eşlik ve üretici", "Drum rhythms, backing and generator", "Ritmos, acompañamiento y generador", "Ritmos, acompanhamento e gerador", "Ritme, iringan, pembuat")
+T("Gitar parçaları ve tuş düzeni", "Guitar pieces and key layout", "Piezas y teclas de guitarra", "Peças e teclas de violão", "Lagu gitar dan tombol")
+T("Flüt parçaları ve tuş düzeni", "Flute pieces and key layout", "Piezas y teclas de flauta", "Peças e teclas de flauta", "Lagu suling dan tombol")
+T("Saz parçaları ve tuş düzeni", "Saz pieces and key layout", "Piezas y teclas de saz", "Peças e teclas de saz", "Lagu saz dan tombol")
+T("Org parçaları ve tuş düzeni", "Organ pieces and key layout", "Piezas y teclas de órgano", "Peças e teclas de órgão", "Lagu organ dan tombol")
+T("Karakterin hareket yardımcıları", "Movement helpers for your character", "Ayudas de movimiento", "Ajudas de movimento", "Bantuan gerak karakter")
+T("Dans ve duruş animasyonları", "Dance and pose animations", "Animaciones de baile y pose", "Animações de dança e pose", "Animasi tari dan pose")
+T("Görüş açısı ve kamera ayarları", "Field of view and camera settings", "Campo de visión y cámara", "Campo de visão e câmera", "Sudut pandang dan kamera")
+T("Karakter görünümü ve davranışı", "Character look and behaviour", "Aspecto y conducta del personaje", "Aparência e comportamento", "Tampilan dan perilaku karakter")
+T("Ekran göstergeleri", "On-screen indicators", "Indicadores en pantalla", "Indicadores na tela", "Indikator layar")
+T("Nişan artısı tasarla", "Design your crosshair", "Diseña tu mira", "Crie sua mira", "Rancang crosshair")
+T("Işık ve görüntü ayarları", "Lighting and graphics settings", "Luz y gráficos", "Luz e gráficos", "Pencahayaan dan grafik")
+T("Sürüm sürüm neler geldi", "What arrived in each version", "Novedades por versión", "Novidades por versão", "Yang baru tiap versi")
+T("Tema, dil, açılış ve genel ayarlar", "Theme, language, intro and general settings", "Tema, idioma, inicio y ajustes", "Tema, idioma, abertura e ajustes", "Tema, bahasa, pembuka, umum")
+T("Çalan şarkıyı olduğu yerde bekletir; ÇAL ile kaldığı notadan devam eder.", "Holds the current song; PLAY resumes from the same note.", "Holds the current song; PLAY resumes from the same note.", "Holds the current song; PLAY resumes from the same note.", "Holds the current song; PLAY resumes from the same note.")
+T("Seçili şarkıyı ilk notadan yeniden başlatır.", "Restarts the selected song from the first note.", "Restarts the selected song from the first note.", "Restarts the selected song from the first note.", "Restarts the selected song from the first note.")
+T("Geçmişteki bir önceki şarkıya döner.", "Goes back to the previous song in history.", "Goes back to the previous song in history.", "Goes back to the previous song in history.", "Goes back to the previous song in history.")
+T("Çalma moduna göre sıradaki şarkıya geçer.", "Skips to the next song according to the play mode.", "Skips to the next song according to the play mode.", "Skips to the next song according to the play mode.", "Skips to the next song according to the play mode.")
+T("Bütün kütüphaneden rastgele bir şarkı seçip çalar.", "Picks and plays a random song from the whole library.", "Picks and plays a random song from the whole library.", "Picks and plays a random song from the whole library.", "Picks and plays a random song from the whole library.")
+T("Tekrar modunda şarkının kaç kez çalınacağını belirler.", "How many times a song plays in Repeat mode.", "How many times a song plays in Repeat mode.", "How many times a song plays in Repeat mode.", "How many times a song plays in Repeat mode.")
+T("Çalma hızı. 1x parçanın kendi temposudur.", "Playback speed. 1x is the song's own tempo.", "Playback speed. 1x is the song's own tempo.", "Playback speed. 1x is the song's own tempo.", "Playback speed. 1x is the song's own tempo.")
+T("Kuyruğa eklediğin şarkıları sırayla çalar.", "Plays the queued songs in order.", "Plays the queued songs in order.", "Plays the queued songs in order.", "Plays the queued songs in order.")
+T("Kuyruğa en son eklenen şarkıyı çıkarır.", "Removes the last song added to the queue.", "Removes the last song added to the queue.", "Removes the last song added to the queue.", "Removes the last song added to the queue.")
+T("Kuyruktaki bütün şarkıları siler.", "Clears the whole queue.", "Clears the whole queue.", "Clears the whole queue.", "Clears the whole queue.")
+T("Eklemek istediğin şarkıya vereceğin ad.", "Name for the song you want to add.", "Name for the song you want to add.", "Name for the song you want to add.", "Name for the song you want to add.")
+T("Şarkının notaları. Yazım kuralı bu sekmenin üstünde anlatılır.", "The song's notes. The syntax is explained at the top of this tab.", "The song's notes. The syntax is explained at the top of this tab.", "The song's notes. The syntax is explained at the top of this tab.", "The song's notes. The syntax is explained at the top of this tab.")
+T("Eklenecek şarkının temposu (dakikadaki vuruş).", "Tempo of the new song in beats per minute.", "Tempo of the new song in beats per minute.", "Tempo of the new song in beats per minute.", "Tempo of the new song in beats per minute.")
+T("Seçili parçayı siler. Yalnızca senin eklediklerinde çalışır.", "Deletes the selected piece. Works only on your own songs.", "Deletes the selected piece. Works only on your own songs.", "Deletes the selected piece. Works only on your own songs.", "Deletes the selected piece. Works only on your own songs.")
+T("Çalan şarkıda 10 saniye geri gider.", "Jumps 10 seconds back in the current song.", "Jumps 10 seconds back in the current song.", "Jumps 10 seconds back in the current song.", "Jumps 10 seconds back in the current song.")
+T("Çalan şarkıda 10 saniye ileri gider.", "Jumps 10 seconds ahead in the current song.", "Jumps 10 seconds ahead in the current song.", "Jumps 10 seconds ahead in the current song.", "Jumps 10 seconds ahead in the current song.")
+T("Kaydedeceğin ya da arayacağın listenin adı.", "Name of the playlist to save or find.", "Name of the playlist to save or find.", "Name of the playlist to save or find.", "Name of the playlist to save or find.")
+T("Kayıtlı listelerinden birini seçer.", "Selects one of your saved playlists.", "Selects one of your saved playlists.", "Selects one of your saved playlists.", "Selects one of your saved playlists.")
+T("Seçili listenin şarkılarını kuyruğa koyar, çalmaya başlamaz.", "Puts the playlist into the queue without playing.", "Puts the playlist into the queue without playing.", "Puts the playlist into the queue without playing.", "Puts the playlist into the queue without playing.")
+T("Seçili listeyi kuyruğa alıp hemen çalar.", "Queues the playlist and plays it right away.", "Queues the playlist and plays it right away.", "Queues the playlist and plays it right away.", "Queues the playlist and plays it right away.")
+T("Seçili listeyi kalıcı olarak siler. Şarkıların kendisi silinmez.", "Deletes the playlist. The songs themselves stay.", "Deletes the playlist. The songs themselves stay.", "Deletes the playlist. The songs themselves stay.", "Deletes the playlist. The songs themselves stay.")
+T("Yıldızladığın bütün şarkıları kuyruğa koyar.", "Queues all the songs you starred.", "Queues all the songs you starred.", "Queues all the songs you starred.", "Queues all the songs you starred.")
+T("Kuyruktaki şarkıların sırasını karıştırır.", "Shuffles the order of the queue.", "Shuffles the order of the queue.", "Shuffles the order of the queue.", "Shuffles the order of the queue.")
+T("İçe aktaracağın şarkı metnini buraya yapıştır.", "Paste the song text you want to import here.", "Paste the song text you want to import here.", "Paste the song text you want to import here.", "Paste the song text you want to import here.")
+T("Yapıştırdığın metindeki şarkıları kütüphanene ekler.", "Adds the songs in the pasted text to your library.", "Adds the songs in the pasted text to your library.", "Adds the songs in the pasted text to your library.", "Adds the songs in the pasted text to your library.")
+T("XHub_Export.json dosyasındaki şarkı ve listeleri geri yükler.", "Restores songs and lists from XHub_Export.json.", "Restores songs and lists from XHub_Export.json.", "Restores songs and lists from XHub_Export.json.", "Restores songs and lists from XHub_Export.json.")
+T("Şarkılarını ve listelerini panoya ve dosyaya yedekler.", "Backs up your songs and lists to clipboard and file.", "Backs up your songs and lists to clipboard and file.", "Backs up your songs and lists to clipboard and file.", "Backs up your songs and lists to clipboard and file.")
+T("Bu tuşa basınca piano anında durur.", "Press this key to stop the piano at once.", "Press this key to stop the piano at once.", "Press this key to stop the piano at once.", "Press this key to stop the piano at once.")
+T("Menü açıldıktan kısa süre sonra günün şarkısını bildirim olarak gösterir.", "Shows the song of the day shortly after startup.", "Shows the song of the day shortly after startup.", "Shows the song of the day shortly after startup.", "Shows the song of the day shortly after startup.")
+T("Toplam çalma süresi ve en çok çalınanlar sayacını sıfırlar.", "Resets listening time and most-played counters.", "Resets listening time and most-played counters.", "Resets listening time and most-played counters.", "Resets listening time and most-played counters.")
+T("Döngünün başlangıcını şarkının şu anki yerine koyar.", "Sets the loop start at the current position.", "Sets the loop start at the current position.", "Sets the loop start at the current position.", "Sets the loop start at the current position.")
+T("Döngünün bitişini koyar ve A-B arasını tekrar çalmaya başlar.", "Sets the loop end and repeats the A-B part.", "Sets the loop end and repeats the A-B part.", "Sets the loop end and repeats the A-B part.", "Sets the loop end and repeats the A-B part.")
+T("A-B döngüsünü kaldırır; şarkı normal akar.", "Removes the A-B loop.", "Removes the A-B loop.", "Removes the A-B loop.", "Removes the A-B loop.")
+T("Bu tuş tempoyu 5 BPM yavaşlatır.", "This key slows the tempo by 5 BPM.", "This key slows the tempo by 5 BPM.", "This key slows the tempo by 5 BPM.", "This key slows the tempo by 5 BPM.")
+T("Bu tuş tempoyu 5 BPM hızlandırır.", "This key speeds the tempo up by 5 BPM.", "This key speeds the tempo up by 5 BPM.", "This key speeds the tempo up by 5 BPM.", "This key speeds the tempo up by 5 BPM.")
+T("Klavyeden müziği durdurma kısayolu.", "Keyboard shortcut to stop the music.", "Keyboard shortcut to stop the music.", "Keyboard shortcut to stop the music.", "Keyboard shortcut to stop the music.")
+T("Klavyeden sıradaki şarkıya geçme kısayolu.", "Keyboard shortcut for the next song.", "Keyboard shortcut for the next song.", "Keyboard shortcut for the next song.", "Keyboard shortcut for the next song.")
+T("Klavyeden A noktasını işaretleme kısayolu.", "Keyboard shortcut to mark point A.", "Keyboard shortcut to mark point A.", "Keyboard shortcut to mark point A.", "Keyboard shortcut to mark point A.")
+T("Klavyeden B noktasını işaretleyip döngüyü başlatma kısayolu.", "Keyboard shortcut to mark point B and start the loop.", "Keyboard shortcut to mark point B and start the loop.", "Keyboard shortcut to mark point B and start the loop.", "Keyboard shortcut to mark point B and start the loop.")
+T("Virtual Piano notasından eklenecek şarkının adı.", "Name of the song made from Virtual Piano sheet.", "Name of the song made from Virtual Piano sheet.", "Name of the song made from Virtual Piano sheet.", "Name of the song made from Virtual Piano sheet.")
+T("Virtual Piano notasının çalınacağı tempo.", "Tempo for the Virtual Piano sheet.", "Tempo for the Virtual Piano sheet.", "Tempo for the Virtual Piano sheet.", "Tempo for the Virtual Piano sheet.")
+T("Yapıştırdığın VP notasını X Hub şarkısına dönüştürüp kaydeder.", "Converts the pasted VP sheet into an X Hub song.", "Converts the pasted VP sheet into an X Hub song.", "Converts the pasted VP sheet into an X Hub song.", "Converts the pasted VP sheet into an X Hub song.")
+T("Karakterin ölürse çalan şarkı kendiliğinden durur.", "Stops the song when your character dies.", "Stops the song when your character dies.", "Stops the song when your character dies.", "Stops the song when your character dies.")
+T("Arkadaşından aldığın tema kodunu buraya yapıştır.", "Paste a theme code you got from a friend.", "Paste a theme code you got from a friend.", "Paste a theme code you got from a friend.", "Paste a theme code you got from a friend.")
+T("Özel tema renklerini tek satırlık kod olarak kopyalar.", "Copies your custom theme colors as a one-line code.", "Copies your custom theme colors as a one-line code.", "Copies your custom theme colors as a one-line code.", "Copies your custom theme colors as a one-line code.")
+T("Yapıştırdığın tema kodundaki renkleri uygular.", "Applies the colors from the pasted theme code.", "Applies the colors from the pasted theme code.", "Applies the colors from the pasted theme code.", "Applies the colors from the pasted theme code.")
+T("30 saniye sonraki bir başlama anını kod yapar; arkadaşların aynı anda çalar.", "Makes a start-time code 30 s ahead so friends can play together.", "Makes a start-time code 30 s ahead so friends can play together.", "Makes a start-time code 30 s ahead so friends can play together.", "Makes a start-time code 30 s ahead so friends can play together.")
+T("Girilen koddaki anda şarkıyı başlatır.", "Starts the song at the time in the code.", "Starts the song at the time in the code.", "Starts the song at the time in the code.", "Starts the song at the time in the code.")
+T("Piano çalarken altına eklenecek davul ritmi.", "Drum rhythm to play under the piano.", "Drum rhythm to play under the piano.", "Drum rhythm to play under the piano.", "Drum rhythm to play under the piano.")
+T("Rastgele üretilecek ritmin türü.", "Style of the random rhythm.", "Style of the random rhythm.", "Style of the random rhythm.", "Style of the random rhythm.")
+T("Rastgele ritmin temposu.", "Tempo of the random rhythm.", "Tempo of the random rhythm.", "Tempo of the random rhythm.", "Tempo of the random rhythm.")
+T("Ritimdeki vuruş sıklığı. Yüksek değer daha dolu çalar.", "How busy the rhythm is. Higher means more hits.", "How busy the rhythm is. Higher means more hits.", "How busy the rhythm is. Higher means more hits.", "How busy the rhythm is. Higher means more hits.")
+T("Ritim oyununda notaların geliş hızı.", "How fast notes arrive in the rhythm game.", "How fast notes arrive in the rhythm game.", "How fast notes arrive in the rhythm game.", "How fast notes arrive in the rhythm game.")
+T("Kapattığın mini paneli geri getirir.", "Brings back the mini panel you closed.", "Brings back the mini panel you closed.", "Brings back the mini panel you closed.", "Brings back the mini panel you closed.")
+T("Kaydedilen hata listesini temizler.", "Clears the recorded error list.", "Clears the recorded error list.", "Clears the recorded error list.", "Clears the recorded error list.")
+T("Şu anki ayarlarını geri dönebileceğin nokta olarak saklar.", "Saves current settings as a restore point.", "Saves current settings as a restore point.", "Saves current settings as a restore point.", "Saves current settings as a restore point.")
+T("Elle değiştirdiğin satır sırasını eski haline getirir.", "Restores the original row order.", "Restores the original row order.", "Restores the original row order.", "Restores the original row order.")
+T("Bütün ayarları fabrika değerlerine döndürür. Dikkat: geri alınmaz.", "Returns every setting to default. This cannot be undone.", "Returns every setting to default. This cannot be undone.", "Returns every setting to default. This cannot be undone.", "Returns every setting to default. This cannot be undone.")
+T("Açılışta oynayan animasyonun tarzı.", "Style of the startup animation.", "Style of the startup animation.", "Style of the startup animation.", "Style of the startup animation.")
+T("Açılış animasyonunun ne kadar hızlı akacağı.", "Speed of the startup animation.", "Speed of the startup animation.", "Speed of the startup animation.", "Speed of the startup animation.")
+T("Açılış bitince menü kendiliğinden açılır.", "Opens the menu after the intro.", "Opens the menu after the intro.", "Opens the menu after the intro.", "Opens the menu after the intro.")
+T("Açılış animasyonunu hemen bir kez gösterir.", "Plays the intro once right now.", "Plays the intro once right now.", "Plays the intro once right now.", "Plays the intro once right now.")
+T("Arka planda süzülen nota ve parçacık sayısı.", "Number of floating notes and particles.", "Number of floating notes and particles.", "Number of floating notes and particles.", "Number of floating notes and particles.")
+T("Üst bölümün altındaki çizgide gezen ışık.", "The moving light on the line under the header.", "The moving light on the line under the header.", "The moving light on the line under the header.", "The moving light on the line under the header.")
+T("Arka planda yavaşça süzülen yumuşak ışıklar.", "Soft lights drifting in the background.", "Soft lights drifting in the background.", "Soft lights drifting in the background.", "Soft lights drifting in the background.")
+T("Yan menünün altındaki şarkı sayısı ve FPS kutusu.", "The song count and FPS box under the side menu.", "The song count and FPS box under the side menu.", "The song count and FPS box under the side menu.", "The song count and FPS box under the side menu.")
+T("ESC tuşuna basınca menü kapanır.", "Closes the menu with ESC.", "Closes the menu with ESC.", "Closes the menu with ESC.", "Closes the menu with ESC.")
+T("Menüyü kapatır; kırmızı balona dokunarak geri açarsın.", "Hides the menu; tap the orb to reopen.", "Hides the menu; tap the orb to reopen.", "Hides the menu; tap the orb to reopen.", "Hides the menu; tap the orb to reopen.")
+T("Bütün ayarlarını yedek metni olarak panoya koyar.", "Copies all your settings as backup text.", "Copies all your settings as backup text.", "Copies all your settings as backup text.", "Copies all your settings as backup text.")
+T("Özel temanın vurgu rengi (#RRGGBB).", "Accent color of the custom theme (#RRGGBB).", "Accent color of the custom theme (#RRGGBB).", "Accent color of the custom theme (#RRGGBB).", "Accent color of the custom theme (#RRGGBB).")
+T("Özel temanın arka plan rengi (#RRGGBB).", "Background color of the custom theme (#RRGGBB).", "Background color of the custom theme (#RRGGBB).", "Background color of the custom theme (#RRGGBB).", "Background color of the custom theme (#RRGGBB).")
+T("Özel temanın yazı rengi (#RRGGBB).", "Text color of the custom theme (#RRGGBB).", "Text color of the custom theme (#RRGGBB).", "Text color of the custom theme (#RRGGBB).", "Text color of the custom theme (#RRGGBB).")
+T("Girdiğin üç rengi temaya uygular.", "Applies your three colors as the theme.", "Applies your three colors as the theme.", "Applies your three colors as the theme.", "Applies your three colors as the theme.")
+T("GitHub'da daha yeni bir sürüm olup olmadığına bakar.", "Checks GitHub for a newer version.", "Checks GitHub for a newer version.", "Checks GitHub for a newer version.", "Checks GitHub for a newer version.")
+T("Keman parçasının çalma hızı.", "Playback speed for violin pieces.", "Playback speed for violin pieces.", "Playback speed for violin pieces.", "Playback speed for violin pieces.")
+T("Parça bitince ne olacağı: tek, tekrar, sırayla ya da karışık.", "What happens when a piece ends.", "What happens when a piece ends.", "What happens when a piece ends.", "What happens when a piece ends.")
+T("Bütün notaları yarım ses adımlarıyla inceltir ya da kalınlaştırır.", "Shifts all notes up or down by semitones.", "Shifts all notes up or down by semitones.", "Shifts all notes up or down by semitones.", "Shifts all notes up or down by semitones.")
+T("Açıkken diyez notalar Shift ile basılır. Oyunda diyez yoksa kapat.", "Sharps are pressed with Shift. Turn off if the game has none.", "Sharps are pressed with Shift. Turn off if the game has none.", "Sharps are pressed with Shift. Turn off if the game has none.", "Sharps are pressed with Shift. Turn off if the game has none.")
+T("Davul ritminin çalma hızı.", "Playback speed for drum rhythms.", "Playback speed for drum rhythms.", "Playback speed for drum rhythms.", "Playback speed for drum rhythms.")
+T("Ritim bitince ne olacağı: tek, tekrar, sırayla ya da karışık.", "What happens when a rhythm ends.", "What happens when a rhythm ends.", "What happens when a rhythm ends.", "What happens when a rhythm ends.")
+T("Gitar parçasının çalma hızı.", "Playback speed for guitar pieces.", "Playback speed for guitar pieces.", "Playback speed for guitar pieces.", "Playback speed for guitar pieces.")
+T("Gitar parçası bitince ne olacağı: tek, tekrar, sırayla ya da karışık.", "What happens when a guitar piece ends.", "What happens when a guitar piece ends.", "What happens when a guitar piece ends.", "What happens when a guitar piece ends.")
+T("Gitar notalarını yarım ses adımlarıyla inceltir ya da kalınlaştırır.", "Shifts guitar notes by semitones.", "Shifts guitar notes by semitones.", "Shifts guitar notes by semitones.", "Shifts guitar notes by semitones.")
+T("Gitar için her tuşun ne kadar basılı kalacağı.", "How long each guitar key is held.", "How long each guitar key is held.", "How long each guitar key is held.", "How long each guitar key is held.")
+T("Gitar diyez notalarını Shift ile basar. Oyunda diyez yoksa kapat.", "Guitar sharps use Shift. Turn off if the game has none.", "Guitar sharps use Shift. Turn off if the game has none.", "Guitar sharps use Shift. Turn off if the game has none.", "Guitar sharps use Shift. Turn off if the game has none.")
+T("Oyundaki Gitar tuşlarını alçaktan tize doğru yaz.", "Type the game's guitar keys from low to high.", "Type the game's guitar keys from low to high.", "Type the game's guitar keys from low to high.", "Type the game's guitar keys from low to high.")
+T("Flüt parçasının çalma hızı.", "Playback speed for flute pieces.", "Playback speed for flute pieces.", "Playback speed for flute pieces.", "Playback speed for flute pieces.")
+T("Flüt parçası bitince ne olacağı: tek, tekrar, sırayla ya da karışık.", "What happens when a flute piece ends.", "What happens when a flute piece ends.", "What happens when a flute piece ends.", "What happens when a flute piece ends.")
+T("Flüt notalarını yarım ses adımlarıyla inceltir ya da kalınlaştırır.", "Shifts flute notes by semitones.", "Shifts flute notes by semitones.", "Shifts flute notes by semitones.", "Shifts flute notes by semitones.")
+T("Flüt için her tuşun ne kadar basılı kalacağı.", "How long each flute key is held.", "How long each flute key is held.", "How long each flute key is held.", "How long each flute key is held.")
+T("Flüt diyez notalarını Shift ile basar. Oyunda diyez yoksa kapat.", "Flute sharps use Shift. Turn off if the game has none.", "Flute sharps use Shift. Turn off if the game has none.", "Flute sharps use Shift. Turn off if the game has none.", "Flute sharps use Shift. Turn off if the game has none.")
+T("Oyundaki Flüt tuşlarını alçaktan tize doğru yaz.", "Type the game's flute keys from low to high.", "Type the game's flute keys from low to high.", "Type the game's flute keys from low to high.", "Type the game's flute keys from low to high.")
+T("Saz parçasının çalma hızı.", "Playback speed for saz pieces.", "Playback speed for saz pieces.", "Playback speed for saz pieces.", "Playback speed for saz pieces.")
+T("Saz parçası bitince ne olacağı: tek, tekrar, sırayla ya da karışık.", "What happens when a saz piece ends.", "What happens when a saz piece ends.", "What happens when a saz piece ends.", "What happens when a saz piece ends.")
+T("Saz notalarını yarım ses adımlarıyla inceltir ya da kalınlaştırır.", "Shifts saz notes by semitones.", "Shifts saz notes by semitones.", "Shifts saz notes by semitones.", "Shifts saz notes by semitones.")
+T("Saz için her tuşun ne kadar basılı kalacağı.", "How long each saz key is held.", "How long each saz key is held.", "How long each saz key is held.", "How long each saz key is held.")
+T("Saz diyez notalarını Shift ile basar. Oyunda diyez yoksa kapat.", "Saz sharps use Shift. Turn off if the game has none.", "Saz sharps use Shift. Turn off if the game has none.", "Saz sharps use Shift. Turn off if the game has none.", "Saz sharps use Shift. Turn off if the game has none.")
+T("Oyundaki Saz tuşlarını alçaktan tize doğru yaz.", "Type the game's saz keys from low to high.", "Type the game's saz keys from low to high.", "Type the game's saz keys from low to high.", "Type the game's saz keys from low to high.")
+T("Org parçasının çalma hızı.", "Playback speed for organ pieces.", "Playback speed for organ pieces.", "Playback speed for organ pieces.", "Playback speed for organ pieces.")
+T("Org parçası bitince ne olacağı: tek, tekrar, sırayla ya da karışık.", "What happens when a organ piece ends.", "What happens when a organ piece ends.", "What happens when a organ piece ends.", "What happens when a organ piece ends.")
+T("Org notalarını yarım ses adımlarıyla inceltir ya da kalınlaştırır.", "Shifts organ notes by semitones.", "Shifts organ notes by semitones.", "Shifts organ notes by semitones.", "Shifts organ notes by semitones.")
+T("Org için her tuşun ne kadar basılı kalacağı.", "How long each organ key is held.", "How long each organ key is held.", "How long each organ key is held.", "How long each organ key is held.")
+T("Org diyez notalarını Shift ile basar. Oyunda diyez yoksa kapat.", "Organ sharps use Shift. Turn off if the game has none.", "Organ sharps use Shift. Turn off if the game has none.", "Organ sharps use Shift. Turn off if the game has none.", "Organ sharps use Shift. Turn off if the game has none.")
+T("Oyundaki Org tuşlarını alçaktan tize doğru yaz.", "Type the game's organ keys from low to high.", "Type the game's organ keys from low to high.", "Type the game's organ keys from low to high.", "Type the game's organ keys from low to high.")
+T("v2.4: menü baştan tasarlandı, yeni ana sayfa ve şarkı bilgi kartı.", "v2.4: redesigned menu, new home page and song info card.", "v2.4: menú rediseñado, nueva portada y ficha de canción.", "v2.4: menu redesenhado, nova página inicial e ficha da música.", "v2.4: menu baru, beranda baru, dan info lagu.")
+T("Favorilere eklendi", "Added to favorites", "Añadida a favoritas", "Adicionada às favoritas", "Ditambahkan ke favorit")
+T("Favorilerden çıkarıldı", "Removed from favorites", "Quitada de favoritas", "Removida das favoritas", "Dihapus dari favorit")
 T("İnsanların en çok aradığı parçaların tam piyano hali: Für Elise, Carol of the Bells, Canon, Türk Marşı ve daha fazlası.", "The full piano versions of what people search for most: Für Elise, Carol of the Bells, Canon, Turkish March and more.")
 T("Kapalıyken piano çalmaz. ÇAL'a basmak da bunu otomatik açar.", "When off, the piano does not play. Pressing PLAY also turns it on automatically.")
 T("Seçili parçayı çalar. Duraklatılmışsa kaldığı notadan devam eder. Auto Piano kapalıysa kendisi açar.", "Plays the selected piece. If paused, resumes from where it stopped. Turns Auto Piano on if it is off.")
@@ -1385,29 +1544,41 @@ do -- cam parlamasi: ustte hafif beyaz yansima, altta koyulasma
 	new("UIGradient", { Parent = shade, Rotation = 90, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(1, 0.82) }) })
 end
 
-local header = new("Frame", { Parent = main, BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 44), ZIndex = 5 })
-local title = new("TextLabel", { Parent = header, BackgroundTransparency = 1, Position = UDim2.fromOffset(14, 0), Size = UDim2.new(0, 200, 1, 0),
-	Font = Enum.Font.GothamBlack, TextSize = 23, TextXAlignment = Enum.TextXAlignment.Left, Text = "X HUB" })
+local header = new("Frame", { Parent = main, BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 58), ZIndex = 5 })
+do
+	local logo = new("Frame", { Parent = header, Position = UDim2.fromOffset(12, 11), Size = UDim2.fromOffset(36, 36), BorderSizePixel = 0, ZIndex = 6 })
+	bind(logo, "BackgroundColor3", "acc")
+	corner(logo, 11)
+	new("UIGradient", { Parent = logo, Rotation = 60, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(165, 165, 190)) })
+	new("TextLabel", { Parent = logo, BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Font = Enum.Font.GothamBlack, TextSize = 20, TextColor3 = Color3.new(1, 1, 1), Text = "X", ZIndex = 7 })
+end
+local title = new("TextLabel", { Parent = header, BackgroundTransparency = 1, Position = UDim2.fromOffset(56, 10), Size = UDim2.fromOffset(78, 22),
+	Font = Enum.Font.GothamBlack, TextSize = 19, TextXAlignment = Enum.TextXAlignment.Left, Text = "X HUB" })
 bind(title, "TextColor3", "text")
-title.Position = UDim2.fromOffset(14, 2)
-title.Size = UDim2.new(0, 120, 0, 24)
-Hub.credit = new("TextLabel", { Parent = header, BackgroundTransparency = 1, Position = UDim2.fromOffset(15, 26), Size = UDim2.fromOffset(150, 14), ZIndex = 6,
-	Font = Enum.Font.GothamBold, TextSize = 10, TextXAlignment = Enum.TextXAlignment.Left, Text = "By ripdeath + XTurkX" })
+Hub.title = title
+Hub.credit = new("TextLabel", { Parent = header, BackgroundTransparency = 1, Position = UDim2.fromOffset(56, 33), Size = UDim2.fromOffset(118, 13), ZIndex = 6,
+	Font = Enum.Font.GothamBold, TextSize = 9, TextXAlignment = Enum.TextXAlignment.Left, Text = "By ripdeath + XTurkX" })
 bind(Hub.credit, "TextColor3", "acc")
-local search = new("TextBox", { Parent = header, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -94, 0.5, 0), Size = UDim2.new(0.3, 0, 0, 28),
+Hub.segBg = new("Frame", { Parent = header, Position = UDim2.fromOffset(176, 9), Size = UDim2.fromOffset(312, 40), BorderSizePixel = 0, ZIndex = 5 })
+bind(Hub.segBg, "BackgroundColor3", "bg2")
+corner(Hub.segBg, 14)
+stroke(Hub.segBg, 1, "line").Transparency = 0.5
+local search = new("TextBox", { Parent = header, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 502, 0.5, 0), Size = UDim2.new(1, -596, 0, 34),
 	Font = Enum.Font.Gotham, TextSize = 14, PlaceholderText = "Ara...", Text = "", ClearTextOnFocus = false, BorderSizePixel = 0 })
 bind(search, "BackgroundColor3", "bg2")
 bind(search, "TextColor3", "text")
 bind(search, "PlaceholderColor3", "sub")
-corner(search, 8)
-local closeBtn = new("TextButton", { Parent = header, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -10, 0.5, 0), Size = UDim2.fromOffset(32, 28),
+corner(search, 12)
+stroke(search, 1, "line").Transparency = 0.5
+local closeBtn = new("TextButton", { Parent = header, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -10, 0.5, 0), Size = UDim2.fromOffset(34, 34),
 	Font = Enum.Font.GothamBold, TextSize = 16, Text = "X", BorderSizePixel = 0, TextColor3 = Color3.new(1, 1, 1) })
 bind(closeBtn, "BackgroundColor3", "acc")
-corner(closeBtn, 8)
-Hub.langBtn = new("TextButton", { Parent = header, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -48, 0.5, 0), Size = UDim2.fromOffset(38, 28),
+corner(closeBtn, 11)
+Hub.langBtn = new("TextButton", { Parent = header, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -50, 0.5, 0), Size = UDim2.fromOffset(38, 34),
 	Font = Enum.Font.GothamBold, TextSize = 12, Text = "TR", BorderSizePixel = 0, TextColor3 = Color3.new(1, 1, 1), ZIndex = 6 })
 bind(Hub.langBtn, "BackgroundColor3", "acc")
-corner(Hub.langBtn, 8)
+corner(Hub.langBtn, 11)
+Hub.langBtn.BackgroundTransparency = 0.35
 Hub.extraModes = { ["Gitar"] = "🎸", ["Flüt"] = "🪈", ["Saz"] = "🪕", ["Org"] = "🎛" }
 Hub.modeBtns = {}
 for i, m in ipairs({ { "Piano", "🎹" }, { "Keman", "🎻" }, { "Davul", "🥁" } }) do
@@ -1437,7 +1608,7 @@ do
 		ob.Activated:Connect(function() pop.Visible = false; if Hub.setMode then Hub.setMode(nm) end end)
 	end
 	b.Activated:Connect(function()
-		pop.Position = UDim2.fromOffset(b.AbsolutePosition.X - main.AbsolutePosition.X, 42)
+		pop.Position = UDim2.fromOffset((b.AbsolutePosition.X - main.AbsolutePosition.X) / math.max(0.1, uiscale.Scale), 54)
 		pop.Visible = not pop.Visible
 	end)
 end
@@ -1447,7 +1618,7 @@ local sidebar = new("ScrollingFrame", { Parent = main, Position = UDim2.fromOffs
 Hub.sideLayout = new("UIListLayout", { Parent = sidebar, FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder, VerticalAlignment = Enum.VerticalAlignment.Center })
 Hub.sideDiv = new("Frame", { Parent = main, Position = UDim2.fromOffset(160, 54), Size = UDim2.new(0, 1, 1, -64), BorderSizePixel = 0, ZIndex = 6, Visible = false })
 bind(Hub.sideDiv, "BackgroundColor3", "line")
-local headLine = new("Frame", { Parent = main, Position = UDim2.fromOffset(0, 44), Size = UDim2.new(1, 0, 0, 2), BorderSizePixel = 0, ZIndex = 6 })
+local headLine = new("Frame", { Parent = main, Position = UDim2.fromOffset(0, 58), Size = UDim2.new(1, 0, 0, 2), BorderSizePixel = 0, ZIndex = 6 })
 bind(headLine, "BackgroundColor3", "acc")
 new("UIGradient", { Parent = headLine, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.15, 0.1), NumberSequenceKeypoint.new(0.85, 0.1), NumberSequenceKeypoint.new(1, 1) }) })
 local content = new("ScrollingFrame", { Parent = main, Position = UDim2.fromOffset(8, 120), Size = UDim2.new(1, -16, 1, -128), BackgroundTransparency = 1,
@@ -1456,6 +1627,16 @@ bind(content, "ScrollBarImageColor3", "acc")
 new("UIListLayout", { Parent = content, Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder })
 new("UIPadding", { Parent = content, PaddingRight = UDim.new(0, 6) })
 local filterBar = new("Frame", { Parent = main, Position = UDim2.fromOffset(8, 86), Size = UDim2.new(1, -16, 0, 28), BackgroundTransparency = 1, ZIndex = 5 })
+Hub.page = new("Frame", { Parent = main, BackgroundTransparency = 1, Position = UDim2.fromOffset(188, 66), Size = UDim2.fromOffset(370, 38), ZIndex = 5 })
+Hub.pageT = new("TextLabel", { Parent = Hub.page, BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 22), Font = Enum.Font.GothamBlack, TextSize = 19,
+	TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Text = "", ZIndex = 5 })
+bind(Hub.pageT, "TextColor3", "text")
+Hub.pageS = new("TextLabel", { Parent = Hub.page, BackgroundTransparency = 1, Position = UDim2.fromOffset(0, 23), Size = UDim2.new(1, 0, 0, 14), Font = Enum.Font.Gotham, TextSize = 11,
+	TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Text = "", ZIndex = 5 })
+bind(Hub.pageS, "TextColor3", "sub")
+Hub.foot = new("Frame", { Parent = main, AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 10, 1, -10), Size = UDim2.fromOffset(168, 32), BorderSizePixel = 0, ZIndex = 5 })
+bind(Hub.foot, "BackgroundColor3", "bg2")
+corner(Hub.foot, 10)
 
 -- toast
 local toast = new("TextLabel", { Parent = gui, ZIndex = 50, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, -60),
@@ -4337,12 +4518,12 @@ end
 
 local function baseRow(d)
 	rowD = d
-	local row = new("Frame", { Parent = content, Size = UDim2.new(1, -2, 0, (d and d.desc and d.kind ~= "info" and d.kind ~= "button") and 50 or 44), BorderSizePixel = 0, BackgroundTransparency = 0.22 })
+	local row = new("Frame", { Parent = content, Size = UDim2.new(1, -2, 0, (d and d.desc and d.kind ~= "info") and 52 or 46), BorderSizePixel = 0, BackgroundTransparency = 0.22 })
 	bind(row, "BackgroundColor3", "bg2")
 	corner(row, 12)
 	stroke(row, 1, "line").Transparency = 0.55
 	do
-		local ab = new("Frame", { Parent = row, Position = UDim2.fromOffset(0, 10), Size = UDim2.new(0, 3, 1, -20), BorderSizePixel = 0, ZIndex = 2 })
+		local ab = new("Frame", { Parent = row, Position = UDim2.fromOffset(0, 10), Size = UDim2.new(0, 3, 1, -20), BorderSizePixel = 0, ZIndex = 2, Visible = not (d and d.kind == "info") })
 		bind(ab, "BackgroundColor3", "acc")
 		corner(ab, 2)
 		pcall(function()
@@ -4394,8 +4575,8 @@ local function baseRow(d)
 			inf.Activated:Connect(function() if openDetail then openDetail(d) end end)
 		end
 		if d.new then
-			local nb = new("TextLabel", { Parent = row, BackgroundTransparency = 1, Position = UDim2.fromOffset(52, 1), Size = UDim2.fromOffset(40, 10),
-				Font = Enum.Font.GothamBlack, TextSize = 9, Text = "YENİ", TextXAlignment = Enum.TextXAlignment.Left })
+			local nb = new("TextLabel", { Parent = row, BackgroundTransparency = 1, Position = UDim2.new(0, 20, 1, -12), Size = UDim2.fromOffset(32, 10),
+				Font = Enum.Font.GothamBlack, TextSize = 8, Text = "YENİ" })
 			bind(nb, "TextColor3", "acc")
 		end
 	end
@@ -4407,9 +4588,10 @@ local function nameLabel(row, text, ws)
 		TextTruncate = Enum.TextTruncate.AtEnd, Text = esc(L(text)) })
 	bind(l, "TextColor3", "text")
 	local dd = rowD and rowD.desc and L(rowD.desc)
-	if dd and rowD.kind ~= "info" and rowD.kind ~= "button" then
+	if dd and rowD.kind ~= "info" then
 		local n = utf8.len(dd)
-		if n and n > 62 then dd = dd:sub(1, utf8.offset(dd, 60) - 1) .. "…" end
+		local lim = (Hub.mobile and Hub.portrait) and 38 or 62
+		if n and n > lim then dd = dd:sub(1, utf8.offset(dd, lim - 2) - 1) .. "…" end
 		l.Text = esc(L(text)) .. '\n<font size="10" color="' .. hexOf(Theme.sub) .. '">' .. esc(dd) .. "</font>"
 	end
 	return l
@@ -4477,10 +4659,13 @@ local function rowSlider(d, row)
 end
 
 local function rowButton(d, row)
-	row.BackgroundTransparency = 0.1
-	bind(row, "BackgroundColor3", "acc")
-	local b = new("TextButton", { Parent = row, Size = UDim2.new(1, -56, 1, 0), Position = UDim2.fromOffset(52, 0), BackgroundTransparency = 1, Font = Enum.Font.GothamBold,
-		TextSize = 14, TextColor3 = Color3.new(1, 1, 1), Text = d.name })
+	local l = nameLabel(row, d.name, 1)
+	l.Size = UDim2.new(1, -104, 1, 0)
+	local go = new("TextButton", { Parent = row, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -10, 0.5, 0), Size = UDim2.fromOffset(40, 30),
+		Font = Enum.Font.GothamBlack, TextSize = 16, Text = "›", BorderSizePixel = 0, TextColor3 = Color3.new(1, 1, 1), AutoButtonColor = false })
+	bind(go, "BackgroundColor3", "acc")
+	corner(go, 9)
+	local b = new("TextButton", { Parent = row, Size = UDim2.new(1, -56, 1, 0), Position = UDim2.fromOffset(52, 0), BackgroundTransparency = 1, Text = "", ZIndex = 3 })
 	b.Activated:Connect(function() Hub.click(d.id) end)
 end
 
@@ -4511,8 +4696,10 @@ local function rowKey(d, row)
 end
 
 local function rowText(d, row)
-	nameLabel(row, d.name, 0.34)
-	local tb = new("TextBox", { Parent = row, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -10, 0.5, 0), Size = UDim2.new(0.62, -52, 0, 30),
+	row.Size = UDim2.new(1, -2, 0, 84)
+	local nl = nameLabel(row, d.name, 1)
+	nl.Size = UDim2.new(1, -60, 0, 44)
+	local tb = new("TextBox", { Parent = row, Position = UDim2.fromOffset(52, 46), Size = UDim2.new(1, -62, 0, 30),
 		Font = Enum.Font.Gotham, TextSize = 13, ClearTextOnFocus = false, BorderSizePixel = 0, Text = tostring(d.value),
 		PlaceholderText = d.placeholder or "", TextTruncate = Enum.TextTruncate.AtEnd })
 	bind(tb, "BackgroundColor3", "line")
@@ -4617,13 +4804,13 @@ local function tcount(t) local n = 0 for _ in pairs(t) do n = n + 1 end return n
 local function rowSongs(d, row)
 	local fixed = d.fixed -- sabit kategori (Popüler sekmesi): kategori paneli yok
 	local mob = Hub.mobile
-	local H = mob and 52 or 46
+	local H = mob and 56 or 52
 	row.Size = UDim2.new(1, -2, 0, math.max(280, (Hub.H or 460) - 130))
 	local right, left
 	if fixed then
 		right = new("Frame", { Parent = row, Position = UDim2.fromOffset(2, 6), Size = UDim2.new(1, -4, 1, -12), BorderSizePixel = 0 })
 	else
-		local lw = mob and 112 or 150
+		local lw = (Hub.portrait and mob and 108) or (mob and 150) or 196
 		left = new("Frame", { Parent = row, Position = UDim2.fromOffset(6, 6), Size = UDim2.new(0, lw, 1, -12), BorderSizePixel = 0 })
 		bind(left, "BackgroundColor3", "bg")
 		corner(left, 8)
@@ -4663,7 +4850,9 @@ local function rowSongs(d, row)
 		local inf = songInfo(nm)
 		local secs = inf.dur / speedMul()
 		local sg = SONGIDX[nm]
-		return fmtTime(secs) .. " (" .. math.floor(secs + 0.5) .. " " .. L("sn") .. ")  ·  " .. L(CATGENRE[sg and sg.cat or ""] or "?")
+		local bpm = tonumber(sg and sg.bpm) or 0
+		local tempo = (bpm < 90 and "yavaş") or (bpm < 130 and "orta") or "hızlı"
+		return fmtTime(secs) .. "  ·  " .. L(CATGENRE[sg and sg.cat or ""] or "?") .. "  ·  " .. bpm .. " BPM  ·  " .. L(tempo)
 	end
 	local function itemText(nm, i, isNow)
 		return (isNow and "<b>&gt;&gt; " or "<b>") .. i .. ". " .. esc(nm) .. "</b>\n<font size=\"10\">" .. esc(songMeta(nm)) .. "</font>"
@@ -4682,12 +4871,13 @@ local function rowSongs(d, row)
 	local moreRow = nil
 	local function makeRow(i, nm)
 		local line = new("Frame", { Parent = songList, LayoutOrder = i, Size = UDim2.new(1, -6, 0, H), BackgroundTransparency = 1 })
-		local sw = mob and 32 or 26
+		local narrow = mob and Hub.portrait
+		local sw = narrow and 24 or (mob and 32 or 28)
 		local star = new("TextButton", { Parent = line, Size = UDim2.fromOffset(sw, H), BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 18,
 			Text = "★", AutoButtonColor = false })
 		star.TextColor3 = S.favsong[nm] and GOLD or GREYSTAR
-		local bw = mob and 44 or 40
-		local right3 = 28 + bw * 2 + 8
+		local bw = narrow and 34 or (mob and 44 or 40)
+		local right3 = narrow and (28 + bw + 4) or (28 + bw * 2 + 8 + 32)
 		local nameB = new("TextButton", { Parent = line, Position = UDim2.fromOffset(sw + 2, 0), Size = UDim2.new(1, -(sw + 2 + right3 + 6), 1, 0), Font = Enum.Font.Gotham, TextSize = 13,
 			TextXAlignment = Enum.TextXAlignment.Left, BorderSizePixel = 0, AutoButtonColor = false, TextColor3 = Color3.new(1, 1, 1),
 			TextTruncate = Enum.TextTruncate.AtEnd, RichText = true, Text = "" })
@@ -4699,9 +4889,14 @@ local function rowSongs(d, row)
 			corner(b, 6)
 			return b
 		end
-		local qB = sbtn(-(bw * 2 + 8), 28, Color3.fromRGB(70, 110, 200), "+K")
-		local playB = sbtn(-(bw + 4), bw, PLAYGREEN, L("ÇAL"))
-		local stopB = sbtn(0, bw, Color3.fromRGB(200, 40, 50), L("DUR"))
+		local qB = sbtn(narrow and -(bw + 4) or -(bw * 2 + 8), 28, Color3.fromRGB(70, 110, 200), "+")
+		if not narrow then
+			local iB = sbtn(-(bw * 2 + 40), 28, Color3.fromRGB(70, 74, 92), "i")
+			iB.Activated:Connect(function() if Hub.songSheet then Hub.songSheet(nm) end end)
+		end
+		local playB = sbtn(narrow and 0 or -(bw + 4), bw, PLAYGREEN, "▶")
+		local stopB = sbtn(0, bw, Color3.fromRGB(200, 40, 50), "■")
+		stopB.Visible = not narrow
 		star.Activated:Connect(function()
 			if S.favsong[nm] then S.favsong[nm] = nil else S.favsong[nm] = true end
 			star.TextColor3 = S.favsong[nm] and GOLD or GREYSTAR
@@ -4784,10 +4979,14 @@ local function rowSongs(d, row)
 		end
 		for _, e in ipairs(entries) do
 			local total = #catSongs(e.cat)
-			local label = (CATICON[e.cat] or "") .. " " .. L(e.cat) .. " (" .. total .. ")"
+			local label = (CATICON[e.cat] or "") .. " " .. L(e.cat)
 			if q == "" or string.find(Hub.fold(label .. " " .. e.cat), q, 1, true) then
 				local sel = (e.cat == S.pn_cat)
-				local fr, b = addBtn(not e.special, mob and 34 or 30, label, sel, 0)
+				local fr, b = addBtn(not e.special, mob and 44 or 40, esc(label) .. '\n<font size="9">' .. total .. " " .. L("şarkı") .. "</font>", sel, 0)
+				b.TextTruncate = Enum.TextTruncate.None
+				b.TextWrapped = true
+				b.RichText = true
+				b.TextSize = 11
 				b.Activated:Connect(function()
 					if S.pn_cat ~= e.cat then
 						Hub.set("pn_cat", e.cat, true)
@@ -4797,7 +4996,7 @@ local function rowSongs(d, row)
 					fillSongs()
 				end)
 				if not e.special then
-					local fs = new("TextButton", { Parent = fr, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 0, 0), Size = UDim2.fromOffset(20, mob and 34 or 30),
+					local fs = new("TextButton", { Parent = fr, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 0, 0), Size = UDim2.fromOffset(20, mob and 44 or 40),
 						BackgroundTransparency = 1, Font = Enum.Font.GothamBold, TextSize = 16, Text = "★", AutoButtonColor = false })
 					fs.TextColor3 = S.catfav[e.cat] and GOLD or GREYSTAR
 					fs.Activated:Connect(function()
@@ -4916,46 +5115,223 @@ local function activeToggles()
 	end
 	return L
 end
+local function fmtNum(n)
+	local s = tostring(math.floor(n))
+	local r = s:reverse():gsub("(%d%d%d)", "%1."):reverse()
+	return (r:gsub("^%.", ""))
+end
+Hub.tabDesc = {
+	["Ana Sayfa"] = "Günün özeti, hızlı erişim ve istatistiklerin", ["Popüler"] = "En sevilen parçalar tek yerde",
+	["Piano"] = "Kütüphane, oynatma, kuyruk ve listeler", ["Şarkı Ekle"] = "Kendi şarkını yaz, içe ve dışa aktar",
+	["Keman"] = "Keman parçaları ve ayarları", ["Davul"] = "Davul ritimleri, eşlik ve üretici", ["Gitar"] = "Gitar parçaları ve tuş düzeni",
+	["Flüt"] = "Flüt parçaları ve tuş düzeni", ["Saz"] = "Saz parçaları ve tuş düzeni", ["Org"] = "Org parçaları ve tuş düzeni",
+	["Hareket"] = "Karakterin hareket yardımcıları", ["Animasyon"] = "Dans ve duruş animasyonları", ["Kamera"] = "Görüş açısı ve kamera ayarları",
+	["Karakter"] = "Karakter görünümü ve davranışı", ["Görsel / HUD"] = "Ekran göstergeleri", ["Nişangah"] = "Nişan artısı tasarla",
+	["Grafik"] = "Işık ve görüntü ayarları", ["Güncellemeler"] = "Sürüm sürüm neler geldi", ["Ayarlar"] = "Tema, dil, açılış ve genel ayarlar",
+}
+local INSTS = { { "Piano", "🎹" }, { "Keman", "🎻", 180000 }, { "Davul", "🥁", 180000 }, { "Gitar", "🎸", 160000 },
+	{ "Flüt", "🪈", 160000 }, { "Saz", "🪕", 160000 }, { "Org", "🎛", 160000 } }
 local function homeTick()
-	if not homeRefs.status or not homeRefs.status.Parent then return end
-	local n = #activeToggles()
-	homeRefs.status.Text = string.format("<b>FPS</b> %s     <b>%s</b> %d     <b>%s</b> %d     <b>%s</b> %d", tostring(Hub.fps or "?"), L("Aktif özellik"), n, L("Hata"), #Hub.Errors, L("Şarkı"), TOTALSONGS)
+	if not homeRefs.title or not homeRefs.title.Parent then return end
 	local pos, total, name = 0, 0, S.pn_song
 	if Hub.playInfo then pos, total, name = Hub.playInfo() end
 	local state = L((pState == "play" and "Çalıyor") or (pState == "pause" and "Duraklatıldı") or "Durdu")
-	homeRefs.player.Text = "<b>" .. state .. ":</b> " .. esc(tostring(nowPlaying or name or "—")) .. "\n" .. fmtTime(pos) .. " / " .. fmtTime(total)
-		.. "   ·   " .. L("hata payı") .. ": " .. tostring(S.pn_err or 0)
+	homeRefs.title.Text = esc(tostring(nowPlaying or name or "—"))
+	homeRefs.state.Text = state .. "  ·  " .. fmtTime(pos) .. " / " .. fmtTime(total) .. "  ·  " .. L("hata payı") .. " " .. tostring(S.pn_err or 0)
+	homeRefs.fill.Size = UDim2.fromScale((total or 0) > 0 and math.clamp(pos / total, 0, 1) or 0, 1)
+	if homeRefs.stats then
+		local plays, favs = 0, 0
+		for _ in pairs((S.stats and S.stats.plays) or {}) do plays = plays + 1 end
+		for _ in pairs(S.favsong) do favs = favs + 1 end
+		local vals = { fmtTime((S.stats and S.stats.sec) or 0), tostring(plays), tostring(favs), tostring(#S.hist), tostring(Hub.fps or "?"), tostring(#Hub.Errors) }
+		for i, l in ipairs(homeRefs.stats) do l.Text = vals[i] end
+	end
+end
+local function panel(order, h, trans)
+	local f = new("Frame", { Parent = content, LayoutOrder = order, Size = UDim2.new(1, -2, 0, h), BorderSizePixel = 0, BackgroundTransparency = trans or 0.18 })
+	bind(f, "BackgroundColor3", "bg2")
+	corner(f, 16)
+	stroke(f, 1, "line").Transparency = 0.55
+	return f
+end
+local function label(parent, x, y, w, h, size, key, txt, font, align)
+	local l = new("TextLabel", { Parent = parent, BackgroundTransparency = 1, Position = UDim2.fromOffset(x, y), Size = w or UDim2.new(1, -x * 2, 0, h),
+		Font = font or Enum.Font.Gotham, TextSize = size, TextXAlignment = align or Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Text = txt })
+	if key then bind(l, "TextColor3", key) else l.TextColor3 = Color3.new(1, 1, 1) end
+	return l
+end
+local function pill(parent, x, y, w, txt, fn, solid)
+	local b = new("TextButton", { Parent = parent, Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, 32), Font = Enum.Font.GothamBold, TextSize = 12,
+		Text = txt, TextColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, AutoButtonColor = false, TextTruncate = Enum.TextTruncate.AtEnd })
+	bind(b, "BackgroundColor3", solid and "acc" or "line")
+	corner(b, 10)
+	b.Activated:Connect(fn)
+	return b
 end
 local function renderHome()
 	local o = 0
 	local function nx() o = o + 1; return o end
-	local c1 = mkCard("DURUM", nx())
-	homeRefs.status = cardText(c1, 1, "")
-	local c2 = mkCard("ÇALAR", nx())
-	homeRefs.player = cardText(c2, 1, "")
-	local r = cardRow(c2, 2)
-	homeBtn(r, 1, "ÇAL / DUR", function() if pState == "play" then Hub.click("pn_pause") else Hub.click("pn_play") end end, 0.26)
-	homeBtn(r, 2, "ÖNCEKİ", function() Hub.click("pn_prev") end, 0.24)
-	homeBtn(r, 3, "SONRAKİ", function() Hub.click("pn_next") end, 0.24)
-	homeBtn(r, 4, "MİNİ", function() Hub.set("pn_mini", not S.pn_mini) end, 0.26)
-	-- aktif ozellikler
+	local narrow = Hub.mobile and Hub.portrait
+	-- 1) buyuk karsilama karti
+	do
+		local total = TOTALSONGS
+		for _, it in ipairs(INSTS) do total = total + (it[3] or 0) end
+		local hero = new("Frame", { Parent = content, LayoutOrder = nx(), Size = UDim2.new(1, -2, 0, 138), BorderSizePixel = 0, BackgroundColor3 = Color3.new(1, 1, 1), ClipsDescendants = true })
+		corner(hero, 18)
+		new("UIGradient", { Parent = hero, Rotation = 18, Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, Theme.acc),
+			ColorSequenceKeypoint.new(0.6, Theme.acc:Lerp(Theme.bgAcc, 0.65)), ColorSequenceKeypoint.new(1, Theme.bgAcc) }) })
+		for i = 1, 3 do
+			local c = new("Frame", { Parent = hero, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(1, -40 - i * 46, 0, 20 + i * 24), Size = UDim2.fromOffset(150 - i * 30, 150 - i * 30),
+				BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.93, BorderSizePixel = 0 })
+			corner(c, 80)
+		end
+		local h = tonumber(os.date("%H")) or 12
+		local hi = (h >= 5 and h < 12 and "Günaydın") or (h >= 12 and h < 18 and "İyi günler") or (h >= 18 and h < 23 and "İyi akşamlar") or "İyi geceler"
+		local who = ""
+		pcall(function() who = ", " .. game:GetService("Players").LocalPlayer.DisplayName end)
+		label(hero, 18, 10, nil, 16, 12, nil, L(hi) .. who, Enum.Font.GothamBold)
+		label(hero, 18, 27, nil, 40, narrow and 34 or 38, nil, fmtNum(total), Enum.Font.GothamBlack)
+		label(hero, 18, 68, nil, 16, 13, nil, L("parça seni bekliyor") .. "  ·  " .. L("7 çalgı · 5 dil · tek menü"), Enum.Font.Gotham)
+		pill(hero, 18, 94, 132, "🎲  " .. L("RASTGELE ÇAL"), function() Hub.click("pn_random") end, false)
+		pill(hero, 156, 94, 156, "📚  " .. L("KÜTÜPHANEYİ AÇ"), function() gotoTab("Piano") end, false)
+		if not narrow then
+			Hub.heroBars = {}
+			for i = 1, 18 do
+				local bar = new("Frame", { Parent = hero, AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(1, -196 + (i - 1) * 10, 1, -16), Size = UDim2.fromOffset(6, 12 + (i * 17) % 34),
+					BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.45, BorderSizePixel = 0 })
+				corner(bar, 3)
+				Hub.heroBars[i] = bar
+			end
+		end
+	end
+	-- 2) calgi kutulari
+	do
+		local head = new("Frame", { Parent = content, LayoutOrder = nx(), Size = UDim2.new(1, -2, 0, 16), BackgroundTransparency = 1 })
+		label(head, 4, 0, nil, 16, 12, "acc", L("ÇALGILAR"), Enum.Font.GothamBlack)
+		local per = narrow and 4 or 7
+		local rows = math.ceil(#INSTS / per)
+		local grid = new("Frame", { Parent = content, LayoutOrder = nx(), Size = UDim2.new(1, -2, 0, rows * 78 - 6), BackgroundTransparency = 1 })
+		new("UIGridLayout", { Parent = grid, CellSize = UDim2.new(1 / per, -6, 0, 72), CellPadding = UDim2.fromOffset(6, 6), SortOrder = Enum.SortOrder.LayoutOrder })
+		for i, it in ipairs(INSTS) do
+			local sel = (S.ui_mode or "Piano") == it[1]
+			local b = new("TextButton", { Parent = grid, LayoutOrder = i, Text = "", AutoButtonColor = false, BorderSizePixel = 0, BackgroundTransparency = sel and 0.05 or 0.18 })
+			bind(b, "BackgroundColor3", sel and "bgAcc" or "bg2")
+			corner(b, 14)
+			stroke(b, sel and 1.5 or 1, sel and "acc" or "line").Transparency = sel and 0 or 0.55
+			label(b, 0, 6, UDim2.new(1, 0, 0, 24), 24, 20, "text", it[2], Enum.Font.GothamBold, Enum.TextXAlignment.Center)
+			label(b, 0, 32, UDim2.new(1, 0, 0, 14), 14, 12, "text", L(it[1]), Enum.Font.GothamBold, Enum.TextXAlignment.Center)
+			label(b, 0, 50, UDim2.new(1, 0, 0, 14), 14, 10, "sub", fmtNum(it[3] or TOTALSONGS), Enum.Font.Gotham, Enum.TextXAlignment.Center)
+			b.Activated:Connect(function()
+				if it[1] == "Piano" then
+					if S.ui_mode == "Piano" then gotoTab("Piano") else Hub.setMode("Piano"); gotoTab("Piano") end
+				else
+					Hub.setMode(it[1]); gotoTab(it[1])
+				end
+			end)
+		end
+	end
+	-- 3) simdi caliyor
+	do
+		local c = panel(nx(), 138)
+		label(c, 16, 10, nil, 14, 11, "acc", L("ŞİMDİ ÇALIYOR"), Enum.Font.GothamBlack)
+		homeRefs.title = label(c, 16, 27, nil, 22, 18, "text", "", Enum.Font.GothamBlack)
+		homeRefs.state = label(c, 16, 51, nil, 14, 11, "sub", "")
+		local bar = new("Frame", { Parent = c, Position = UDim2.fromOffset(16, 73), Size = UDim2.new(1, -32, 0, 6), BorderSizePixel = 0 })
+		bind(bar, "BackgroundColor3", "line")
+		corner(bar, 3)
+		homeRefs.fill = new("Frame", { Parent = bar, Size = UDim2.fromScale(0, 1), BorderSizePixel = 0 })
+		bind(homeRefs.fill, "BackgroundColor3", "acc")
+		corner(homeRefs.fill, 3)
+		local w = narrow and 56 or 88
+		local x = 16
+		local function btn(txt, fn, solid) pill(c, x, 92, w, txt, fn, solid); x = x + w + 6 end
+		btn("⏮", function() Hub.click("pn_prev") end)
+		btn("⏯", function() if pState == "play" then Hub.click("pn_pause") else Hub.click("pn_play") end end, true)
+		btn("⏭", function() Hub.click("pn_next") end)
+		btn("🎲", function() Hub.click("pn_random") end)
+		btn("★", function()
+			local nm = nowPlaying or S.pn_song
+			if nm and SONGIDX[nm] then
+				if S.favsong[nm] then S.favsong[nm] = nil else S.favsong[nm] = true end
+				Hub.save()
+				Hub.notify(S.favsong[nm] and "Favorilere eklendi" or "Favorilerden çıkarıldı")
+			end
+		end)
+		btn("▭", function() Hub.set("pn_mini", not S.pn_mini) end)
+	end
+	-- 4) gunun sarkisi
+	do
+		local d = Hub.Features.ds_daily
+		if d and d.textFn then
+			local nm = tostring(d.textFn()):gsub("^.-: ", "", 1)
+			local c = panel(nx(), 70)
+			label(c, 16, 9, nil, 14, 11, "acc", "✨ " .. L("GÜNÜN ŞARKISI"), Enum.Font.GothamBlack)
+			label(c, 16, 26, UDim2.new(1, -130, 0, 20), 20, 15, "text", nm, Enum.Font.GothamBold)
+			local sg = SONGIDX[nm]
+			label(c, 16, 48, UDim2.new(1, -130, 0, 14), 14, 11, "sub", sg and (L(CATGENRE[sg.cat] or "?") .. "  ·  " .. tostring(sg.bpm) .. " BPM") or "")
+			local b = pill(c, 0, 19, 92, "▶  " .. L("ÇAL"), function() d.onClick() end, true)
+			b.AnchorPoint = Vector2.new(1, 0)
+			b.Position = UDim2.new(1, -14, 0, 19)
+		end
+	end
+	-- 5) kategori kesfi
+	do
+		local head = new("Frame", { Parent = content, LayoutOrder = nx(), Size = UDim2.new(1, -2, 0, 16), BackgroundTransparency = 1 })
+		label(head, 4, 0, nil, 16, 12, "acc", L("KATEGORİLER"), Enum.Font.GothamBlack)
+		local per = narrow and 2 or 4
+		local n = math.min(#SONGLIB, 12)
+		local grid = new("Frame", { Parent = content, LayoutOrder = nx(), Size = UDim2.new(1, -2, 0, math.ceil(n / per) * 56 - 6), BackgroundTransparency = 1 })
+		new("UIGridLayout", { Parent = grid, CellSize = UDim2.new(1 / per, -6, 0, 50), CellPadding = UDim2.fromOffset(6, 6), SortOrder = Enum.SortOrder.LayoutOrder })
+		for i = 1, n do
+			local cat = SONGLIB[i]
+			local b = new("TextButton", { Parent = grid, LayoutOrder = i, AutoButtonColor = false, BorderSizePixel = 0, BackgroundTransparency = 0.18, Font = Enum.Font.GothamBold,
+				TextSize = 11, TextWrapped = true, RichText = true,
+				Text = (CATICON[cat.cat] or "🎼") .. " " .. esc(L(cat.cat)) .. '\n<font size="10">' .. fmtNum(#cat.songs) .. " " .. L("şarkı") .. "</font>" })
+			bind(b, "BackgroundColor3", "bg2")
+			bind(b, "TextColor3", "text")
+			corner(b, 12)
+			stroke(b, 1, "line").Transparency = 0.55
+			local cn = cat.cat
+			b.Activated:Connect(function()
+				Hub.set("pn_cat", cn, true)
+				Hub.save()
+				if S.ui_mode ~= "Piano" then Hub.setMode("Piano") end
+				gotoTab("Piano")
+			end)
+		end
+	end
+	-- 6) istatistikler
+	do
+		local per = narrow and 3 or 6
+		local c = panel(nx(), 34 + math.ceil(6 / per) * 48 + 6)
+		label(c, 16, 10, nil, 14, 11, "acc", L("İSTATİSTİKLERİN"), Enum.Font.GothamBlack)
+		local names = { "Dinleme süresi", "Farklı şarkı", "Favori şarkı", "Geçmiş", "FPS", "Hata" }
+		homeRefs.stats = {}
+		for i, nm in ipairs(names) do
+			local cell = new("Frame", { Parent = c, BackgroundTransparency = 1, Position = UDim2.new(((i - 1) % per) / per, 8, 0, 30 + math.floor((i - 1) / per) * 48), Size = UDim2.new(1 / per, -12, 0, 44) })
+			homeRefs.stats[i] = label(cell, 0, 0, UDim2.new(1, 0, 0, 24), 24, 20, "text", "0", Enum.Font.GothamBlack, Enum.TextXAlignment.Center)
+			label(cell, 0, 26, UDim2.new(1, 0, 0, 14), 14, 10, "sub", L(nm), Enum.Font.Gotham, Enum.TextXAlignment.Center)
+		end
+	end
+	-- 7) aktif ozellikler
 	local c3 = mkCard("AKTİF ÖZELLİKLER (dokun: kapat)", nx())
 	local act = activeToggles()
 	if #act == 0 then
 		cardText(c3, 1, "Şu an aktif özellik yok.")
 	else
 		local grid = new("Frame", { Parent = c3, LayoutOrder = 1, BackgroundTransparency = 1, AutomaticSize = Enum.AutomaticSize.Y, Size = UDim2.new(1, 0, 0, 0) })
-		new("UIGridLayout", { Parent = grid, CellSize = UDim2.new(0.5, -4, 0, 28), CellPadding = UDim2.fromOffset(6, 6), SortOrder = Enum.SortOrder.LayoutOrder })
+		new("UIGridLayout", { Parent = grid, CellSize = UDim2.new(0.5, -4, 0, 30), CellPadding = UDim2.fromOffset(6, 6), SortOrder = Enum.SortOrder.LayoutOrder })
 		for i, d in ipairs(act) do
-			local b = new("TextButton", { Parent = grid, LayoutOrder = i, Font = Enum.Font.GothamBold, TextSize = 11, Text = d.name, TextColor3 = Color3.new(1, 1, 1),
-				BorderSizePixel = 0, AutoButtonColor = false, TextTruncate = Enum.TextTruncate.AtEnd })
+			local txt = L(d.name)
+			if d.cat == "Keman" or d.cat == "Davul" or Hub.extraModes[d.cat] then txt = L(d.cat) .. ": " .. txt end
+			local b = new("TextButton", { Parent = grid, LayoutOrder = i, Font = Enum.Font.GothamBold, TextSize = 11, Text = "●  " .. txt, TextColor3 = Color3.new(1, 1, 1),
+				BorderSizePixel = 0, AutoButtonColor = false, TextTruncate = Enum.TextTruncate.AtEnd, BackgroundTransparency = 0.25 })
 			bind(b, "BackgroundColor3", "acc")
-			corner(b, 8)
+			corner(b, 10)
 			b.Activated:Connect(function() Hub.set(d.id, false); render() end)
 		end
 	end
-	-- akilli oneriler
-	local c4 = mkCard("AKILLI ÖNERİLER", nx())
+	-- 8) akilli oneriler
 	local tips = {}
 	if (Hub.fps or 60) < 35 and not S.perf_mode then
 		table.insert(tips, { L("FPS düşük (%s). Performans modu efektleri kısar.", tostring(Hub.fps)), "PERFORMANS MODUNU AÇ", function() Hub.set("perf_mode", true); render() end })
@@ -4973,9 +5349,8 @@ local function renderHome()
 	if pState == "stop" and lastS and SONGIDX[lastS] then
 		table.insert(tips, { L("Son çaldığın: %s", lastS), "TEKRAR ÇAL", function() songPlay(lastS) end })
 	end
-	if #tips == 0 then
-		cardText(c4, 1, "Her şey yolunda, öneri yok.")
-	else
+	if #tips > 0 then
+		local c4 = mkCard("AKILLI ÖNERİLER", nx())
 		for i, tp in ipairs(tips) do
 			if i <= 4 then
 				cardText(c4, i * 2 - 1, esc(tp[1]))
@@ -4983,13 +5358,13 @@ local function renderHome()
 			end
 		end
 	end
-	-- son calinanlar + favoriler
+	-- 9) son calinanlar + favoriler
 	local c5 = mkCard("SON ÇALINANLAR VE FAVORİLER", nx())
 	local k = 0
 	for _, nm in ipairs(S.hist) do
 		if k < 4 and SONGIDX[nm] then
 			k = k + 1
-			homeBtn(c5, k, "> " .. nm, function() songPlay(nm) end)
+			homeBtn(c5, k, "▶  " .. nm, function() songPlay(nm) end)
 		end
 	end
 	local favs = {}
@@ -4998,7 +5373,7 @@ local function renderHome()
 	for i, nm in ipairs(favs) do
 		if i <= 4 then
 			k = k + 1
-			homeBtn(c5, k, "★ " .. nm, function() songPlay(nm) end)
+			homeBtn(c5, k, "★  " .. nm, function() songPlay(nm) end)
 		end
 	end
 	if k == 0 then cardText(c5, 1, "Henüz çalınan ya da favori şarkı yok. Piano sekmesinden bir parça çal.") end
@@ -5024,6 +5399,16 @@ render = function()
 	homeRefs = {}
 	for _, c in ipairs(content:GetChildren()) do
 		if c:IsA("GuiObject") then c:Destroy() end
+	end
+	do
+		if curFilter ~= "" then
+			Hub.pageT.Text = "🔎  " .. L("Arama sonuçları")
+			Hub.pageS.Text = "“" .. curFilter .. "”"
+		else
+			Hub.pageT.Text = (TABICON[curCat] and (TABICON[curCat] .. "  ") or "") .. L(curCat or HOME)
+			Hub.pageS.Text = L(Hub.tabDesc[curCat] or "")
+		end
+		if Hub.placeContent then Hub.placeContent() end
 	end
 	if curCat == HOME and curFilter == "" and curMode == "all" then
 		renderHome()
@@ -5093,21 +5478,29 @@ local function activeCount(cat)
 	return n
 end
 local function tabText(name)
-	local n = (name == HOME) and #activeToggles() or activeCount(name)
-	return (TABICON[name] and (TABICON[name] .. " ") or "") .. L(name) .. (n > 0 and ("  " .. n) or "")
+	return (TABICON[name] and (TABICON[name] .. "  ") or "") .. L(name)
 end
 Hub.paintTabs = function()
 	for name, b in pairs(catButtons) do
 		local sel = (name == curCat) and curFilter == ""
-		b.BackgroundTransparency = sel and 0 or 0.8
+		b.BackgroundTransparency = sel and 0 or (Hub.sideVertical and 1 or 0.82)
 		b.TextColor3 = sel and Color3.new(1, 1, 1) or Theme.text
 	end
 end
 updateSidebar = function()
-	for name, b in pairs(catButtons) do b.Text = tabText(name) end
+	for name, b in pairs(catButtons) do
+		b.Text = tabText(name)
+		local bg = Hub.tabBadge and Hub.tabBadge[name]
+		if bg then
+			local n = (name == HOME) and #activeToggles() or activeCount(name)
+			bg.Text = n > 0 and tostring(n) or ""
+			bg.Visible = n > 0 and Hub.sideVertical == true
+		end
+	end
 	Hub.paintTabs()
 end
 gotoTab = function(cat)
+	if Hub.closeSheet then Hub.closeSheet() end
 	curCat = cat
 	curFilter = ""
 	curMode = "all"
@@ -5143,71 +5536,127 @@ end
 Hub.paintModes = function()
 	local mode = S.ui_mode or "Piano"
 	local narrow = Hub.mobile and Hub.portrait
+	local x0, step, bw, lw = 180, 76, 72, 72
+	if narrow then x0, step, bw, lw = 58, 34, 32, 32 end
 	for name, m in pairs(Hub.modeBtns) do
 		local sel = (name == mode) or (name == "Diğer" and Hub.extraModes[mode] ~= nil)
-		m.b.BackgroundTransparency = sel and 0 or 0.75
-		m.b.TextColor3 = sel and Color3.new(1, 1, 1) or Theme.text
+		m.b.BackgroundTransparency = sel and 0 or 1
+		m.b.TextColor3 = sel and Color3.new(1, 1, 1) or Theme.sub
 		local ic, lb = m.icon, name
 		if name == "Diğer" and Hub.extraModes[mode] then ic, lb = Hub.extraModes[mode], mode end
 		m.b.Text = narrow and ic or (ic .. " " .. L(lb))
-		m.b.Size = UDim2.fromOffset(narrow and 30 or (m.w or 70), 28)
-		m.b.Position = UDim2.fromOffset((narrow and 130 or 150) + (m.i - 1) * (narrow and 33 or 74), 8)
+		m.b.Size = UDim2.fromOffset(m.i == 4 and lw or bw, 32)
+		m.b.Position = UDim2.fromOffset(x0 + (m.i - 1) * step, 13)
+	end
+	local segEnd = x0 + 3 * step + lw
+	Hub.segBg.Position = UDim2.fromOffset(x0 - 4, 9)
+	Hub.segBg.Size = UDim2.fromOffset(segEnd - x0 + 8, 40)
+	search.Position = UDim2.new(0, segEnd + 14, 0.5, 0)
+	search.Size = UDim2.new(1, -(segEnd + 14 + 96), 0, 34)
+end
+Hub.placeContent = function()
+	local side = not (Hub.mobile and Hub.portrait)
+	local isHome = curCat == HOME and curFilter == "" and curMode == "all"
+	filterBar.Visible = not isHome
+	if side then
+		content.Position = UDim2.fromOffset(188, 108)
+		content.Size = UDim2.new(1, -196, 1, -116)
+		local fw = isHome and 0 or math.min(300, math.floor(((Hub.W or 880) - 200) * 0.52))
+		filterBar.AnchorPoint = Vector2.new(1, 0)
+		filterBar.Position = UDim2.new(1, -10, 0, 72)
+		filterBar.Size = UDim2.fromOffset(math.max(fw, 10), 30)
+		Hub.page.Position = UDim2.fromOffset(190, 66)
+		Hub.page.Size = UDim2.new(1, -(190 + fw + 20), 0, 38)
+	else
+		Hub.page.Position = UDim2.fromOffset(12, 100)
+		Hub.page.Size = UDim2.new(1, -24, 0, 38)
+		filterBar.AnchorPoint = Vector2.new(0, 0)
+		filterBar.Position = UDim2.fromOffset(8, 142)
+		filterBar.Size = UDim2.new(1, -16, 0, 30)
+		local y = isHome and 142 or 176
+		content.Position = UDim2.fromOffset(8, y)
+		content.Size = UDim2.new(1, -16, 1, -(y + 8))
 	end
 end
 Hub.applyShell = function()
 	local side = not (Hub.mobile and Hub.portrait)
+	Hub.sideVertical = side
 	if side then
-		sidebar.Position = UDim2.fromOffset(8, 54)
-		sidebar.Size = UDim2.new(0, 148, 1, -62)
+		sidebar.Position = UDim2.fromOffset(10, 68)
+		sidebar.Size = UDim2.new(0, 168, 1, -118)
 		sidebar.ScrollingDirection = Enum.ScrollingDirection.Y
 		sidebar.AutomaticCanvasSize = Enum.AutomaticSize.Y
 		Hub.sideLayout.FillDirection = Enum.FillDirection.Vertical
 		Hub.sideLayout.VerticalAlignment = Enum.VerticalAlignment.Top
-		Hub.sideLayout.Padding = UDim.new(0, 5)
-		filterBar.Position = UDim2.fromOffset(168, 52)
-		filterBar.Size = UDim2.new(1, -176, 0, 28)
-		content.Position = UDim2.fromOffset(168, 86)
-		content.Size = UDim2.new(1, -176, 1, -94)
+		Hub.sideLayout.Padding = UDim.new(0, 2)
 	else
-		sidebar.Position = UDim2.fromOffset(8, 50)
+		sidebar.Position = UDim2.fromOffset(8, 62)
 		sidebar.Size = UDim2.new(1, -16, 0, 34)
 		sidebar.ScrollingDirection = Enum.ScrollingDirection.X
 		sidebar.AutomaticCanvasSize = Enum.AutomaticSize.X
 		Hub.sideLayout.FillDirection = Enum.FillDirection.Horizontal
 		Hub.sideLayout.VerticalAlignment = Enum.VerticalAlignment.Center
 		Hub.sideLayout.Padding = UDim.new(0, 6)
-		filterBar.Position = UDim2.fromOffset(8, 86)
-		filterBar.Size = UDim2.new(1, -16, 0, 28)
-		content.Position = UDim2.fromOffset(8, 120)
-		content.Size = UDim2.new(1, -16, 1, -128)
 	end
+	Hub.sideDiv.Position = UDim2.fromOffset(182, 68)
+	Hub.sideDiv.Size = UDim2.new(0, 1, 1, -76)
 	Hub.sideDiv.Visible = side
-	for _, b in pairs(catButtons) do
+	Hub.foot.Visible = side
+	Hub.title.Visible = side
+	Hub.credit.Visible = side
+	if Hub.eqf then Hub.eqf.Visible = side end
+	for _, s in ipairs(Hub.tabSecs or {}) do s.Visible = side end
+	for name, b in pairs(catButtons) do
 		if side then
 			b.AutomaticSize = Enum.AutomaticSize.None
-			b.Size = UDim2.new(1, -2, 0, 36)
+			b.Size = UDim2.new(1, -4, 0, 32)
 			b.TextXAlignment = Enum.TextXAlignment.Left
 		else
 			b.AutomaticSize = Enum.AutomaticSize.X
 			b.Size = UDim2.fromOffset(0, 32)
 			b.TextXAlignment = Enum.TextXAlignment.Center
 		end
+		local bg = Hub.tabBadge and Hub.tabBadge[name]
+		if bg then bg.Visible = side and bg.Text ~= "" end
 	end
-	search.Size = UDim2.new((Hub.mobile and Hub.portrait) and 0.2 or 0.3, 0, 0, 28)
 	Hub.paintModes()
+	Hub.placeContent()
+	Hub.paintTabs()
 end
 buildSidebar = function()
 	for k, b in pairs(catButtons) do b:Destroy(); catButtons[k] = nil end
+	for _, s in ipairs(Hub.tabSecs or {}) do s:Destroy() end
+	Hub.tabSecs, Hub.tabBadge = {}, {}
 	local mode = S.ui_mode
 	if mode ~= "Piano" and mode ~= "Keman" and mode ~= "Davul" and not Hub.extraModes[mode] then mode = "Piano"; S.ui_mode = mode end
 	local tabs = tabsFor(mode)
+	local function sectionOf(cat)
+		if cat == HOME or cat == "Popüler" or cat == "Piano" or cat == "Şarkı Ekle" then return "MÜZİK" end
+		if cat == "Keman" or cat == "Davul" or Hub.extraModes[cat] then return "ÇALGI" end
+		if cat == "Güncellemeler" or cat == "Ayarlar" then return "SİSTEM" end
+		return "OYUN"
+	end
+	local lastSec = nil
 	for i, cat in ipairs(tabs) do
-		local b = new("TextButton", { Parent = sidebar, LayoutOrder = i, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, 32), Font = Enum.Font.GothamBold,
+		local sec = sectionOf(cat)
+		if sec ~= lastSec then
+			lastSec = sec
+			local h = new("TextLabel", { Parent = sidebar, LayoutOrder = i * 10 - 5, BackgroundTransparency = 1, Size = UDim2.new(1, -4, 0, i == 1 and 16 or 24),
+				Font = Enum.Font.GothamBlack, TextSize = 10, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Bottom, Text = sec })
+			bind(h, "TextColor3", "sub")
+			table.insert(Hub.tabSecs, h)
+		end
+		local b = new("TextButton", { Parent = sidebar, LayoutOrder = i * 10, AutomaticSize = Enum.AutomaticSize.X, Size = UDim2.fromOffset(0, 32), Font = Enum.Font.GothamBold,
 			TextSize = 13, TextColor3 = Color3.new(1, 1, 1), Text = cat, BorderSizePixel = 0, AutoButtonColor = false })
-		new("UIPadding", { Parent = b, PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14) })
+		new("UIPadding", { Parent = b, PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) })
 		bind(b, "BackgroundColor3", "acc")
-		corner(b, 16)
-		stroke(b, 1, "acc").Transparency = 0.55
+		corner(b, 10)
+		local badge = new("TextLabel", { Parent = b, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 2, 0.5, 0), Size = UDim2.fromOffset(24, 18), BorderSizePixel = 0,
+			Font = Enum.Font.GothamBlack, TextSize = 10, Text = "", Visible = false, BackgroundTransparency = 0.45, BackgroundColor3 = Color3.new(0, 0, 0), TextColor3 = Color3.new(1, 1, 1) })
+		corner(badge, 9)
+		Hub.tabBadge[cat] = badge
+		b.MouseEnter:Connect(function() if curCat ~= cat or curFilter ~= "" then b.BackgroundTransparency = 0.8 end end)
+		b.MouseLeave:Connect(function() Hub.paintTabs() end)
 		b.Activated:Connect(function() gotoTab(cat) end)
 		catButtons[cat] = b
 	end
@@ -5332,6 +5781,61 @@ end)
 dToggle.Activated:Connect(function()
 	if dCur and dCur.kind == "toggle" then Hub.set(dCur.id, not dCur.value); dRefresh() end
 end)
+do -- sarki bilgi karti
+	local sheet = new("Frame", { Name = "SongSheet", Parent = main, ZIndex = 50, Visible = false, AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(0.82, 0, 0, 300), BorderSizePixel = 0 })
+	bind(sheet, "BackgroundColor3", "bg2")
+	corner(sheet, 18)
+	stroke(sheet, 2, "acc")
+	local st = new("TextLabel", { Parent = sheet, ZIndex = 51, BackgroundTransparency = 1, Position = UDim2.fromOffset(18, 12), Size = UDim2.new(1, -36, 0, 26),
+		Font = Enum.Font.GothamBlack, TextSize = 18, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Text = "" })
+	bind(st, "TextColor3", "text")
+	local body = new("TextLabel", { Parent = sheet, ZIndex = 51, BackgroundTransparency = 1, Position = UDim2.fromOffset(18, 46), Size = UDim2.new(1, -36, 1, -100),
+		Font = Enum.Font.Gotham, TextSize = 13, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, TextWrapped = true, RichText = true, Text = "" })
+	bind(body, "TextColor3", "text")
+	local cur = nil
+	local function sbtn(i, txt, fn)
+		local b = new("TextButton", { Parent = sheet, ZIndex = 52, AnchorPoint = Vector2.new(0, 1), Position = UDim2.new((i - 1) * 0.25, 10, 1, -12), Size = UDim2.new(0.25, -14, 0, 34),
+			Font = Enum.Font.GothamBold, TextSize = 11, Text = txt, TextColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0, AutoButtonColor = false, TextWrapped = true })
+		bind(b, "BackgroundColor3", i == 1 and "acc" or "line")
+		corner(b, 10)
+		b.Activated:Connect(fn)
+	end
+	sbtn(1, "ÇAL", function() sheet.Visible = false; songPlay(cur) end)
+	sbtn(2, "FAVORİ", function()
+		if S.favsong[cur] then S.favsong[cur] = nil else S.favsong[cur] = true end
+		Hub.save()
+		Hub.notify(S.favsong[cur] and "Favorilere eklendi" or "Favorilerden çıkarıldı")
+	end)
+	sbtn(3, "KUYRUĞA EKLE", function() songQueueAdd(cur) end)
+	sbtn(4, "KAPAT", function() sheet.Visible = false end)
+	Hub.closeSheet = function() sheet.Visible = false end
+	Hub.songSheet = function(nm)
+		local sg = SONGIDX[nm]
+		if not sg then return end
+		cur = nm
+		local inf = songInfo(nm)
+		local text = ""
+		pcall(function() text = tostring(Hub.noteText(sg)) end)
+		local groups = select(2, text:gsub("%S+", ""))
+		local head = {}
+		for tok in text:gmatch("%S+") do
+			head[#head + 1] = tok
+			if #head >= 14 then break end
+		end
+		st.Text = esc(nm)
+		local function row(k, v) return "<b>" .. L(k) .. ":</b> " .. esc(v) end
+		body.Text = table.concat({
+			row("Kategori", L(sg.cat)),
+			row("Süre", fmtTime(inf.dur / speedMul())),
+			row("Tempo", tostring(sg.bpm) .. " BPM"),
+			row("Nota grubu", tostring(groups)),
+			row("Dinlenme", tostring((S.stats and S.stats.plays and S.stats.plays[nm]) or 0)),
+			row("İlk notalar", table.concat(head, " ")),
+		}, "\n")
+		sheet.Visible = true
+	end
+end
 
 end
 ------------------------------------------------------------------ OPEN / CLOSE + ORB
@@ -5343,20 +5847,19 @@ function Hub.layout()
 	Hub.mobile = mob
 	local portrait = vp.Y > vp.X * 1.15
 	local W, H
-	if mob and portrait then W, H = 440, 720
-	elseif mob then W, H = 720, 420
-	else W, H = 760, 460 end
+	if mob and portrait then W, H = 440, 760
+	elseif mob then W, H = 760, 430
+	else W, H = 880, 540 end
 	Hub.W, Hub.H, Hub.portrait = W, H, portrait
 	main.Size = UDim2.fromOffset(W, H)
-	search.Size = UDim2.new(portrait and 0.26 or 0.3, 0, 0, 28)
-	if Hub.applyShell then Hub.applyShell() end
+		if Hub.applyShell then Hub.applyShell() end
 	if Hub.onLayout then Hub.onLayout() end
 end
 local function baseScale()
 	local vp = vpSize()
 	local auto = 1
 	if S.ui_auto ~= false then
-		auto = math.clamp(math.min(vp.X / (Hub.W + 24), vp.Y / (Hub.H + 24)), 0.4, Hub.mobile and 1.25 or 1.3)
+		auto = math.clamp(math.min(vp.X / (Hub.W + 24), vp.Y / (Hub.H + (Hub.mobile and 20 or 100))), 0.4, Hub.mobile and 1.25 or 1.3)
 	end
 	return auto * (S.ui_scale or 1)
 end
@@ -5374,6 +5877,7 @@ local function setOpen(v)
 		end
 	else
 		detail.Visible = false
+		if Hub.closeSheet then Hub.closeSheet() end
 		if animOn() then
 			local tw = TweenService:Create(uiscale, TweenInfo.new(0.18), { Scale = baseScale() * 0.85 })
 			tw:Play()
@@ -6193,7 +6697,7 @@ local MINI_CLOSED, MINI_OPEN = 40, 282
 local mini
 do
 local W = {}
-mini = new("Frame", { Name = "Mini", Parent = gui, ZIndex = 15, Visible = false, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.14),
+mini = new("Frame", { Name = "Mini", Parent = gui, ZIndex = 15, Visible = false, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 6),
 	Size = UDim2.fromOffset(320, MINI_CLOSED), BackgroundColor3 = Color3.fromRGB(14, 14, 20), BackgroundTransparency = 0.04, BorderSizePixel = 0, ClipsDescendants = true })
 corner(mini, 12)
 stroke(mini, 1.5, "acc")
@@ -6325,6 +6829,7 @@ local function setMiniOpen(v)
 end
 W.mToggle.Activated:Connect(function() setMiniOpen(not miniOpen) end)
 W.mClose.Activated:Connect(function()
+	Hub.miniForce = false
 	Hub.miniClosed = true
 	Hub.miniIdleClosed = true
 	mini.Visible = false
@@ -6391,7 +6896,7 @@ function Hub.pianoTick(dt)
 			Hub.miniKey = key
 			if key then
 				Hub.miniClosed = false
-				if S.pn_mini ~= false then mini.Visible = true; setMiniOpen(true) end
+				if S.pn_mini ~= false then mini.Visible = true; setMiniOpen(not main.Visible) end
 			end
 		end
 		if not key then
@@ -6404,6 +6909,7 @@ function Hub.pianoTick(dt)
 		elseif S.pn_mini ~= false and not mini.Visible then
 			mini.Visible = true
 		end
+		if Hub.mobile and not Hub.portrait and main.Visible and not miniOpen and not Hub.miniForce and mini.Visible then mini.Visible = false end
 		if mini.Visible then
 			ai = ai or ((pState == "stop") and Hub.idleInst and Hub.idleInst()) or nil
 			local ins = ai and pState == "stop"
@@ -7553,7 +8059,8 @@ Hub.addons4 = function()
 
 	-- mini panel konumunu hatirla
 	S.ui_mx, S.ui_my = tonumber(saved.ui_mx), tonumber(saved.ui_my)
-	if type(S.ui_mx) == "number" and type(S.ui_my) == "number" then
+	local oldDef = S.ui_mx == 0.5 and (S.ui_my == 0.14 or (S.ui_my or 1) < 0.001) -- eski/yeni varsayilan
+	if type(S.ui_mx) == "number" and type(S.ui_my) == "number" and not oldDef then
 		pcall(function() mini.Position = UDim2.fromScale(math.clamp(S.ui_mx, 0.1, 0.9), math.clamp(S.ui_my, 0.02, 0.9)) end)
 	end
 	connect(UIS.InputEnded, function(i)
@@ -8352,9 +8859,125 @@ Hub.addons6 = function()
 		desc = "Hiçbir şarkı çalmıyorken de mini panel seçili şarkıyla ekranda durur; oradan çalabilir, geçebilirsin. Piano ve tüm enstrümanlarda geçerli.",
 		onChange = function() Hub.miniIdleClosed = false end }
 	Hub.add { id = "pn_mini_open", cat = "Piano", group = "Mini Oynatıcı", name = "MİNİ PANELİ AÇ", kind = "button", new = "v2.1",
-		onClick = function() Hub.miniClosed = false; Hub.miniIdleClosed = false; Hub.set("pn_mini", true, true); mini.Visible = true end }
+		onClick = function() Hub.miniForce = true; Hub.miniClosed = false; Hub.miniIdleClosed = false; Hub.set("pn_mini", true, true); mini.Visible = true end }
 end
 Hub.addons6()
+
+
+------------------------------------------------------------------ X HUB v2.4: ACIKLAMALAR
+Hub.addons7 = function()
+	local D = {
+		pn_pause = "Çalan şarkıyı olduğu yerde bekletir; ÇAL ile kaldığı notadan devam eder.",
+		pn_restart = "Seçili şarkıyı ilk notadan yeniden başlatır.",
+		pn_prev = "Geçmişteki bir önceki şarkıya döner.",
+		pn_next = "Çalma moduna göre sıradaki şarkıya geçer.",
+		pn_random = "Bütün kütüphaneden rastgele bir şarkı seçip çalar.",
+		pn_repeat = "Tekrar modunda şarkının kaç kez çalınacağını belirler.",
+		pn_speed = "Çalma hızı. 1x parçanın kendi temposudur.",
+		pn_qplay = "Kuyruğa eklediğin şarkıları sırayla çalar.",
+		pn_qpop = "Kuyruğa en son eklenen şarkıyı çıkarır.",
+		pn_qclear = "Kuyruktaki bütün şarkıları siler.",
+		pn_my_name = "Eklemek istediğin şarkıya vereceğin ad.",
+		pn_my_notes = "Şarkının notaları. Yazım kuralı bu sekmenin üstünde anlatılır.",
+		pn_my_bpm = "Eklenecek şarkının temposu (dakikadaki vuruş).",
+		pn_my_del = "Seçili parçayı siler. Yalnızca senin eklediklerinde çalışır.",
+		pn_back10 = "Çalan şarkıda 10 saniye geri gider.",
+		pn_fwd10 = "Çalan şarkıda 10 saniye ileri gider.",
+		pl_name = "Kaydedeceğin ya da arayacağın listenin adı.",
+		pl_pick = "Kayıtlı listelerinden birini seçer.",
+		pl_load = "Seçili listenin şarkılarını kuyruğa koyar, çalmaya başlamaz.",
+		pl_play = "Seçili listeyi kuyruğa alıp hemen çalar.",
+		pl_del = "Seçili listeyi kalıcı olarak siler. Şarkıların kendisi silinmez.",
+		pl_fav = "Yıldızladığın bütün şarkıları kuyruğa koyar.",
+		pl_shuf = "Kuyruktaki şarkıların sırasını karıştırır.",
+		io_text = "İçe aktaracağın şarkı metnini buraya yapıştır.",
+		io_import = "Yapıştırdığın metindeki şarkıları kütüphanene ekler.",
+		io_file = "XHub_Export.json dosyasındaki şarkı ve listeleri geri yükler.",
+		io_export = "Şarkılarını ve listelerini panoya ve dosyaya yedekler.",
+		pn_stop_key = "Bu tuşa basınca piano anında durur.",
+		ds_daily_note = "Menü açıldıktan kısa süre sonra günün şarkısını bildirim olarak gösterir.",
+		st_reset = "Toplam çalma süresi ve en çok çalınanlar sayacını sıfırlar.",
+		ab_a = "Döngünün başlangıcını şarkının şu anki yerine koyar.",
+		ab_b = "Döngünün bitişini koyar ve A-B arasını tekrar çalmaya başlar.",
+		ab_clear = "A-B döngüsünü kaldırır; şarkı normal akar.",
+		ks_bpm_dn = "Bu tuş tempoyu 5 BPM yavaşlatır.",
+		ks_bpm_up = "Bu tuş tempoyu 5 BPM hızlandırır.",
+		ks_stop = "Klavyeden müziği durdurma kısayolu.",
+		ks_next = "Klavyeden sıradaki şarkıya geçme kısayolu.",
+		ks_a = "Klavyeden A noktasını işaretleme kısayolu.",
+		ks_b = "Klavyeden B noktasını işaretleyip döngüyü başlatma kısayolu.",
+		vp_name = "Virtual Piano notasından eklenecek şarkının adı.",
+		vp_bpm = "Virtual Piano notasının çalınacağı tempo.",
+		vp_add = "Yapıştırdığın VP notasını X Hub şarkısına dönüştürüp kaydeder.",
+		ds_death = "Karakterin ölürse çalan şarkı kendiliğinden durur.",
+		tc_code = "Arkadaşından aldığın tema kodunu buraya yapıştır.",
+		tc_copy = "Özel tema renklerini tek satırlık kod olarak kopyalar.",
+		tc_apply = "Yapıştırdığın tema kodundaki renkleri uygular.",
+		sy_make = "30 saniye sonraki bir başlama anını kod yapar; arkadaşların aynı anda çalar.",
+		sy_go = "Girilen koddaki anda şarkıyı başlatır.",
+		dk_style = "Piano çalarken altına eklenecek davul ritmi.",
+		rr_style = "Rastgele üretilecek ritmin türü.",
+		rr_bpm = "Rastgele ritmin temposu.",
+		rr_dens = "Ritimdeki vuruş sıklığı. Yüksek değer daha dolu çalar.",
+		rg_speed = "Ritim oyununda notaların geliş hızı.",
+		pn_mini_open = "Kapattığın mini paneli geri getirir.",
+		sys_errclear = "Kaydedilen hata listesini temizler.",
+		sys_snap = "Şu anki ayarlarını geri dönebileceğin nokta olarak saklar.",
+		sys_resetorder = "Elle değiştirdiğin satır sırasını eski haline getirir.",
+		sys_reset = "Bütün ayarları fabrika değerlerine döndürür. Dikkat: geri alınmaz.",
+		ui_intro_style = "Açılışta oynayan animasyonun tarzı.",
+		ui_intro_speed = "Açılış animasyonunun ne kadar hızlı akacağı.",
+		ui_autoopen = "Açılış bitince menü kendiliğinden açılır.",
+		ui_intro_play = "Açılış animasyonunu hemen bir kez gösterir.",
+		ui_bg_count = "Arka planda süzülen nota ve parçacık sayısı.",
+		ui_shimmer = "Üst bölümün altındaki çizgide gezen ışık.",
+		ui_glow = "Arka planda yavaşça süzülen yumuşak ışıklar.",
+		ui_head_chip = "Yan menünün altındaki şarkı sayısı ve FPS kutusu.",
+		ui_esc = "ESC tuşuna basınca menü kapanır.",
+		ui_hide_btn = "Menüyü kapatır; kırmızı balona dokunarak geri açarsın.",
+		ui_copycfg = "Bütün ayarlarını yedek metni olarak panoya koyar.",
+		ui_cacc = "Özel temanın vurgu rengi (#RRGGBB).",
+		ui_cbg = "Özel temanın arka plan rengi (#RRGGBB).",
+		ui_ctext = "Özel temanın yazı rengi (#RRGGBB).",
+		ui_capply = "Girdiğin üç rengi temaya uygular.",
+		upd_check = "GitHub'da daha yeni bir sürüm olup olmadığına bakar.",
+		kn_speed = "Keman parçasının çalma hızı.",
+		kn_mode = "Parça bitince ne olacağı: tek, tekrar, sırayla ya da karışık.",
+		kn_tr = "Bütün notaları yarım ses adımlarıyla inceltir ya da kalınlaştırır.",
+		kn_shift = "Açıkken diyez notalar Shift ile basılır. Oyunda diyez yoksa kapat.",
+		dr_speed = "Davul ritminin çalma hızı.",
+		dr_mode = "Ritim bitince ne olacağı: tek, tekrar, sırayla ya da karışık.",
+		gt_speed = "Gitar parçasının çalma hızı.",
+		gt_mode = "Gitar parçası bitince ne olacağı: tek, tekrar, sırayla ya da karışık.",
+		gt_tr = "Gitar notalarını yarım ses adımlarıyla inceltir ya da kalınlaştırır.",
+		gt_legato = "Gitar için her tuşun ne kadar basılı kalacağı.",
+		gt_shift = "Gitar diyez notalarını Shift ile basar. Oyunda diyez yoksa kapat.",
+		gt_keys = "Oyundaki Gitar tuşlarını alçaktan tize doğru yaz.",
+		fu_speed = "Flüt parçasının çalma hızı.",
+		fu_mode = "Flüt parçası bitince ne olacağı: tek, tekrar, sırayla ya da karışık.",
+		fu_tr = "Flüt notalarını yarım ses adımlarıyla inceltir ya da kalınlaştırır.",
+		fu_legato = "Flüt için her tuşun ne kadar basılı kalacağı.",
+		fu_shift = "Flüt diyez notalarını Shift ile basar. Oyunda diyez yoksa kapat.",
+		fu_keys = "Oyundaki Flüt tuşlarını alçaktan tize doğru yaz.",
+		sz_speed = "Saz parçasının çalma hızı.",
+		sz_mode = "Saz parçası bitince ne olacağı: tek, tekrar, sırayla ya da karışık.",
+		sz_tr = "Saz notalarını yarım ses adımlarıyla inceltir ya da kalınlaştırır.",
+		sz_legato = "Saz için her tuşun ne kadar basılı kalacağı.",
+		sz_shift = "Saz diyez notalarını Shift ile basar. Oyunda diyez yoksa kapat.",
+		sz_keys = "Oyundaki Saz tuşlarını alçaktan tize doğru yaz.",
+		og_speed = "Org parçasının çalma hızı.",
+		og_mode = "Org parçası bitince ne olacağı: tek, tekrar, sırayla ya da karışık.",
+		og_tr = "Org notalarını yarım ses adımlarıyla inceltir ya da kalınlaştırır.",
+		og_legato = "Org için her tuşun ne kadar basılı kalacağı.",
+		og_shift = "Org diyez notalarını Shift ile basar. Oyunda diyez yoksa kapat.",
+		og_keys = "Oyundaki Org tuşlarını alçaktan tize doğru yaz.",
+	}
+	for id, text in pairs(D) do
+		local d = Hub.Features[id]
+		if d and (d.desc == nil or d.desc == "") then d.desc = text end
+	end
+end
+Hub.addons7()
 
 end
 local orig, rig, mvApply, applyWalk = {}, {}, nil, nil
@@ -8737,7 +9360,7 @@ local function diffText()
 	return table.concat(out, "\n")
 end
 Hub.aboutFn = function() return "X HUB " .. VERSION .. "  -  By ripdeath + XTurkX\n\n"
-	.. L("v2.3: piano 211.110 şarkı, keman ve davul 180.000, gitar/flüt/saz/org 160.000.") .. "\n" .. L("v2.2: piano 111.105 şarkı, keman ve davul 80.000, gitar/flüt/saz/org 60.000.") .. "\n" .. L("v2.0: Gitar, Flüt, Saz, Org menüleri, ritim oyunu, davul eşliği, klavye göstergesi, arama ve favoriler.") .. "\n" .. L("v1.9: filtreler, günün şarkısı, A-B tekrar, kayıt modu, Virtual Piano aktarma, kısayollar, istatistik.") .. "\n" .. L("v1.8: alt çubuk kalktı, otomatik açılan mini panel (BPM ayarı, geç, durdur, kapat), tempo düzeltmesi, hata düzeltmeleri.") .. "\n"
+	.. L("v2.4: menü baştan tasarlandı, yeni ana sayfa ve şarkı bilgi kartı.") .. "\n" .. L("v2.3: piano 211.110 şarkı, keman ve davul 180.000, gitar/flüt/saz/org 160.000.") .. "\n" .. L("v2.2: piano 111.105 şarkı, keman ve davul 80.000, gitar/flüt/saz/org 60.000.") .. "\n" .. L("v2.0: Gitar, Flüt, Saz, Org menüleri, ritim oyunu, davul eşliği, klavye göstergesi, arama ve favoriler.") .. "\n" .. L("v1.9: filtreler, günün şarkısı, A-B tekrar, kayıt modu, Virtual Piano aktarma, kısayollar, istatistik.") .. "\n" .. L("v1.8: alt çubuk kalktı, otomatik açılan mini panel (BPM ayarı, geç, durdur, kapat), tempo düzeltmesi, hata düzeltmeleri.") .. "\n"
 	.. L("v1.7: piano 61.095 şarkı, keman 30.000 şarkı, davul 30.000 ritim.") .. "\n"
 	.. L("v1.6: keman 10.000 şarkı, davul 10.000 ritim, piano +10.005 şarkı (toplam 41.085), sayfalı listeler.") .. "\n"
 	.. L("v1.5: yeni yan menü + Kozmik tema, Piano/Keman/Davul geçişi, 100 keman şarkısı, 100 davul ritmi, kaydırma düzeltmeleri, 15 kategori, Güncellemeler sekmesi.") .. "\n"
@@ -8872,15 +9495,17 @@ do
 	-- ===== ust cizgi isiltisi + canli nokta + bilgi cipi =====
 	local shimGrad = new("UIGradient", { Parent = headLine, Transparency = NumberSequence.new({
 		NumberSequenceKeypoint.new(0, 0.75), NumberSequenceKeypoint.new(0.5, 0), NumberSequenceKeypoint.new(1, 0.75) }) })
-	local hdot = new("Frame", { Parent = header, Position = UDim2.fromOffset(222, 18), Size = UDim2.fromOffset(8, 8), BorderSizePixel = 0, ZIndex = 6,
+	local hdot = new("Frame", { Parent = Hub.foot, Position = UDim2.fromOffset(10, 12), Size = UDim2.fromOffset(8, 8), BorderSizePixel = 0, ZIndex = 6,
 		BackgroundColor3 = Color3.fromRGB(60, 235, 110) })
 	corner(hdot, 4)
-	local chip = new("TextLabel", { Parent = header, BackgroundTransparency = 1, Position = UDim2.fromOffset(236, 0), Size = UDim2.fromOffset(152, 44), ZIndex = 6,
+	local chip = new("TextLabel", { Parent = Hub.foot, BackgroundTransparency = 1, Position = UDim2.fromOffset(24, 0), Size = UDim2.new(1, -28, 1, 0), ZIndex = 6,
 		Font = Enum.Font.GothamBold, TextSize = 11, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd,
 		Text = "♪ " .. TOTALSONGS })
 	bind(chip, "TextColor3", "sub")
 	Hub.eq = {}
-	local eqf = new("Frame", { Parent = header, BackgroundTransparency = 1, Position = UDim2.fromOffset(Hub.mobile and 172 or 178, 14), Size = UDim2.fromOffset(32, 16), ZIndex = 6 })
+	local eqf = new("Frame", { Parent = header, BackgroundTransparency = 1, Position = UDim2.fromOffset(138, 13), Size = UDim2.fromOffset(32, 16), ZIndex = 6 })
+	Hub.eqf = eqf
+	eqf.Visible = not Hub.portrait
 	for i = 1, 5 do
 		local bar = new("Frame", { Parent = eqf, AnchorPoint = Vector2.new(0, 1), Position = UDim2.fromOffset((i - 1) * 6, 16), Size = UDim2.fromOffset(4, 3),
 			BorderSizePixel = 0, ZIndex = 6 })
@@ -8997,7 +9622,7 @@ do
 		if acc6 >= 0.6 then
 			acc6 = 0
 			if chip.Visible then
-				chip.Text = "♪ " .. TOTALSONGS .. " " .. L("şarkı") .. "  ·  " .. tostring(Hub.fps or "?") .. " FPS"
+				chip.Text = "♪ " .. TOTALSONGS .. "  ·  " .. tostring(Hub.fps or "?") .. " FPS"
 			end
 		end
 	end)
@@ -9007,8 +9632,9 @@ do
 		shimGrad.Enabled = S.ui_shimmer ~= false
 		glow1.Visible = animOn() and S.ui_glow ~= false
 		glow2.Visible = glow1.Visible
-		chip.Visible = S.ui_head_chip ~= false and (Hub.W or 760) >= 600
+		chip.Visible = S.ui_head_chip ~= false
 		hdot.Visible = chip.Visible
+		Hub.foot.BackgroundTransparency = chip.Visible and 0.2 or 1
 	end
 	local BGLIST = { "Aurora", "Piyano", "Notalar", "Parçacıklar", "Izgara", "Noktalı", "Çapraz çizgiler", "Sade (gradyan)" }
 
@@ -9407,6 +10033,7 @@ do
 
 		-- ===== GUNCELLEMELER SEKMESI (en yeni en ustte)
 		local UP = {
+			{ "Update 15  ·  v2.4", "• Menü baştan tasarlandı: yeni üst çubuk, bölümlü yan menü, sayfa başlıkları\n• Yeni ana sayfa: toplam parça sayısı, 7 çalgı kutusu, şimdi çalıyor, günün şarkısı, kategoriler, istatistikler\n• Şarkı bilgi kartı (i düğmesi): süre, BPM, nota sayısı, ilk notalar\n• Her ayar ve düğmeye kısa açıklama\n• Mini panel artık menünün üstünü kapatmıyor" },
 			{ "Update 14  ·  v2.3", "• Piano: +100.005 şarkı, toplam 211.110\n• Keman: 180.000 şarkı\n• Davul: 180.000 ritim\n• Gitar, Flüt, Saz, Org: 160.000 şarkı\n• Enstrüman listeleri daha az bellek kullanır" },
 			{ "Update 13  ·  v2.2", "• Piano: +50.010 şarkı, toplam 111.105\n• Keman: 80.000 şarkı\n• Davul: 80.000 ritim\n• Gitar, Flüt, Saz, Org: 60.000 şarkı\n• Eski şarkı adları ve favorileriniz korunur" },
 			{ "Update 12  ·  v2.1", "• Mini panel artık boştayken de açık (piano ve tüm enstrümanlar)\n• Mini panelde yeni görünüm: renk çubuğu ve gradyan\n• Menü satırlarında vurgu çubuğu ve üzerine gelince parlama\n• Tüm özellikler otomatik taramadan geçirildi, ragdoll itme testi sağlamlaştırıldı\n• Yeni: MİNİ PANELİ AÇ düğmesi" },
@@ -9673,6 +10300,11 @@ connect(RunService.RenderStepped, function(dt)
 			grad.Rotation = (t * 10) % 360
 			for i, bar in ipairs(Hub.eq) do
 				bar.Size = UDim2.fromOffset(4, (pState == "play") and math.floor(4 + 11 * math.abs(math.sin(t * (3 + i * 1.3) + i))) or 3)
+			end
+			if Hub.heroBars then
+				for i, bar in ipairs(Hub.heroBars) do
+					if bar.Parent then bar.Size = UDim2.fromOffset(6, math.floor(8 + 36 * math.abs(math.sin(t * ((pState == "play") and 3 or 0.7) + i * 0.55)))) end
+				end
 			end
 			if Hub.strokeGrad then Hub.strokeGrad.Rotation = (t * 40) % 360 end
 			glow1.Position = UDim2.fromScale(0.25 + 0.15 * math.sin(t * 0.6), 0.35 + 0.2 * math.cos(t * 0.5))
