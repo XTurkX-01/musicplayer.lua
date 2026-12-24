@@ -41,7 +41,7 @@ local function connect(sig, fn)
 	return c
 end
 
-local VERSION = "v2.2"
+local VERSION = "v2.3"
 local FILE = "XHub_v1.json"
 local OLDFILE = "ScriptHub_v1.json"
 local canFS = typeof(writefile) == "function" and typeof(readfile) == "function" and typeof(isfile) == "function"
@@ -951,6 +951,7 @@ T("v2.0: Gitar, Flüt, Saz, Org menüleri, ritim oyunu, davul eşliği, klavye g
 T("Mini panel boştayken de açık kalsın", "Keep mini panel open when idle", "Mantener mini panel abierto en reposo", "Manter mini painel aberto parado", "Biarkan mini panel terbuka saat diam")
 T("MİNİ PANELİ AÇ", "OPEN MINI PANEL", "ABRIR MINI PANEL", "ABRIR MINI PAINEL", "BUKA MINI PANEL")
 T("v2.2: piano 111.105 şarkı, keman ve davul 80.000, gitar/flüt/saz/org 60.000.", "v2.2: piano 111,105 songs, violin and drums 80,000, guitar/flute/saz/organ 60,000.", "v2.2: piano 111.105 canciones, violín y batería 80.000, guitarra/flauta/saz/órgano 60.000.", "v2.2: piano 111.105 músicas, violino e bateria 80.000, violão/flauta/saz/órgão 60.000.", "v2.2: piano 111.105 lagu, biola dan drum 80.000, gitar/seruling/saz/organ 60.000.")
+T("v2.3: piano 211.110 şarkı, keman ve davul 180.000, gitar/flüt/saz/org 160.000.", "v2.3: piano 211,110 songs, violin and drums 180,000, guitar/flute/saz/organ 160,000.", "v2.3: piano 211.110 canciones, violín y batería 180.000, guitarra/flauta/saz/órgano 160.000.", "v2.3: piano 211.110 músicas, violino e bateria 180.000, violão/flauta/saz/órgão 160.000.", "v2.3: piano 211.110 lagu, biola dan drum 180.000, gitar/seruling/saz/organ 160.000.")
 T("İnsanların en çok aradığı parçaların tam piyano hali: Für Elise, Carol of the Bells, Canon, Türk Marşı ve daha fazlası.", "The full piano versions of what people search for most: Für Elise, Carol of the Bells, Canon, Turkish March and more.")
 T("Kapalıyken piano çalmaz. ÇAL'a basmak da bunu otomatik açar.", "When off, the piano does not play. Pressing PLAY also turns it on automatically.")
 T("Seçili parçayı çalar. Duraklatılmışsa kaldığı notadan devam eder. Auto Piano kapalıysa kendisi açar.", "Plays the selected piece. If paused, resumes from where it stopped. Turns Auto Piano on if it is off.")
@@ -3660,6 +3661,7 @@ do
 	Hub.gen = XGEN
 	local PER_CAT = 4073
 	local PER_CAT2 = 7407
+	local PER_CAT3 = 14074
 	local ADJ = { "Mavi", "Kızıl", "Altın", "Gümüş", "Sessiz", "Parlak", "Derin", "Uzak", "Gizli", "Serin", "Sıcak", "Yorgun", "Neşeli", "Hüzünlü",
 		"Cesur", "Kayıp", "Eski", "Yeni", "Mor", "Yeşil", "Beyaz", "Kara", "Pembe", "Turuncu", "Hızlı", "Yavaş", "Büyülü", "Özgür", "Sonsuz", "Küçük",
 		"Büyük", "İnce", "Tatlı", "Vahşi", "Sakin", "Coşkulu", "Kristal", "Bulutlu", "Yıldızlı", "Rüzgârlı",
@@ -3681,6 +3683,13 @@ do
 	for _, w in ipairs({ "Pınar", "Bozkır", "Şelale", "Kayalık", "Yelken", "Deniz Feneri", "Kuş Sesi", "Kıyı", "Sarnıç", "Minare", "Çarşı", "Konak", "Yayla",
 		"Gezgin", "Şair", "Denizci", "Dağcı", "Kaşif", "Bülbül", "Leylak", "Nilüfer", "Pelikan" }) do NOUN[#NOUN + 1] = w end
 	for _, w in ipairs({ "Baladı", "Rapsodisi", "Prelüdü", "Düeti", "Fantezisi", "Notası" }) do TAIL[#TAIL + 1] = w end
+
+	local A1, N1, T1 = #ADJ, #NOUN, #TAIL
+	for _, w in ipairs({ "Bordo", "Fildişi", "Kehribar", "Hazan", "Yaz", "Kış", "İlkbahar", "Eski Zaman", "Uzak Diyar", "Ay Işıklı", "Yıldızsız", "Göçebe",
+		"Savruk", "Ahenkli", "Dupduru", "Tüylü", "Ürkek", "Gururlu", "Hasretli", "Umutlu" }) do ADJ[#ADJ + 1] = w end
+	for _, w in ipairs({ "Dere", "Zeybek", "Semah", "Davul", "Kaval", "Kemençe", "Ney", "Tamburin", "Mum", "Yelkovan", "Sandal", "Bohça", "Hançer", "Kalkan",
+		"Alev", "Kor", "Pus", "Tay", "Aslan", "Geyik", "Karga", "Serçe", "Turna", "Atmaca", "Yunus" }) do NOUN[#NOUN + 1] = w end
+	for _, w in ipairs({ "Ninnisi", "Havası", "Çığlığı", "Gezisi", "Öyküsü", "Efsanesi" }) do TAIL[#TAIL + 1] = w end
 
 	local SCALE = {
 		maj = { 0, 2, 4, 5, 7, 9, 11 }, min = { 0, 2, 3, 5, 7, 8, 10 }, harm = { 0, 2, 3, 5, 7, 8, 11 },
@@ -3909,7 +3918,7 @@ do
 			end
 		end
 		-- ikinci tur: genisletilmis kelime havuzu, her kategori PER_CAT2'ye tamamlanir
-		local total2 = #ADJ * #NOUN * #TAIL
+		local total2 = A1 * N1 * T1
 		local g2 = 0
 		for ci, c in ipairs(lib) do
 			if c.cat ~= skip then
@@ -3917,6 +3926,27 @@ do
 				while #c.songs < PER_CAT2 and g2 < total2 * 2 do
 					g2 = g2 + 1
 					local n = (g2 * 7919) % total2
+					local name = ADJ[n % A1 + 1] .. " " .. NOUN[math.floor(n / A1) % N1 + 1] .. " " .. TAIL[math.floor(n / (A1 * N1)) % T1 + 1]
+					if not used[name] then
+						used[name] = true
+						g = g + 1
+						local bpm = st[2][1] + r(st[2][2] - st[2][1] + 1) - 1
+						local secs = 62 + r(74)
+						local blocks = math.max(5, math.ceil(secs * bpm / 60 / (4 * st[4])))
+						c.songs[#c.songs + 1] = { name, bpm, false, seed = ci * 1000003 + g, blocks = blocks, meter = st[4] }
+					end
+				end
+			end
+		end
+		-- ucuncu tur: v2.3 kelimeleri, PER_CAT3'e tamamlanir
+		local total3 = #ADJ * #NOUN * #TAIL
+		local g3 = 0
+		for ci, c in ipairs(lib) do
+			if c.cat ~= skip then
+				local st, r = sts[ci], rs[ci]
+				while #c.songs < PER_CAT3 and g3 < total3 * 2 do
+					g3 = g3 + 1
+					local n = (g3 * 7919) % total3
 					local name = ADJ[n % #ADJ + 1] .. " " .. NOUN[math.floor(n / #ADJ) % #NOUN + 1] .. " " .. TAIL[math.floor(n / (#ADJ * #NOUN)) % #TAIL + 1]
 					if not used[name] then
 						used[name] = true
@@ -6983,10 +7013,10 @@ Hub.addons3 = function()
 	end
 
 	------------------------------------------------------------ KEMAN SARKILARI
-	local KN_MAX = 80000
+	local KN_MAX = 180000
 	local function buildKeman()
 		local pri = { "Klasik & Barok", "Romantik & Opera", "Marşlar & Halk", "Türk & Doğu Ezgileri", "Noel & Tatil", "Çocuk & Ninniler",
-			"Anime & Epik", "Oyun & Retro", "Lo-fi & Sakin", "Caz & Blues", "Pop & Balad", "Gizem & Korku" }
+			"Anime & Epik", "Oyun & Retro", "Lo-fi & Sakin", "Caz & Blues", "Pop & Balad", "Gizem & Korku", "Rock & Spor", "EDM & Şehir", "Hip-Hop & Eğlence" }
 		local out, seen, durs = {}, {}, {}
 		local function add(nm, dur) if not seen[nm] and #out < KN_MAX then seen[nm] = true; out[#out + 1] = nm; durs[#out] = dur end end
 		-- once elle yazilmis (gercek) parcalar
@@ -7020,7 +7050,7 @@ Hub.addons3 = function()
 		end
 		local songs = {}
 		for i, nm in ipairs(out) do
-			songs[i] = { name = nm, bpm = SONGIDX[nm].bpm, dur = durs[i] }
+			songs[i] = durs[i] and { name = nm, bpm = SONGIDX[nm].bpm, dur = durs[i] } or SONGIDX[nm]
 		end
 		return songs
 	end
@@ -7104,7 +7134,7 @@ Hub.addons3 = function()
 		end
 		return table.concat(out, " "), bpm
 	end
-	local DR_MAX = 80000
+	local DR_MAX = 180000
 	local function specFor(i)
 		if i <= 100 then
 			local g = GR[(i - 1) % 20 + 1]
@@ -7794,10 +7824,13 @@ Hub.addons5 = function()
 	-------------------------------------------------- YENI ENSTRUMANLAR
 	local function buildList(def)
 		local out, seen, durs = {}, {}, {}
+		local pri, has = {}, {}
+		for _, cn in ipairs(def.pri) do pri[#pri + 1] = cn; has[cn] = true end
+		for _, c in ipairs(SONGLIB) do if not has[c.cat] and c.cat ~= MYCAT then pri[#pri + 1] = c.cat end end
 		local MAX = def.max
 		local function add(nm, dur) if not seen[nm] and #out < MAX then seen[nm] = true; out[#out + 1] = nm; durs[#out] = dur end end
 		for _, minDur in ipairs({ 55, 40, 25 }) do
-			for _, cn in ipairs(def.pri) do
+			for _, cn in ipairs(pri) do
 				for _, sg in ipairs(libCat(cn).songs) do
 					local s = SONGIDX[sg[1]]
 					if s and not s.seed and not sg[1]:find("~", 1, true) and not seen[sg[1]] then
@@ -7808,12 +7841,12 @@ Hub.addons5 = function()
 			end
 		end
 		local cur = {}
-		for _, cn in ipairs(def.pri) do cur[cn] = 1 end
+		for _, cn in ipairs(pri) do cur[cn] = 1 end
 		local guard = 0
 		while #out < MAX and guard < 20000 do
 			guard = guard + 1
 			local any = false
-			for _, cn in ipairs(def.pri) do
+			for _, cn in ipairs(pri) do
 				local c = libCat(cn).songs
 				while cur[cn] <= #c do
 					local s = SONGIDX[c[cur[cn]][1]]
@@ -7824,7 +7857,7 @@ Hub.addons5 = function()
 			if not any then break end
 		end
 		local songs = {}
-		for i, nm in ipairs(out) do songs[i] = { name = nm, bpm = SONGIDX[nm].bpm, dur = durs[i] } end
+		for i, nm in ipairs(out) do songs[i] = durs[i] and { name = nm, bpm = SONGIDX[nm].bpm, dur = durs[i] } or SONGIDX[nm] end
 		return songs
 	end
 	local function keysOf(def)
@@ -7890,16 +7923,16 @@ Hub.addons5 = function()
 		return evs, t
 	end
 	local DEF = {
-		{ id = "gitar", cat = "Gitar", pfx = "gt", title = "Gitar", poly = true, voices = 5, strum = 0.012, lo = 40, hi = 88, legato = 0.9, max = 60000,
+		{ id = "gitar", cat = "Gitar", pfx = "gt", title = "Gitar", poly = true, voices = 5, strum = 0.012, lo = 40, hi = 88, legato = 0.9, max = 160000,
 			pri = { "Pop & Balad", "Rock & Spor", "Lo-fi & Sakin", "Caz & Blues", "Marşlar & Halk", "Türk & Doğu Ezgileri", "Hip-Hop & Eğlence", "Çocuk & Ninniler", "Klasik & Barok", "Oyun & Retro", "Anime & Epik", "Noel & Tatil" },
 			info = "Gitar akorları hızlıca tek tek basar (strum). Oyundaki gitar tuşları farklıysa 'Tuş sırası'nı düzenle." },
-		{ id = "flut", cat = "Flüt", pfx = "fu", title = "Flüt", poly = false, lo = 72, hi = 100, legato = 0.85, max = 60000,
+		{ id = "flut", cat = "Flüt", pfx = "fu", title = "Flüt", poly = false, lo = 72, hi = 100, legato = 0.85, max = 160000,
 			pri = { "Klasik & Barok", "Çocuk & Ninniler", "Türk & Doğu Ezgileri", "Noel & Tatil", "Romantik & Opera", "Lo-fi & Sakin", "Anime & Epik", "Gizem & Korku", "Marşlar & Halk", "Oyun & Retro", "Pop & Balad", "Caz & Blues" },
 			info = "Flüt tek ses (melodi) ve tiz oktavda çalar." },
-		{ id = "saz", cat = "Saz", pfx = "sz", title = "Saz", poly = false, lo = 52, hi = 88, legato = 0.55, max = 60000,
+		{ id = "saz", cat = "Saz", pfx = "sz", title = "Saz", poly = false, lo = 52, hi = 88, legato = 0.55, max = 160000,
 			pri = { "Türk & Doğu Ezgileri", "Marşlar & Halk", "Romantik & Opera", "Lo-fi & Sakin", "Gizem & Korku", "Çocuk & Ninniler", "Klasik & Barok", "Pop & Balad", "Noel & Tatil", "Oyun & Retro", "Anime & Epik", "Caz & Blues" },
 			info = "Saz/bağlama kısa ve vurmalı notalarla çalar; Türk ve halk ezgileri önde. Nota uzunluğunu kısa tut." },
-		{ id = "org", cat = "Org", pfx = "og", title = "Org", poly = true, voices = 8, lo = 36, hi = 96, legato = 1, max = 60000,
+		{ id = "org", cat = "Org", pfx = "og", title = "Org", poly = true, voices = 8, lo = 36, hi = 96, legato = 1, max = 160000,
 			pri = { "Klasik & Barok", "Romantik & Opera", "Noel & Tatil", "Gizem & Korku", "Lo-fi & Sakin", "Marşlar & Halk", "Çocuk & Ninniler", "Türk & Doğu Ezgileri", "Oyun & Retro", "Anime & Epik", "Pop & Balad", "Caz & Blues" },
 			info = "Org akorları sonuna kadar basılı tutar. 'Akor tutma süresi' 1 olunca notalar bitene dek basılı kalır." },
 	}
@@ -8704,7 +8737,7 @@ local function diffText()
 	return table.concat(out, "\n")
 end
 Hub.aboutFn = function() return "X HUB " .. VERSION .. "  -  By ripdeath + XTurkX\n\n"
-	.. L("v2.2: piano 111.105 şarkı, keman ve davul 80.000, gitar/flüt/saz/org 60.000.") .. "\n" .. L("v2.0: Gitar, Flüt, Saz, Org menüleri, ritim oyunu, davul eşliği, klavye göstergesi, arama ve favoriler.") .. "\n" .. L("v1.9: filtreler, günün şarkısı, A-B tekrar, kayıt modu, Virtual Piano aktarma, kısayollar, istatistik.") .. "\n" .. L("v1.8: alt çubuk kalktı, otomatik açılan mini panel (BPM ayarı, geç, durdur, kapat), tempo düzeltmesi, hata düzeltmeleri.") .. "\n"
+	.. L("v2.3: piano 211.110 şarkı, keman ve davul 180.000, gitar/flüt/saz/org 160.000.") .. "\n" .. L("v2.2: piano 111.105 şarkı, keman ve davul 80.000, gitar/flüt/saz/org 60.000.") .. "\n" .. L("v2.0: Gitar, Flüt, Saz, Org menüleri, ritim oyunu, davul eşliği, klavye göstergesi, arama ve favoriler.") .. "\n" .. L("v1.9: filtreler, günün şarkısı, A-B tekrar, kayıt modu, Virtual Piano aktarma, kısayollar, istatistik.") .. "\n" .. L("v1.8: alt çubuk kalktı, otomatik açılan mini panel (BPM ayarı, geç, durdur, kapat), tempo düzeltmesi, hata düzeltmeleri.") .. "\n"
 	.. L("v1.7: piano 61.095 şarkı, keman 30.000 şarkı, davul 30.000 ritim.") .. "\n"
 	.. L("v1.6: keman 10.000 şarkı, davul 10.000 ritim, piano +10.005 şarkı (toplam 41.085), sayfalı listeler.") .. "\n"
 	.. L("v1.5: yeni yan menü + Kozmik tema, Piano/Keman/Davul geçişi, 100 keman şarkısı, 100 davul ritmi, kaydırma düzeltmeleri, 15 kategori, Güncellemeler sekmesi.") .. "\n"
@@ -9374,6 +9407,7 @@ do
 
 		-- ===== GUNCELLEMELER SEKMESI (en yeni en ustte)
 		local UP = {
+			{ "Update 14  ·  v2.3", "• Piano: +100.005 şarkı, toplam 211.110\n• Keman: 180.000 şarkı\n• Davul: 180.000 ritim\n• Gitar, Flüt, Saz, Org: 160.000 şarkı\n• Enstrüman listeleri daha az bellek kullanır" },
 			{ "Update 13  ·  v2.2", "• Piano: +50.010 şarkı, toplam 111.105\n• Keman: 80.000 şarkı\n• Davul: 80.000 ritim\n• Gitar, Flüt, Saz, Org: 60.000 şarkı\n• Eski şarkı adları ve favorileriniz korunur" },
 			{ "Update 12  ·  v2.1", "• Mini panel artık boştayken de açık (piano ve tüm enstrümanlar)\n• Mini panelde yeni görünüm: renk çubuğu ve gradyan\n• Menü satırlarında vurgu çubuğu ve üzerine gelince parlama\n• Tüm özellikler otomatik taramadan geçirildi, ragdoll itme testi sağlamlaştırıldı\n• Yeni: MİNİ PANELİ AÇ düğmesi" },
 			{ "Update 11  ·  v2.0", "• Yeni menüler: Gitar, Flüt, Saz (bağlama), Org (üstteki 🎼 Diğer düğmesi)\n• Ritim oyunu: düşen notaları doğru tuşla yakala (piano, keman, davul)\n• Davul: piano çalarken eşlik, rastgele ritim üretici\n• Klavye göstergesi ve tempoyla atan çerçeve\n• Keman, davul ve yeni menülerde arama, favori ve son çalınanlar\n• Her parça için hız hatırlanır\n• Mozart girişleri eklendi\n• Düzeltme: istatistik ve mini panel konumu artık kalıcı" },
