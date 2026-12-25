@@ -41,7 +41,7 @@ local function connect(sig, fn)
 	return c
 end
 
-local VERSION = "v2.6"
+local VERSION = "v2.7"
 local FILE = "XHub_v1.json"
 local OLDFILE = "ScriptHub_v1.json"
 local canFS = typeof(writefile) == "function" and typeof(readfile) == "function" and typeof(isfile) == "function"
@@ -1120,6 +1120,30 @@ T("KENDİ NOTANI EKLE", "ADD YOUR OWN SHEET", "AÑADE TU PARTITURA", "ADICIONE S
 T("KAYITLI HIZLARI SIFIRLA", "RESET SAVED SPEEDS", "BORRAR VELOCIDADES", "LIMPAR VELOCIDADES", "RESET KECEPATAN")
 T("Kayıtlı hızlar sıfırlandı", "Saved speeds reset", "Velocidades borradas", "Velocidades apagadas", "Kecepatan direset")
 T("Hızı bozuk görünen parçalar için: kaydedilmiş bütün hız ve transpoze ayarlarını siler.", "For songs with a wrong speed: deletes all saved speed and transpose settings.", "Borra todas las velocidades guardadas.", "Apaga todas as velocidades salvas.", "Menghapus semua kecepatan tersimpan.")
+T("Sahne", "Stage", "Escenario", "Palco", "Panggung")
+T("Sohbet", "Chat", "Chat", "Chat", "Obrolan")
+T("Radyo", "Radio", "Radio", "Rádio", "Radio")
+T("Konser", "Concert", "Concierto", "Show", "Konser")
+T("Başarımlar", "Achievements", "Logros", "Conquistas", "Pencapaian")
+T("Favori Çubuğu", "Favorite bar", "Barra de favoritos", "Barra de favoritos", "Bilah favorit")
+T("ACİL DURDUR", "EMERGENCY STOP", "PARADA DE EMERGENCIA", "PARADA DE EMERGÊNCIA", "BERHENTI DARURAT")
+T("Sohbete yazarken duraklat", "Pause while typing", "Pausar al escribir", "Pausar ao digitar", "Jeda saat mengetik")
+T("Ekranda durdur düğmesi", "On-screen stop button", "Botón de parar en pantalla", "Botão de parar na tela", "Tombol berhenti di layar")
+T("Kaldığın yerden devam", "Resume where you left off", "Continuar donde lo dejaste", "Continuar de onde parou", "Lanjutkan dari terakhir")
+T("Sohbete 'şimdi çalıyor' yaz", "Post 'now playing' in chat", "Escribir 'sonando ahora' en el chat", "Escrever 'tocando agora' no chat", "Tulis 'sedang diputar' di chat")
+T("Şarkı isteği (!çal ...)", "Song requests (!play ...)", "Peticiones (!play ...)", "Pedidos (!play ...)", "Permintaan lagu (!play ...)")
+T("İstekleri sadece arkadaşlardan al", "Requests from friends only", "Solo peticiones de amigos", "Pedidos só de amigos", "Permintaan hanya dari teman")
+T("Ruh hali", "Mood", "Ambiente", "Clima", "Suasana")
+T("RADYOYU BAŞLAT / DURDUR", "START / STOP RADIO", "INICIAR / PARAR RADIO", "INICIAR / PARAR RÁDIO", "MULAI / HENTIKAN RADIO")
+T("Konser listesi", "Concert list", "Lista del concierto", "Lista do show", "Daftar konser")
+T("Şarkı arası bekleme (sn)", "Pause between songs (s)", "Pausa entre canciones (s)", "Pausa entre músicas (s)", "Jeda antar lagu (dtk)")
+T("KONSERİ BAŞLAT / BİTİR", "START / END CONCERT", "INICIAR / TERMINAR CONCIERTO", "INICIAR / ENCERRAR SHOW", "MULAI / AKHIRI KONSER")
+T("Sıradaki", "Next", "Siguiente", "Próxima", "Berikutnya")
+T("İnsan gibi yorum", "Human feel", "Toque humano", "Toque humano", "Nuansa manusia")
+T("Favori şarkı çubuğu", "Favorite song bar", "Barra de canciones favoritas", "Barra de músicas favoritas", "Bilah lagu favorit")
+T("Acil durdur tuşu", "Emergency stop key", "Tecla de parada", "Tecla de parada", "Tombol darurat")
+T("Seviye", "Level", "Nivel", "Nível", "Level")
+T("Radyo, konser, şarkı isteği ve başarımlar", "Radio, concert, requests and achievements", "Radio, concierto, peticiones y logros", "Rádio, show, pedidos e conquistas", "Radio, konser, permintaan, pencapaian")
 T("İnsanların en çok aradığı parçaların tam piyano hali: Für Elise, Carol of the Bells, Canon, Türk Marşı ve daha fazlası.", "The full piano versions of what people search for most: Für Elise, Carol of the Bells, Canon, Turkish March and more.")
 T("Kapalıyken piano çalmaz. ÇAL'a basmak da bunu otomatik açar.", "When off, the piano does not play. Pressing PLAY also turns it on automatically.")
 T("Seçili parçayı çalar. Duraklatılmışsa kaldığı notadan devam eder. Auto Piano kapalıysa kendisi açar.", "Plays the selected piece. If paused, resumes from where it stopped. Turns Auto Piano on if it is off.")
@@ -4385,12 +4409,27 @@ do
 	Hub.gen.fill(SONGLIB, used) -- her kategori 1000 parcaya tamamlanir
 end
 -- ad -> {cat, bpm, notes, name}; notes = false ise ezgi calinirken uretilir (seed/blocks/meter)
-local SONGIDX = {}
+local SONGIDX
 local TOTALSONGS = 0
-for _, c in ipairs(SONGLIB) do
-	for _, s in ipairs(c.songs) do
-		SONGIDX[s[1]] = { cat = c.cat, bpm = s[2], notes = s[3] or false, name = s[1], seed = s.seed, blocks = s.blocks, meter = s.meter }
-		TOTALSONGS = TOTALSONGS + 1
+do
+	local RAW = {}
+	SONGIDX = setmetatable({}, { __index = function(t, name)
+		local s = RAW[name]
+		if not s then return nil end
+		local e = { cat = s.cat, bpm = s[2], notes = false, name = s[1], seed = s.seed, blocks = s.blocks, meter = s.meter }
+		rawset(t, name, e)
+		return e
+	end })
+	for _, c in ipairs(SONGLIB) do
+		for _, s in ipairs(c.songs) do
+			if s.seed then
+				s.cat = c.cat
+				RAW[s[1]] = s
+			else
+				SONGIDX[s[1]] = { cat = c.cat, bpm = s[2], notes = s[3] or false, name = s[1] }
+			end
+			TOTALSONGS = TOTALSONGS + 1
+		end
 	end
 end
 Hub.lib = { SONGLIB = SONGLIB, IDX = SONGIDX }
@@ -4494,7 +4533,7 @@ local curCat, curFilter, curMode = nil, "", "all"
 local openDetail
 local rowD, homeRefs = nil, {}
 local HOME = "Ana Sayfa"
-local TABICON = { [HOME] = "🏠", ["Piano"] = "🎹", ["Popüler"] = "🔥", ["Şarkı Ekle"] = "➕", ["Hareket"] = "🏃", ["Animasyon"] = "💃", ["Kamera"] = "🎥", ["Karakter"] = "🧍",
+local TABICON = { [HOME] = "🏠", ["Piano"] = "🎹", ["Sahne"] = "🎤", ["Popüler"] = "🔥", ["Şarkı Ekle"] = "➕", ["Hareket"] = "🏃", ["Animasyon"] = "💃", ["Kamera"] = "🎥", ["Karakter"] = "🧍",
 	["Görsel / HUD"] = "📊", ["Nişangah"] = "🎯", ["Grafik"] = "🖥", ["Ayarlar"] = "⚙️", ["Keman"] = "🎻", ["Davul"] = "🥁", ["Gitar"] = "🎸", ["Flüt"] = "🪈", ["Saz"] = "🪕", ["Org"] = "🎛", ["Güncellemeler"] = "🆕" }
 local function hexOf(c)
 	return string.format("#%02X%02X%02X", math.floor(c.R * 255 + 0.5), math.floor(c.G * 255 + 0.5), math.floor(c.B * 255 + 0.5))
@@ -4560,12 +4599,12 @@ local function saveOrder()
 end
 
 Hub.groupIcon = { ["Durum"] = "⚡", ["Oynatma"] = "▶", ["Kuyruk"] = "≡", ["Kütüphane"] = "📚", ["Çalma Listeleri"] = "📃", ["İnsan Gibi Çalma"] = "🧑",
-	["Mini Oynatıcı"] = "▭", ["Kısayollar"] = "⌨", ["Gerekli"] = "🧩", ["İstatistik"] = "📊", ["Tuş Testi"] = "⌨", ["Tema Kodu"] = "🎨", ["Tema"] = "🎨",
+	["Mini Oynatıcı"] = "▭", ["Güvenlik"] = "🛡", ["Sohbet"] = "💬", ["Radyo"] = "📻", ["Konser"] = "🎤", ["Favori Çubuğu"] = "★", ["Tuşlar"] = "⌨", ["Kısayollar"] = "⌨", ["Gerekli"] = "🧩", ["İstatistik"] = "📊", ["Tuş Testi"] = "⌨", ["Tema Kodu"] = "🎨", ["Tema"] = "🎨",
 	["Açılış"] = "🎬", ["Genel"] = "⚙", ["Ölçek"] = "📐", ["Arka Plan"] = "🖼", ["Balon (HUB)"] = "⭕", ["Performans"] = "🚀", ["Hata Kaydı"] = "🐞",
 	["Sıfırlama"] = "♻", ["Öneri"] = "✨", ["Liste"] = "📋", ["Animasyon"] = "💫", ["Menüyü Kapat"] = "✖" }
 local function baseRow(d)
 	rowD = d
-	local row = new("Frame", { Parent = content, Size = UDim2.new(1, -2, 0, (d and d.desc and d.kind ~= "info") and 52 or 46), BorderSizePixel = 0, BackgroundTransparency = 0.22 })
+	local row = new("Frame", { Parent = content, Size = UDim2.new(1, -2, 0, (d and d.desc and d.kind ~= "info") and ((Hub.mobile and Hub.portrait) and 70 or 52) or 46), BorderSizePixel = 0, BackgroundTransparency = 0.22 })
 	bind(row, "BackgroundColor3", "bg2")
 	corner(row, 14)
 	stroke(row, 1, "line").Transparency = 0.7
@@ -4907,14 +4946,18 @@ local function rowSongs(d, row)
 		for nm, it in pairs(items) do
 			local now = (nm == nowPlaying)
 			local sel = now or nm == S.pn_song
-			it.card.BackgroundColor3 = sel and Theme.bgAcc or Theme.bg2
-			it.st.Color = now and PLAYGREEN or (sel and Theme.acc or Theme.line)
-			it.st.Transparency = sel and 0 or 0.65
-			it.num.BackgroundColor3 = now and PLAYGREEN or (sel and Theme.acc or Theme.line)
-			it.num.Text = now and "♪" or tostring(it.i)
-			it.meta.Text = songMeta(nm)
-			it.play.Text = now and "■" or "▶"
-			it.play.BackgroundColor3 = now and Color3.fromRGB(220, 50, 62) or PLAYGREEN
+			local state = (now and "n" or (sel and "s" or "-")) .. Hub.songMul(nm) .. tostring(Hub.lang) .. tostring(Theme.acc) .. tostring(Theme.bg2)
+			if it.state ~= state then
+				it.state = state
+				it.card.BackgroundColor3 = sel and Theme.bgAcc or Theme.bg2
+				it.st.Color = now and PLAYGREEN or (sel and Theme.acc or Theme.line)
+				it.st.Transparency = sel and 0 or 0.65
+				it.num.BackgroundColor3 = now and PLAYGREEN or (sel and Theme.acc or Theme.line)
+				it.num.Text = now and "♪" or tostring(it.i)
+				it.meta.Text = songMeta(nm)
+				it.play.Text = now and "■" or "▶"
+				it.play.BackgroundColor3 = now and Color3.fromRGB(220, 50, 62) or PLAYGREEN
+			end
 		end
 	end
 	local PAGE = 60
@@ -5072,7 +5115,7 @@ local function rowSongs(d, row)
 	local function keyOf()
 		local k = tostring(curCat()) .. "|" .. #S.mysongs .. "|" .. (Hub.libVer or 0) .. "|" .. tostring(Hub.lang)
 		if curCat() == FAVCAT then k = k .. "|f" .. tcount(S.favsong) end
-		if curCat() == HISTCAT then k = k .. "|h" .. #S.hist .. tostring(S.hist[1]) end
+		if curCat() == HISTCAT then k = k .. "|h" .. (#S.hist == 0 and "0" or "1") end
 		return k
 	end
 	d._ref = function()
@@ -5180,7 +5223,7 @@ local function fmtNum(n)
 end
 Hub.tabDesc = {
 	["Ana Sayfa"] = "Günün özeti, hızlı erişim ve istatistiklerin", ["Popüler"] = "En sevilen parçalar tek yerde",
-	["Piano"] = "Kütüphane, oynatma, kuyruk ve listeler", ["Şarkı Ekle"] = "Kendi şarkını yaz, içe ve dışa aktar",
+	["Piano"] = "Kütüphane, oynatma, kuyruk ve listeler", ["Sahne"] = "Radyo, konser, şarkı isteği ve başarımlar", ["Şarkı Ekle"] = "Kendi şarkını yaz, içe ve dışa aktar",
 	["Keman"] = "Keman parçaları ve ayarları", ["Davul"] = "Davul ritimleri, eşlik ve üretici", ["Gitar"] = "Gitar parçaları ve tuş düzeni",
 	["Flüt"] = "Flüt parçaları ve tuş düzeni", ["Saz"] = "Saz parçaları ve tuş düzeni", ["Org"] = "Org parçaları ve tuş düzeni",
 	["Hareket"] = "Karakterin hareket yardımcıları", ["Animasyon"] = "Dans ve duruş animasyonları", ["Kamera"] = "Görüş açısı ve kamera ayarları",
@@ -5460,6 +5503,99 @@ local function renderHome()
 end
 Hub.homeTick = homeTick
 
+-- Piano sayfasinin ustundeki oynatici: ilerleme cubuguna dokununca oraya sarar
+local IN_PLAYER = { pn_play = true, pn_pause = true, pn_restart = true, pn_stop = true, pn_prev = true, pn_next = true }
+function Hub.playerCard(order)
+	local card = new("Frame", { Name = "Player", Parent = content, LayoutOrder = order, Size = UDim2.new(1, -2, 0, 128), BorderSizePixel = 0, BackgroundTransparency = 0.1 })
+	bind(card, "BackgroundColor3", "bgAcc")
+	corner(card, 16)
+	stroke(card, 1.5, "acc").Transparency = 0.35
+	local function lbl(y, h, sz, col, font)
+		local l = new("TextLabel", { Parent = card, BackgroundTransparency = 1, Position = UDim2.fromOffset(16, y), Size = UDim2.new(1, -32, 0, h), Font = font or Enum.Font.GothamMedium,
+			TextSize = sz, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Text = "" })
+		bind(l, "TextColor3", col)
+		return l
+	end
+	local title = lbl(10, 22, 16, "text", Enum.Font.GothamBlack)
+	local sub = lbl(32, 16, 11, "sub")
+	local hit = new("TextButton", { Name = "Seek", Parent = card, Text = "", AutoButtonColor = false, BackgroundTransparency = 1, Position = UDim2.fromOffset(16, 50), Size = UDim2.new(1, -32, 0, 24) })
+	local bar = new("Frame", { Parent = hit, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0, 0.5), Size = UDim2.new(1, 0, 0, 8), BorderSizePixel = 0 })
+	bind(bar, "BackgroundColor3", "line")
+	corner(bar, 4)
+	local fill = new("Frame", { Parent = bar, Size = UDim2.fromScale(0, 1), BorderSizePixel = 0 })
+	bind(fill, "BackgroundColor3", "acc")
+	corner(fill, 4)
+	local knob = new("Frame", { Parent = fill, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(1, 0.5), Size = UDim2.fromOffset(14, 14), BorderSizePixel = 0, BackgroundColor3 = Color3.new(1, 1, 1) })
+	corner(knob, 7)
+	hit.InputBegan:Connect(function(i)
+		if not isDown(i) or not Hub.seekToSecs then return end
+		local _, total = Hub.playInfo()
+		local rel = math.clamp((i.Position.X - bar.AbsolutePosition.X) / math.max(1, bar.AbsoluteSize.X), 0, 1)
+		Hub.seekToSecs(rel * (total or 0))
+	end)
+	local row = new("Frame", { Parent = card, BackgroundTransparency = 1, Position = UDim2.fromOffset(16, 80), Size = UDim2.new(1, -32, 0, 38) })
+	new("UIListLayout", { Parent = row, FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder })
+	local playB
+	for i, b in ipairs({ { "⏮", "pn_prev" }, { "⟲", "pn_restart" }, { "▶", "play" }, { "■", "pn_stop" }, { "⏭", "pn_next" } }) do
+		local bt = new("TextButton", { Parent = row, LayoutOrder = i, Size = UDim2.new(0.2, -5, 1, 0), Font = Enum.Font.GothamBlack, TextSize = 16, Text = b[1], BorderSizePixel = 0,
+			AutoButtonColor = false, TextColor3 = Color3.new(1, 1, 1) })
+		bind(bt, "BackgroundColor3", b[2] == "play" and "acc" or "line")
+		corner(bt, 10)
+		if b[2] == "play" then playB = bt end
+		bt.Activated:Connect(function()
+			if b[2] ~= "play" then Hub.click(b[2]) elseif Hub.playerState() == "play" then Hub.click("pn_pause") else Hub.click("pn_play") end
+		end)
+	end
+	local function upd()
+		local pos, total, name = Hub.playInfo()
+		local st = Hub.playerState()
+		title.Text = (st == "play" and "♪  " or "") .. tostring(name or "-")
+		local function ft(s) s = math.floor(s or 0); return string.format("%d:%02d", s // 60, s % 60) end
+		sub.Text = L(st == "play" and "Çalıyor" or (st == "pause" and "Duraklatıldı" or "Durdu")) .. "  ·  " .. ft(pos) .. " / " .. ft(total)
+		fill.Size = UDim2.fromScale((total or 0) > 0 and math.clamp(pos / total, 0, 1) or 0, 1)
+		playB.Text = st == "play" and "⏸" or "▶"
+	end
+	upd()
+	task.spawn(function()
+		while card.Parent do
+			task.wait(0.4)
+			if card.Parent and main.Visible then pcall(upd) end
+		end
+	end)
+	return card
+end
+
+-- art arda gelen dugmeler iki sutunlu karolar olarak dizilir
+local TILE_ICON = { { "ACİL", "🛑" }, { "DURAKLAT", "⏸" }, { "DUR", "■" }, { "RADYO", "📻" }, { "KONSER", "🎤" }, { "SIFIRLA", "♻" }, { "SİL", "🗑" }, { "TEMİZLE", "🧹" }, { "KOPYALA", "📋" },
+	{ "AKTAR", "⇅" }, { "KAYDET", "💾" }, { "YÜKLE", "📂" }, { "EKLE", "➕" }, { "DENE", "🧪" }, { "RASTGELE", "🎲" }, { "ÇAL", "▶" }, { "AÇ", "◧" } }
+local function tileIcon(d)
+	local up = Hub.upper(d.name or "")
+	for _, t in ipairs(TILE_ICON) do
+		if up:find(t[1], 1, true) then return t[2] end
+	end
+	return Hub.groupIcon[d.group or ""] or "•"
+end
+function Hub.tile(grid, d, order)
+	local danger = d.id == "st_panic" or (d.name or ""):find("SIFIRLA", 1, true) or (d.name or ""):find("SİL", 1, true)
+	local t = new("TextButton", { Parent = grid, LayoutOrder = order, Text = "", AutoButtonColor = false, BorderSizePixel = 0, BackgroundTransparency = 0.18 })
+	t:SetAttribute("tile", d.id)
+	bind(t, "BackgroundColor3", "bg2")
+	corner(t, 14)
+	stroke(t, 1, danger and "acc" or "line").Transparency = danger and 0.3 or 0.6
+	local ic = new("TextLabel", { Parent = t, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 10, 0.5, 0), Size = UDim2.fromOffset(36, 36), Font = Enum.Font.GothamBold,
+		TextSize = 17, Text = tileIcon(d), BorderSizePixel = 0, TextColor3 = Color3.new(1, 1, 1) })
+	bind(ic, "BackgroundColor3", danger and "acc" or "bgAcc")
+	corner(ic, 11)
+	local nm = new("TextLabel", { Parent = t, BackgroundTransparency = 1, Position = UDim2.fromOffset(54, 4), Size = UDim2.new(1, -78, 1, -8), Font = Enum.Font.GothamBold,
+		TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, TextTruncate = Enum.TextTruncate.AtEnd, Text = L(d.name) })
+	bind(nm, "TextColor3", "text")
+	local inf = new("TextButton", { Parent = t, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -4, 0, 4), Size = UDim2.fromOffset(20, 20), ZIndex = 3, Font = Enum.Font.GothamBold,
+		TextSize = 11, Text = S.fav[d.id] and "★" or "i", BackgroundTransparency = 1, AutoButtonColor = false })
+	bind(inf, "TextColor3", "sub")
+	inf.Activated:Connect(function() if openDetail then openDetail(d) end end)
+	t.Activated:Connect(function() Hub.click(d.id) end)
+	return t
+end
 render = function()
 	popClose()
 	local sig = tostring(curCat) .. "|" .. curFilter .. "|" .. curMode
@@ -5499,8 +5635,13 @@ render = function()
 	local order = 0
 	local lastGroup = nil
 	local rows = {}
+	local plain = (not global) and (not hasOrd) and (not S.ui_sort)
+	local grid, gridN = nil, 0
+	if plain and curCat == "Piano" then Hub.playerCard(order); order = order + 1 end
 	for _, d in ipairs(list) do
-		if (not global) and (not hasOrd) and (not S.ui_sort) and d.group and d.group ~= lastGroup then
+		if not (plain and curCat == "Piano" and IN_PLAYER[d.id]) then
+		if plain and d.group and d.group ~= lastGroup then
+			grid = nil
 			lastGroup = d.group
 			local hr = new("Frame", { Parent = content, Size = UDim2.new(1, -2, 0, 24), BackgroundTransparency = 1, LayoutOrder = order })
 			local lx = 18 + utf8.len(L(d.group)) * 9
@@ -5511,11 +5652,30 @@ render = function()
 				Font = Enum.Font.GothamBlack, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, Text = Hub.upper(L(d.group)) })
 			bind(hl, "TextColor3", "acc")
 		end
-		local row = baseRow(d)
-		row.LayoutOrder = order
-		order = order + 1
-		builders[d.kind](d, row)
-		table.insert(rows, row)
+		if plain and d.kind == "button" then
+			if not grid then
+				grid = new("Frame", { Name = "Tiles", Parent = content, LayoutOrder = order, Size = UDim2.new(1, -2, 0, 52), BackgroundTransparency = 1 })
+				gridN = 0
+				local one = Hub.mobile and Hub.portrait
+				new("UIGridLayout", { Parent = grid, CellSize = UDim2.new(one and 1 or 0.5, one and 0 or -4, 0, 52), CellPadding = UDim2.fromOffset(8, 6), SortOrder = Enum.SortOrder.LayoutOrder })
+				order = order + 1
+			end
+			gridN = gridN + 1
+			Hub.tile(grid, d, gridN)
+			local lay = grid:FindFirstChildOfClass("UIGridLayout")
+			local single = gridN == 1 or (Hub.mobile and Hub.portrait)
+			lay.CellSize = UDim2.new(single and 1 or 0.5, single and 0 or -4, 0, 52)
+			local lines = (Hub.mobile and Hub.portrait) and gridN or math.ceil(gridN / 2)
+			grid.Size = UDim2.new(1, -2, 0, lines * 58 - 6)
+		else
+			grid = nil
+			local row = baseRow(d)
+			row.LayoutOrder = order
+			order = order + 1
+			builders[d.kind](d, row)
+			table.insert(rows, row)
+		end
+		end
 	end
 	local nSongs = 0
 	if curFilter ~= "" then
@@ -5713,7 +5873,7 @@ buildSidebar = function()
 	if mode ~= "Piano" and mode ~= "Keman" and mode ~= "Davul" and not Hub.extraModes[mode] then mode = "Piano"; S.ui_mode = mode end
 	local tabs = tabsFor(mode)
 	local function sectionOf(cat)
-		if cat == HOME or cat == "Popüler" or cat == "Piano" or cat == "Şarkı Ekle" then return "MÜZİK" end
+		if cat == HOME or cat == "Popüler" or cat == "Piano" or cat == "Sahne" or cat == "Şarkı Ekle" then return "MÜZİK" end
 		if cat == "Keman" or cat == "Davul" or Hub.extraModes[cat] then return "ÇALGI" end
 		if cat == "Güncellemeler" or cat == "Ayarlar" then return "SİSTEM" end
 		return "OYUN"
@@ -6437,12 +6597,21 @@ local function playEvents(ev, bpm, my, startIdx)
 	local t0, acc, lag = os.clock(), 0, 0
 	for i = startIdx, #ev do
 		if playToken ~= my then return false end
+		if S.st_typepause ~= false and typing() then
+			releaseAll()
+			local w = os.clock()
+			while typing() and playToken == my do task.wait(0.2) end
+			if playToken ~= my then return false end
+			t0 = t0 + (os.clock() - w)
+		end
 		local spb = 60 / (bpm * speedMul())
 		curSpb = spb
 		curIdx = i
 		curEvT0 = os.clock()
 		local e = ev[i]
 		local dur = e.beats * spb
+		local human = math.clamp((tonumber(S.st_human) or 0) / 100, 0, 1)
+		if human > 0 and (e.beats >= 2 or (ev[i + 1] and ev[i + 1].rest)) then dur = dur * (1 + 0.14 * human) end
 		if not e.rest then
 			local keys = evKeys(e, S.pn_transpose or 0)
 			if #keys == 0 then keys = nil end
@@ -6458,13 +6627,14 @@ local function playEvents(ev, bpm, my, startIdx)
 					else keys = nil end                                              -- atlanan nota
 				end
 			end
+			if human > 0 then delay = delay + math.random() * 0.035 * human end
 			if delay > 0 then
 				task.wait(delay)
 				if playToken ~= my then return false end
 			end
 			if keys and pressKeys(keys) then
 				if Hub.onNote then pcall(Hub.onNote, keys, dur) end
-				task.wait(math.min((S.pn_hold or 70) / 1000, dur * 0.9))
+				task.wait(math.min((S.pn_hold or 70) / 1000 * (1 + (math.random() - 0.5) * 0.8 * human), dur * 0.9))
 				releaseKeys(keys)
 			end
 		end
@@ -6517,12 +6687,19 @@ local function runPlayback(my, startName, startIdx)
 		refreshBrowser()
 		refreshFeat("pn_queue")
 		Hub.notify("Çalıyor: %s", label)
+		if idx <= 1 and Hub.onSongStart then pcall(Hub.onSongStart, label) end
 		local ok = playEvents(ev, bpm, my, idx)
 		if not ok then return end
 		idx = 1
-		local mode = S.pn_mode
-		if mode == "Tek" then break end
-		if mode == "Tekrar" then
+		local over
+		if Hub.nextSong then over = Hub.nextSong(name) end
+		if playToken ~= my then return end
+		if over == false then S.last = nil; break end
+		local mode = over and "__over" or S.pn_mode
+		if mode == "Tek" then S.last = nil; break end
+		if mode == "__over" then
+			name = over
+		elseif mode == "Tekrar" then
 			round = round + 1
 			local lim = repLimit()
 			if lim and round >= lim then break end
@@ -6650,6 +6827,20 @@ function PT.seekToSecs(t)
 end
 function PT.seekRel(delta) PT.seekToSecs(PT.posSecs() + delta) end
 Hub.playInfo = function() return PT.posSecs(), PT.totalSecs(), PT.activeName() end
+Hub.seekToSecs = PT.seekToSecs
+Hub.playerState = function() return pState end
+Hub.nowName = function() return pState == "play" and curName or nil end
+Hub.position = function()
+	if pState == "play" then return curName, curIdx end
+	if pState == "pause" and resumeInfo then return resumeInfo.name, resumeInfo.idx end
+	return nil
+end
+Hub.setResume = function(name, idx)
+	if pState ~= "stop" or not SONGIDX[name] then return end
+	Hub.set("pn_song", name, true)
+	pState = "pause"
+	resumeInfo = { name = name, idx = idx }
+end
 
 songPlay = function(name)
 	if not SONGIDX[name] then return end
@@ -7072,7 +7263,7 @@ Hub.add { id = "pn_play", cat = "Piano", group = "Oynatma", name = "ÇAL / DEVAM
 	desc = "Seçili parçayı çalar. Duraklatılmışsa kaldığı notadan devam eder. Auto Piano kapalıysa kendisi açar.", new = V3 }
 Hub.add { id = "pn_pause", cat = "Piano", group = "Oynatma", name = "DURAKLAT", kind = "button", onClick = pauseSong, new = V3 }
 Hub.add { id = "pn_restart", cat = "Piano", group = "Oynatma", name = "BAŞTAN BAŞLAT", kind = "button", onClick = restartSong, new = V3 }
-Hub.add { id = "pn_stop", cat = "Piano", group = "Oynatma", name = "DUR", kind = "button", onClick = stopSong }
+Hub.add { id = "pn_stop", cat = "Piano", group = "Oynatma", name = "DUR", kind = "button", onClick = function() if Hub.stageOff then Hub.stageOff() end; stopSong(); S.last = nil; Hub.save() end }
 Hub.add { id = "pn_prev", cat = "Piano", group = "Oynatma", name = "ÖNCEKİ PARÇA (geçmiş)", kind = "button", onClick = playPrev, new = V3 }
 Hub.add { id = "pn_next", cat = "Piano", group = "Oynatma", name = "SONRAKİ PARÇA", kind = "button", onClick = playNext }
 Hub.add { id = "pn_random", cat = "Piano", group = "Oynatma", name = "RASTGELE PARÇA", kind = "button", onClick = function() songPick(randomSong(S.pn_song)) end }
@@ -7419,7 +7610,7 @@ Hub.addons = function()
 	function Hub.cdSecs() return tonumber(tostring(S.pn_countdown or "Kapalı"):match("%d+")) or 0 end
 
 	-- ===== 9) EK TUS: DURDUR =====
-	Hub.add { id = "pn_stop_key", cat = "Piano", group = "Tuşlar", name = "Durdur tuşu", kind = "key", default = "End", onPress = stopSong, new = V11 }
+	Hub.add { id = "pn_stop_key", cat = "Piano", group = "Tuşlar", name = "Acil durdur tuşu", kind = "key", default = "End", onPress = function() if Hub.panic then Hub.panic() else stopSong() end end, new = V11 }
 
 	-- ===== 5) NOTA GORSELLESTIRICI =====
 	local viz = new("Frame", { Name = "Viz", Parent = gui, ZIndex = 12, Visible = false, AnchorPoint = Vector2.new(0.5, 1),
@@ -7824,8 +8015,15 @@ Hub.addons3 = function()
 						o.total = total * spb
 						o.t0 = os.clock()
 						local T0 = o.t0
+						local shift = 0
 						local function waitUntil(t)
-							while os.clock() < t do
+							if S.st_typepause ~= false and typing() then
+								relAll()
+								local w = os.clock()
+								while typing() and o.token == my do task.wait(0.2) end
+								shift = shift + (os.clock() - w)
+							end
+							while os.clock() < t + shift do
 								if o.token ~= my then return false end
 								task.wait()
 							end
@@ -9093,6 +9291,339 @@ Hub.addons7 = function()
 end
 Hub.addons7()
 
+-- ================= v2.7: Sahne sekmesi ve calma eklentileri =================
+Hub.addons8 = function()
+	local Players = game:GetService("Players")
+	local me = Players.LocalPlayer
+	local CAT, V = "Sahne", "v2.7"
+	local radioOn, concert, requests = false, nil, {}
+	local function alive() return gui.Parent ~= nil end
+	local function state() return Hub.playerState() end
+
+	-- ---- ACIL DURDUR
+	function Hub.stageOff() radioOn = false; concert = nil; requests = {} end
+	function Hub.panic()
+		Hub.stageOff()
+		if Hub.instStopAll then Hub.instStopAll() end
+		Hub.click("pn_stop")
+		S.last = nil
+		Hub.save()
+	end
+	Hub.add { id = "st_panic", cat = CAT, group = "Güvenlik", name = "ACİL DURDUR", kind = "button", new = V, onClick = function() Hub.panic(); Hub.notify("Her şey durduruldu") end,
+		desc = "Piano, keman ve davul çalmayı keser, basılı kalan tuşları bırakır, radyo ve konseri kapatır. Klavye tuşu: Piano > Tuşlar." }
+	Hub.add { id = "st_typepause", cat = CAT, group = "Güvenlik", name = "Sohbete yazarken duraklat", kind = "toggle", default = true, new = V,
+		desc = "Sohbet veya arama kutusuna yazarken şarkı bekler, kutudan çıkınca kaldığı yerden sürer." }
+	Hub.add { id = "st_panicbtn", cat = CAT, group = "Güvenlik", name = "Ekranda durdur düğmesi", kind = "toggle", default = Hub.mobile and true or false, new = V,
+		desc = "Bir şey çalarken ekranın sağında kırmızı bir durdur düğmesi görünür." }
+	Hub.add { id = "st_resume", cat = CAT, group = "Güvenlik", name = "Kaldığın yerden devam", kind = "toggle", default = true, new = V,
+		desc = "Oyundan çıkıp scripti yeniden açınca son şarkı duraklatılmış olarak gelir; ÇAL'a basman yeter." }
+
+	-- ---- SOHBET
+	local lastSay = 0
+	local function say(msg)
+		if os.clock() - lastSay < 12 then return false end
+		lastSay = os.clock()
+		return (pcall(function()
+			local tcs = game:GetService("TextChatService")
+			local ch = tcs:FindFirstChild("TextChannels")
+			local gen = ch and ch:FindFirstChild("RBXGeneral")
+			if gen then
+				gen:SendAsync(msg)
+			else
+				local ev = game:GetService("ReplicatedStorage"):FindFirstChild("DefaultChatSystemChatEvents")
+				ev.SayMessageRequest:FireServer(msg, "All")
+			end
+		end))
+	end
+	Hub.add { id = "st_announce", cat = CAT, group = "Sohbet", name = "Sohbete 'şimdi çalıyor' yaz", kind = "toggle", default = false, new = V,
+		desc = "Yeni şarkı başlayınca adını sohbete yazar. Spam olmasın diye en az 12 saniye arayla." }
+	Hub.add { id = "st_requests", cat = CAT, group = "Sohbet", name = "Şarkı isteği (!çal ...)", kind = "toggle", default = false, new = V,
+		desc = "Sohbete !çal Für Elise yazılınca şarkı sıraya girer. Kişi başı 15 saniyede bir." }
+	Hub.add { id = "st_friends", cat = CAT, group = "Sohbet", name = "İstekleri sadece arkadaşlardan al", kind = "toggle", default = true, new = V,
+		desc = "Kapalıysa sunucudaki herkes şarkı isteyebilir." }
+
+	-- ad arama: once tam ad, sonra elle yazilmis parcalarda icerik aramasi
+	function Hub.findSong(q)
+		q = tostring(q):match("^%s*(.-)%s*$")
+		if q == "" then return nil end
+		if SONGIDX[q] then return q end
+		local f, best = Hub.fold(q), nil
+		for _, c in ipairs(SONGLIB) do
+			for _, s in ipairs(c.songs) do
+				if not s.seed then
+					local n = Hub.fold(s[1])
+					if n == f then return s[1] end
+					if not best and #f >= 3 and n:find(f, 1, true) then best = s[1] end
+				end
+			end
+		end
+		return best
+	end
+
+	local lastReq, seen = {}, {}
+	local PREFIX = { "!çal ", "!Çal ", "!ÇAL ", "!cal ", "!Cal ", "!play " }
+	function Hub.chatRequest(userId, text)
+		if not S.st_requests or type(text) ~= "string" then return end
+		local q
+		for _, p in ipairs(PREFIX) do
+			if text:sub(1, #p) == p then q = text:sub(#p + 1) break end
+		end
+		if not q or #q > 60 then return end
+		local key = tostring(userId) .. text
+		if seen[key] and os.clock() - seen[key] < 3 then return end
+		seen[key] = os.clock()
+		local mine = me and userId == me.UserId
+		if not mine then
+			if S.st_friends ~= false then
+				local ok, fr = pcall(function() return me:IsFriendsWith(userId) end)
+				if not ok or not fr then return end
+			end
+			if lastReq[userId] and os.clock() - lastReq[userId] < 15 then return end
+			lastReq[userId] = os.clock()
+		end
+		local nm = Hub.findSong(q)
+		if not nm then Hub.notify("İstek bulunamadı: %s", q); return end
+		if #requests >= 10 then return end
+		if state() == "play" then
+			table.insert(requests, nm)
+			Hub.notify("İstek sıraya alındı: %s", nm)
+		else
+			songPlay(nm)
+		end
+	end
+	local function hookPlayer(p)
+		pcall(function() connect(p.Chatted, function(msg) task.spawn(Hub.chatRequest, p.UserId, msg) end) end)
+	end
+	pcall(function()
+		for _, p in ipairs(Players:GetPlayers()) do hookPlayer(p) end
+		connect(Players.PlayerAdded, hookPlayer)
+	end)
+	pcall(function()
+		local tcs = game:GetService("TextChatService")
+		connect(tcs.MessageReceived, function(m)
+			local src = m and m.TextSource
+			if src then task.spawn(Hub.chatRequest, src.UserId, m.Text) end
+		end)
+	end)
+
+	-- ---- RADYO
+	local function has(str, words)
+		for _, w in ipairs(words) do
+			if str:find(w, 1, true) then return true end
+		end
+		return false
+	end
+	local MOODS = {
+		["Sakin"] = function(n, bpm, cat) return bpm <= 85 or (bpm <= 100 and has(cat, { "Uyku", "Sakin", "Ambient", "Ninni" })) end,
+		["Hızlı"] = function(n, bpm) return bpm >= 135 end,
+		["Korku"] = function(n, bpm, cat) return has(n .. " " .. cat, { "Korku", "Cadı", "Gizem", "Karanlık", "Gece", "Hayalet", "Gölge", "Cadılar" }) end,
+		["Romantik"] = function(n, bpm, cat) return has(n .. " " .. cat, { "Romantik", "Aşk", "Gül", "Sevda", "Kalp", "Love" }) end,
+	}
+	function Hub.radioPick()
+		local fit = MOODS[S.st_mood or "Sakin"] or MOODS["Sakin"]
+		for _ = 1, 1500 do
+			local c = SONGLIB[math.random(#SONGLIB)]
+			if #c.songs > 0 then
+				local s = c.songs[math.random(#c.songs)]
+				if fit(s[1], tonumber(s[2]) or 100, c.cat) then return s[1] end
+			end
+		end
+		return nil
+	end
+	Hub.add { id = "st_mood", cat = CAT, group = "Radyo", name = "Ruh hali", kind = "dropdown", default = "Sakin", options = { "Sakin", "Hızlı", "Korku", "Romantik" }, new = V,
+		desc = "Radyonun hangi tarzdan şarkı seçeceği." }
+	Hub.add { id = "st_radio", cat = CAT, group = "Radyo", name = "RADYOYU BAŞLAT / DURDUR", kind = "button", new = V, onClick = function()
+		if radioOn then radioOn = false; Hub.click("pn_stop"); Hub.notify("Radyo kapandı"); return end
+		local nm = Hub.radioPick()
+		if not nm then Hub.notify("Bu tarzda şarkı bulunamadı"); return end
+		concert = nil
+		radioOn = true
+		songPlay(nm)
+		Hub.notify("Radyo açık: %s", S.st_mood)
+	end, desc = "Seçtiğin ruh haline uygun şarkıları sen durdurana kadar arka arkaya çalar." }
+
+	-- ---- KONSER
+	local banner = new("TextLabel", { Parent = gui, ZIndex = 40, Visible = false, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 96), Size = UDim2.fromOffset(360, 44),
+		Font = Enum.Font.GothamBold, TextSize = 14, BorderSizePixel = 0, BackgroundTransparency = 0.12, TextTruncate = Enum.TextTruncate.AtEnd, Text = "" })
+	bind(banner, "BackgroundColor3", "bg")
+	bind(banner, "TextColor3", "text")
+	corner(banner, 14)
+	stroke(banner, 1.5, "acc")
+	Hub.add { id = "st_clist", cat = CAT, group = "Konser", name = "Konser listesi", kind = "dropdown", default = "Kuyruk", options = { "Kuyruk", "Favoriler", "Popüler" }, new = V,
+		desc = "Konserde hangi listenin sırayla çalınacağı. Çalma listeni kuyruğa yükleyip Kuyruk'u seçebilirsin." }
+	Hub.add { id = "st_gap", cat = CAT, group = "Konser", name = "Şarkı arası bekleme (sn)", kind = "slider", default = 4, min = 1, max = 15, step = 1, new = V }
+	local function concertSongs()
+		local out = {}
+		if S.st_clist == "Favoriler" then
+			for nm in pairs(S.favsong) do if SONGIDX[nm] then out[#out + 1] = nm end end
+			table.sort(out)
+		elseif S.st_clist == "Popüler" then
+			for _, nm in ipairs(Hub.popList()) do if SONGIDX[nm] then out[#out + 1] = nm end end
+		else
+			for _, nm in ipairs(S.queue) do if SONGIDX[nm] then out[#out + 1] = nm end end
+		end
+		return out
+	end
+	Hub.add { id = "st_concert", cat = CAT, group = "Konser", name = "KONSERİ BAŞLAT / BİTİR", kind = "button", new = V, onClick = function()
+		if concert then concert = nil; banner.Visible = false; Hub.click("pn_stop"); Hub.notify("Konser bitti"); return end
+		local list = concertSongs()
+		if #list == 0 then Hub.notify("Konser listesi boş (şarkıların yanındaki + ile kuyruğa ekle)"); return end
+		radioOn = false
+		concert = { list = list, i = 1 }
+		songPlay(list[1])
+		Hub.notify("Konser başladı: %d şarkı", #list)
+	end, desc = "Listeyi sırayla çalar; aralarda bekler ve sıradaki parçayı ekranda gösterir." }
+
+	-- parca bitince siradaki: konser > istek > radyo (nil = normal calma modu, false = bitir)
+	function Hub.nextSong(finished)
+		if concert then
+			concert.i = concert.i + 1
+			local nx = concert.list[concert.i]
+			if not nx then concert = nil; Hub.notify("Konser bitti"); return false end
+			local c = concert
+			for left = math.floor(tonumber(S.st_gap) or 4), 1, -1 do
+				banner.Text = L("Sıradaki") .. " (" .. c.i .. "/" .. #c.list .. "): " .. nx .. "  · " .. left
+				banner.Visible = true
+				task.wait(1)
+				if concert ~= c or state() ~= "play" then break end
+			end
+			banner.Visible = false
+			return nx
+		end
+		if #requests > 0 then return table.remove(requests, 1) end
+		if radioOn then return Hub.radioPick() end
+		return nil
+	end
+
+	-- ---- BASARIMLAR
+	S.ach = type(saved.ach) == "table" and saved.ach or {}
+	local function totals()
+		local st = type(S.stats) == "table" and S.stats or {}
+		local plays, uniq = 0, 0
+		for _, n in pairs(st.plays or {}) do plays = plays + (tonumber(n) or 0); uniq = uniq + 1 end
+		local fav = 0
+		for _ in pairs(S.favsong) do fav = fav + 1 end
+		return { plays = plays, uniq = uniq, min = math.floor((tonumber(st.sec) or 0) / 60), fav = fav }
+	end
+	local ACH = {
+		{ "a1", "İlk Nota", "1 şarkı çal", "plays", 1 }, { "a2", "Isınma", "10 şarkı çal", "plays", 10 }, { "a3", "Sahne Tozu", "50 şarkı çal", "plays", 50 },
+		{ "a4", "Yüzler Kulübü", "100 şarkı çal", "plays", 100 }, { "a5", "Efsane", "500 şarkı çal", "plays", 500 },
+		{ "b1", "Kaşif", "25 farklı şarkı", "uniq", 25 }, { "c1", "Yarım Saat", "30 dakika çal", "min", 30 }, { "c2", "Maraton", "1 saat çal", "min", 60 },
+		{ "c3", "Konservatuvar", "5 saat çal", "min", 300 }, { "d1", "Koleksiyoncu", "10 favori", "fav", 10 },
+	}
+	local function achText()
+		local t, done = totals(), 0
+		local lines = {}
+		for _, a in ipairs(ACH) do
+			local ok = t[a[4]] >= a[5]
+			if ok then done = done + 1 end
+			lines[#lines + 1] = (ok and "✅ " or "🔒 ") .. L(a[2]) .. "  —  " .. L(a[3]) .. (ok and "" or ("  (" .. math.min(t[a[4]], a[5]) .. "/" .. a[5] .. ")"))
+		end
+		local level = 1 + math.floor(math.sqrt((t.plays + t.min) / 5))
+		return "🏆 " .. L("Seviye") .. " " .. level .. "   ·   " .. done .. "/" .. #ACH .. "\n" .. table.concat(lines, "\n")
+	end
+	Hub.achText = achText
+	Hub.add { id = "st_ach", cat = CAT, group = "Başarımlar", name = "Başarımlar", kind = "info", textFn = achText, new = V }
+	function Hub.achCheck()
+		local t = totals()
+		for _, a in ipairs(ACH) do
+			if not S.ach[a[1]] and t[a[4]] >= a[5] then
+				S.ach[a[1]] = true
+				Hub.save()
+				Hub.notify("Başarım açıldı: %s", L(a[2]))
+				return
+			end
+		end
+	end
+
+	-- ---- INSAN GIBI CALMA
+	Hub.add { id = "st_human", cat = "Piano", group = "İnsan Gibi Çalma", name = "İnsan gibi yorum", kind = "slider", default = 0, min = 0, max = 100, step = 5, new = V,
+		desc = "Küçük zamanlama farkları, değişen basış süresi ve cümle sonlarında yavaşlama. 0 = makine gibi." }
+
+	-- ---- FAVORI CUBUGU
+	local fbar = new("Frame", { Name = "FavBar", Parent = gui, ZIndex = 11, Visible = false, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 8, 0.66, 0),
+		Size = UDim2.fromOffset(150, 40), BackgroundTransparency = 1, BorderSizePixel = 0 })
+	new("UIListLayout", { Parent = fbar, Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder })
+	local favSig = nil
+	function Hub.favBar()
+		if not S.st_favbar then fbar.Visible = false; favSig = nil; return end
+		local names = {}
+		for nm in pairs(S.favsong) do if SONGIDX[nm] then names[#names + 1] = nm end end
+		table.sort(names)
+		while #names > 5 do table.remove(names) end
+		local sig = table.concat(names, "|") .. tostring(Hub.nowName())
+		fbar.Visible = true
+		if sig == favSig then return end
+		favSig = sig
+		for _, c in ipairs(fbar:GetChildren()) do if c:IsA("TextButton") then c:Destroy() end end
+		local function mkb(i, txt, on, fn)
+			local b = new("TextButton", { Parent = fbar, ZIndex = 11, LayoutOrder = i, Size = UDim2.fromOffset(150, 30), Font = Enum.Font.GothamBold, TextSize = 11,
+				BorderSizePixel = 0, AutoButtonColor = false, TextColor3 = Color3.new(1, 1, 1), TextTruncate = Enum.TextTruncate.AtEnd, Text = txt,
+				BackgroundColor3 = on and Theme.acc or Theme.bg2, BackgroundTransparency = 0.1 })
+			corner(b, 10)
+			b.Activated:Connect(fn)
+		end
+		if #names == 0 then mkb(1, "★ " .. L("Önce favori ekle"), false, function() end) end
+		for i, nm in ipairs(names) do
+			local on = Hub.nowName() == nm
+			mkb(i, (on and "■ " or "▶ ") .. nm, on, function()
+				if Hub.nowName() == nm then Hub.click("pn_stop") else songPlay(nm) end
+			end)
+		end
+		fbar.Size = UDim2.fromOffset(150, math.max(1, #names) * 34)
+	end
+	Hub.add { id = "st_favbar", cat = CAT, group = "Favori Çubuğu", name = "Favori şarkı çubuğu", kind = "toggle", default = false, new = V, onChange = function() Hub.favBar() end,
+		desc = "İlk 5 favorin ekranın solunda küçük düğmeler olarak durur; dokun çalsın, tekrar dokun dursun." }
+
+	-- ---- durdur dugmesi, kayit, basarim dongusu
+	local stopB = new("TextButton", { Name = "Panic", Parent = gui, ZIndex = 16, Visible = false, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -10, 0.42, 0),
+		Size = UDim2.fromOffset(46, 46), Font = Enum.Font.GothamBlack, TextSize = 20, Text = "■", BorderSizePixel = 0, AutoButtonColor = false,
+		TextColor3 = Color3.new(1, 1, 1), BackgroundColor3 = Color3.fromRGB(220, 50, 62) })
+	corner(stopB, 23)
+	stopB.Activated:Connect(function() Hub.panic() end)
+	local function instPlaying()
+		for _, o in pairs(Hub.inst or {}) do
+			if type(o) == "table" and o.state == "play" then return true end
+		end
+		return false
+	end
+	function Hub.onSongStart(name)
+		if S.st_announce and not S.pn_usecustom then task.spawn(say, "🎹 Şimdi çalıyor: " .. name) end
+	end
+	local lastSaved = ""
+	task.spawn(function()
+		local tick = 0
+		while alive() do
+			task.wait(1)
+			tick = tick + 1
+			local st = state()
+			stopB.Visible = S.st_panicbtn == true and (st == "play" or instPlaying())
+			Hub.favBar()
+			if st ~= "stop" and not S.pn_usecustom then
+				local nm, idx = Hub.position()
+				local key = tostring(nm) .. ":" .. tostring(idx)
+				if nm and key ~= lastSaved and tick % 3 == 0 then
+					lastSaved = key
+					S.last = { name = nm, idx = idx }
+					Hub.save()
+				end
+			end
+			if tick % 5 == 0 then Hub.achCheck() end
+		end
+	end)
+	local last = type(saved.last) == "table" and saved.last or nil
+	S.last = last
+	if last and S.st_resume ~= false and type(last.name) == "string" and SONGIDX[last.name] then
+		Hub.setResume(last.name, tonumber(last.idx) or 1)
+	end
+
+	-- Sahne sekmesi Piano'nun hemen altinda
+	local at = table.find(Hub.CatList, CAT)
+	if at then table.remove(Hub.CatList, at) end
+	table.insert(Hub.CatList, (table.find(Hub.CatList, "Piano") or #Hub.CatList) + 1, CAT)
+end
+Hub.addons8()
+
 end
 local orig, rig, mvApply, applyWalk = {}, {}, nil, nil
 do
@@ -9474,7 +10005,7 @@ local function diffText()
 	return table.concat(out, "\n")
 end
 Hub.aboutFn = function() return "X HUB " .. VERSION .. "  -  By ripdeath + XTurkX\n\n"
-	.. L("v2.6: BPM hatası düzeltildi, Öne Çıkanlar eklendi.") .. "\n" .. L("v2.5: yeni açılış, yeni satır ve şarkı listesi tasarımı; küçük panel varsayılan olarak kapalı.") .. "\n" .. L("v2.4: menü baştan tasarlandı, yeni ana sayfa ve şarkı bilgi kartı.") .. "\n" .. L("v2.3: piano 211.110 şarkı, keman ve davul 180.000, gitar/flüt/saz/org 160.000.") .. "\n" .. L("v2.2: piano 111.105 şarkı, keman ve davul 80.000, gitar/flüt/saz/org 60.000.") .. "\n" .. L("v2.0: Gitar, Flüt, Saz, Org menüleri, ritim oyunu, davul eşliği, klavye göstergesi, arama ve favoriler.") .. "\n" .. L("v1.9: filtreler, günün şarkısı, A-B tekrar, kayıt modu, Virtual Piano aktarma, kısayollar, istatistik.") .. "\n" .. L("v1.8: alt çubuk kalktı, otomatik açılan mini panel (BPM ayarı, geç, durdur, kapat), tempo düzeltmesi, hata düzeltmeleri.") .. "\n"
+	.. L("v2.7: Sahne sekmesi ve daha akıcı menü.") .. "\n" .. L("v2.6: BPM hatası düzeltildi, Öne Çıkanlar eklendi.") .. "\n" .. L("v2.5: yeni açılış, yeni satır ve şarkı listesi tasarımı; küçük panel varsayılan olarak kapalı.") .. "\n" .. L("v2.4: menü baştan tasarlandı, yeni ana sayfa ve şarkı bilgi kartı.") .. "\n" .. L("v2.3: piano 211.110 şarkı, keman ve davul 180.000, gitar/flüt/saz/org 160.000.") .. "\n" .. L("v2.2: piano 111.105 şarkı, keman ve davul 80.000, gitar/flüt/saz/org 60.000.") .. "\n" .. L("v2.0: Gitar, Flüt, Saz, Org menüleri, ritim oyunu, davul eşliği, klavye göstergesi, arama ve favoriler.") .. "\n" .. L("v1.9: filtreler, günün şarkısı, A-B tekrar, kayıt modu, Virtual Piano aktarma, kısayollar, istatistik.") .. "\n" .. L("v1.8: alt çubuk kalktı, otomatik açılan mini panel (BPM ayarı, geç, durdur, kapat), tempo düzeltmesi, hata düzeltmeleri.") .. "\n"
 	.. L("v1.7: piano 61.095 şarkı, keman 30.000 şarkı, davul 30.000 ritim.") .. "\n"
 	.. L("v1.6: keman 10.000 şarkı, davul 10.000 ritim, piano +10.005 şarkı (toplam 41.085), sayfalı listeler.") .. "\n"
 	.. L("v1.5: yeni yan menü + Kozmik tema, Piano/Keman/Davul geçişi, 100 keman şarkısı, 100 davul ritmi, kaydırma düzeltmeleri, 15 kategori, Güncellemeler sekmesi.") .. "\n"
@@ -10157,6 +10688,7 @@ do
 
 		-- ===== GUNCELLEMELER SEKMESI (en yeni en ustte)
 		local UP = {
+			{ "Update 18  ·  v2.7", "• Yeni Sahne sekmesi: şarkı radyosu, konser modu, sohbetten şarkı isteği, sohbete şimdi çalıyor, başarımlar\n• Acil durdur, yazarken duraklat, kaldığın yerden devam, favori çubuğu\n• Piano sayfasında oynatıcı kartı: çubuğa dokunup ileri geri sar\n• Düğmeler ızgara karolar oldu; insan gibi yorum ayarı\n• Şarkı geçişinde takılma azaltıldı, bellek kullanımı düştü" },
 			{ "Update 17  ·  v2.6", "• Hız/BPM hatası düzeltildi: bir parçanın hızı artık sonraki parçaya taşınmıyor\n• Listede her parça kendi BPM ve süresini gösteriyor\n• Kayıtlı hızları sıfırlama düğmesi\n• Ana sayfada Öne Çıkanlar; eklediğin ve çok dinlediğin şarkılar Popüler'in başında\n• Çok kısa popüler temalar yaklaşık 1 dakikaya tekrarlanıyor" },
 			{ "Update 16  ·  v2.5", "• Yeni açılış: dönen plak, harf harf X HUB, parça sayacı ve ses dalgası\n• Ayarlar, düğmeler ve şarkı listeleri yeniden tasarlandı\n• Şarkı satırında tek çal/durdur düğmesi\n• Küçük panel artık kendiliğinden çıkmıyor; istersen Piano > Mini Oynatıcı bölümünden aç" },
 			{ "Update 15  ·  v2.4", "• Menü baştan tasarlandı: yeni üst çubuk, bölümlü yan menü, sayfa başlıkları\n• Yeni ana sayfa: toplam parça sayısı, 7 çalgı kutusu, şimdi çalıyor, günün şarkısı, kategoriler, istatistikler\n• Şarkı bilgi kartı (i düğmesi): süre, BPM, nota sayısı, ilk notalar\n• Her ayar ve düğmeye kısa açıklama\n• Mini panel artık menünün üstünü kapatmıyor" },
