@@ -41,7 +41,7 @@ local function connect(sig, fn)
 	return c
 end
 
-local VERSION = "v2.5"
+local VERSION = "v2.6"
 local FILE = "XHub_v1.json"
 local OLDFILE = "ScriptHub_v1.json"
 local canFS = typeof(writefile) == "function" and typeof(readfile) == "function" and typeof(isfile) == "function"
@@ -1114,6 +1114,12 @@ T("Favorilerden çıkarıldı", "Removed from favorites", "Quitada de favoritas"
 T("v2.5: yeni açılış, yeni satır ve şarkı listesi tasarımı; küçük panel varsayılan olarak kapalı.", "v2.5: new intro, new rows and song lists; the small panel is off by default.", "v2.5: nueva intro y listas; el panel pequeño está apagado.", "v2.5: nova abertura e listas; o painel pequeno fica desligado.", "v2.5: intro dan daftar baru; panel kecil mati secara default.")
 T("★ FAVORİ", "★ FAVORITE", "★ FAVORITA", "★ FAVORITA", "★ FAVORIT")
 T("Küçük panel (şarkı açılınca gelsin)", "Small panel (show when a song starts)", "Panel pequeño (al iniciar canción)", "Painel pequeno (ao iniciar música)", "Panel kecil (saat lagu mulai)")
+T("v2.6: BPM hatası düzeltildi, Öne Çıkanlar eklendi.", "v2.6: BPM bug fixed, Featured section added.", "v2.6: error de BPM corregido, sección Destacados.", "v2.6: erro de BPM corrigido, seção Destaques.", "v2.6: bug BPM diperbaiki, bagian Unggulan.")
+T("ÖNE ÇIKANLAR", "FEATURED", "DESTACADOS", "DESTAQUES", "UNGGULAN")
+T("KENDİ NOTANI EKLE", "ADD YOUR OWN SHEET", "AÑADE TU PARTITURA", "ADICIONE SUA PARTITURA", "TAMBAH NOTASIMU")
+T("KAYITLI HIZLARI SIFIRLA", "RESET SAVED SPEEDS", "BORRAR VELOCIDADES", "LIMPAR VELOCIDADES", "RESET KECEPATAN")
+T("Kayıtlı hızlar sıfırlandı", "Saved speeds reset", "Velocidades borradas", "Velocidades apagadas", "Kecepatan direset")
+T("Hızı bozuk görünen parçalar için: kaydedilmiş bütün hız ve transpoze ayarlarını siler.", "For songs with a wrong speed: deletes all saved speed and transpose settings.", "Borra todas las velocidades guardadas.", "Apaga todas as velocidades salvas.", "Menghapus semua kecepatan tersimpan.")
 T("İnsanların en çok aradığı parçaların tam piyano hali: Für Elise, Carol of the Bells, Canon, Türk Marşı ve daha fazlası.", "The full piano versions of what people search for most: Für Elise, Carol of the Bells, Canon, Turkish March and more.")
 T("Kapalıyken piano çalmaz. ÇAL'a basmak da bunu otomatik açar.", "When off, the piano does not play. Pressing PLAY also turns it on automatically.")
 T("Seçili parçayı çalar. Duraklatılmışsa kaldığı notadan devam eder. Auto Piano kapalıysa kendisi açar.", "Plays the selected piece. If paused, resumes from where it stopped. Turns Auto Piano on if it is off.")
@@ -4388,6 +4394,19 @@ for _, c in ipairs(SONGLIB) do
 	end
 end
 Hub.lib = { SONGLIB = SONGLIB, IDX = SONGIDX }
+for _, nm in ipairs(Hub.popular) do
+	local sg = SONGIDX[nm]
+	if sg and sg.notes then
+		local beats = 0
+		for tok in sg.notes:gmatch("%S+") do beats = beats + (tonumber(tok:match(":([%d%.]+)$")) or 1) end
+		local secs = beats * 60 / math.max(1, sg.bpm)
+		if secs > 0 and secs < 55 then
+			local parts = {}
+			for i = 1, math.ceil(60 / secs) do parts[i] = sg.notes end
+			sg.notes = table.concat(parts, " ")
+		end
+	end
+end
 Hub.noteText = function(sg)
 	if sg.notes then return sg.notes end
 	return Hub.gen.notes(sg)
@@ -4415,6 +4434,27 @@ local function isRealCat(c)
 	for _, x in ipairs(SONGLIB) do if x.cat == c then return true end end
 	return false
 end
+function Hub.songMul(nm)
+	if S.pn_songmem == false then return tonumber((tostring(S.pn_speed or "1x"):gsub("x", ""))) or 1 end
+	local ss = type(S.songset) == "table" and S.songset[nm]
+	return ss and tonumber((tostring(ss.sp or "1x"):gsub("x", ""))) or 1
+end
+-- Populer / one cikanlar: kendi ekledigin parcalar, en cok dinlediklerin, sonra bilinen eserler
+function Hub.popList()
+	local out, seen = {}, {}
+	local function add(nm) if nm and SONGIDX[nm] and not seen[nm] then seen[nm] = true; out[#out + 1] = nm end end
+	local mine = {}
+	for _, c in ipairs(SONGLIB) do
+		if c.cat == MYCAT then for _, sg in ipairs(c.songs) do mine[#mine + 1] = sg[1] end end
+	end
+	for i = #mine, 1, -1 do add(mine[i]) end
+	local top = {}
+	for nm, n in pairs((S.stats and S.stats.plays) or {}) do if n >= 2 and SONGIDX[nm] then top[#top + 1] = { nm, n } end end
+	table.sort(top, function(a, b) if a[2] ~= b[2] then return a[2] > b[2] end return a[1] < b[1] end)
+	for i = 1, math.min(10, #top) do add(top[i][1]) end
+	for _, nm in ipairs(Hub.popular) do add(nm) end
+	return out
+end
 local function catSongs(cat)
 	local out = {}
 	if cat == ALLCAT then
@@ -4424,7 +4464,7 @@ local function catSongs(cat)
 			for _, sg in ipairs(c.songs) do if S.favsong[sg[1]] then table.insert(out, sg[1]) end end
 		end
 	elseif cat == POPCAT then
-		for _, nm in ipairs(Hub.popular) do if SONGIDX[nm] then table.insert(out, nm) end end
+		out = Hub.popList()
 	elseif cat == HISTCAT then
 		for _, nm in ipairs(S.hist) do if SONGIDX[nm] then table.insert(out, nm) end end
 	else
@@ -4856,11 +4896,12 @@ local function rowSongs(d, row)
 
 	local function songMeta(nm)
 		local inf = songInfo(nm)
-		local secs = inf.dur / speedMul()
 		local sg = SONGIDX[nm]
-		local bpm = tonumber(sg and sg.bpm) or 0
+		local mul = Hub.songMul(nm)
+		local secs = inf.dur / mul
+		local bpm = math.floor((tonumber(sg and sg.bpm) or 0) * mul + 0.5)
 		local tempo = (bpm < 90 and "yavaş") or (bpm < 130 and "orta") or "hızlı"
-		return fmtTime(secs) .. "  ·  " .. L(CATGENRE[sg and sg.cat or ""] or "?") .. "  ·  " .. bpm .. " BPM  ·  " .. L(tempo)
+		return fmtTime(secs) .. "  ·  " .. L(CATGENRE[sg and sg.cat or ""] or "?") .. "  ·  " .. bpm .. " BPM  ·  " .. L(tempo) .. (mul ~= 1 and ("  ·  " .. mul .. "x") or "")
 	end
 	local function mark()
 		for nm, it in pairs(items) do
@@ -5275,6 +5316,30 @@ local function renderHome()
 			end
 		end)
 		btn("▭", function() Hub.set("pn_mini", not S.pn_mini) end)
+	end
+	-- 3b) one cikanlar
+	do
+		local head = new("Frame", { Parent = content, LayoutOrder = nx(), Size = UDim2.new(1, -2, 0, 16), BackgroundTransparency = 1 })
+		label(head, 4, 0, nil, 16, 12, "acc", "🔥 " .. L("ÖNE ÇIKANLAR"), Enum.Font.GothamBlack)
+		local list = Hub.popList()
+		local per = narrow and 1 or 2
+		local n = math.min(#list, 8)
+		local grid = new("Frame", { Parent = content, LayoutOrder = nx(), Size = UDim2.new(1, -2, 0, math.ceil(n / per) * 44 - 6), BackgroundTransparency = 1 })
+		new("UIGridLayout", { Parent = grid, CellSize = UDim2.new(1 / per, -6, 0, 38), CellPadding = UDim2.fromOffset(6, 6), SortOrder = Enum.SortOrder.LayoutOrder })
+		for i = 1, n do
+			local nm = list[i]
+			local b = new("TextButton", { Parent = grid, LayoutOrder = i, AutoButtonColor = false, BorderSizePixel = 0, BackgroundTransparency = 0.18, Font = Enum.Font.GothamBold,
+				TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd, Text = "▶   " .. nm })
+			new("UIPadding", { Parent = b, PaddingLeft = UDim.new(0, 14) })
+			bind(b, "BackgroundColor3", "bg2")
+			bind(b, "TextColor3", "text")
+			corner(b, 12)
+			stroke(b, 1, "line").Transparency = 0.55
+			b.Activated:Connect(function() songPlay(nm) end)
+		end
+		local add = panel(nx(), 44, 0.35)
+		local ab = pill(add, 6, 6, 100, "➕  " .. L("KENDİ NOTANI EKLE"), function() gotoTab("Şarkı Ekle") end, true)
+		ab.Size = UDim2.new(1, -12, 0, 32)
 	end
 	-- 4) gunun sarkisi
 	do
@@ -5858,8 +5923,8 @@ do -- sarki bilgi karti
 		local function row(k, v) return "<b>" .. L(k) .. ":</b> " .. esc(v) end
 		body.Text = table.concat({
 			row("Kategori", L(sg.cat)),
-			row("Süre", fmtTime(inf.dur / speedMul())),
-			row("Tempo", tostring(sg.bpm) .. " BPM"),
+			row("Süre", fmtTime(inf.dur / Hub.songMul(nm))),
+			row("Tempo", tostring(math.floor((tonumber(sg.bpm) or 0) * Hub.songMul(nm) + 0.5)) .. " BPM"),
 			row("Nota grubu", tostring(groups)),
 			row("Dinlenme", tostring((S.stats and S.stats.plays and S.stats.plays[nm]) or 0)),
 			row("İlk notalar", table.concat(head, " ")),
@@ -7318,6 +7383,16 @@ Hub.addons = function()
 	-- ===== 6) PARCA BASINA HIZ / TRANSPOZE =====
 	Hub.add { id = "pn_songmem", cat = "Piano", group = "Ayarlar", name = "Hız ve transpozeyi parça başına hatırla", kind = "toggle", default = true, new = V11,
 		desc = "Bir parçada hız/transpoze değiştirirsen, o parça bir dahaki sefer aynı ayarla çalar." }
+	Hub.add { id = "pn_songreset", cat = "Piano", group = "Ayarlar", name = "KAYITLI HIZLARI SIFIRLA", kind = "button", new = true,
+		desc = "Hızı bozuk görünen parçalar için: kaydedilmiş bütün hız ve transpoze ayarlarını siler.",
+		onClick = function()
+			S.songset = {}
+			S.instmem = {}
+			Hub.set("pn_speed", "1x", true); Hub.set("pn_transpose", 0, true)
+			refreshFeat("pn_speed"); refreshFeat("pn_transpose")
+			Hub.save()
+			Hub.notify("Kayıtlı hızlar sıfırlandı")
+		end }
 	local function memSave()
 		if S.pn_songmem == false or S.pn_usecustom then return end
 		local nm = PT.activeName()
@@ -7330,7 +7405,7 @@ Hub.addons = function()
 	function Hub.songApply(name)
 		if S.pn_songmem == false or S.pn_usecustom then return end
 		local ss = S.songset[name]
-		if type(ss) ~= "table" then return end
+		if type(ss) ~= "table" then ss = {} end
 		Hub.set("pn_speed", tostring(ss.sp or "1x"), true)
 		Hub.set("pn_transpose", tonumber(ss.tr) or 0, true)
 		refreshFeat("pn_speed")
@@ -7744,6 +7819,7 @@ Hub.addons3 = function()
 					while o.token == my do
 						local sg = list[o.idx]
 						local evs, total = eventsFn(sg)
+						if Hub.instSpeed then Hub.instSpeed(o, sg.name) end
 						local spb = 60 / math.max(1, sg.bpm) / spdOf(speedId)
 						o.total = total * spb
 						o.t0 = os.clock()
@@ -8494,6 +8570,16 @@ Hub.addons5 = function()
 	end
 
 	-------------------------------------------------- KEMAN/DAVUL/YENILER: sarki basi hiz hafizasi + son calinanlar
+	function Hub.instSpeed(o, nm)
+		if o._ks == nm or type(S.instmem) ~= "table" then return end
+		local mem = S.instmem[o.id]
+		if not mem then mem = {}; S.instmem[o.id] = mem end
+		o._ks = nm
+		local want = mem[nm] or "1x"
+		if S[o.speedId] ~= want then Hub.set(o.speedId, want, true) end
+		o._sp = want
+		if Hub.instMark then Hub.instMark() end
+	end
 	local pollAcc = 0
 	connect(RunService.Heartbeat, function(dt)
 		pollAcc = pollAcc + dt
@@ -8506,19 +8592,14 @@ Hub.addons5 = function()
 					local nm = sg.name
 					local mem = S.instmem[id]
 					if not mem then mem = {}; S.instmem[id] = mem end
-					local cur = S[o.speedId]
 					if o._ks ~= nm then
-						o._ks = nm
-						if mem[nm] and mem[nm] ~= cur then
-							Hub.set(o.speedId, mem[nm], true)
-							cur = mem[nm]
-							if Hub.instMark then Hub.instMark() end
-						end
-					elseif cur ~= o._sp then
+						Hub.instSpeed(o, nm)
+					elseif S[o.speedId] ~= o._sp then
+						local cur = S[o.speedId]
 						mem[nm] = (cur ~= "1x") and cur or nil
+						o._sp = cur
 						Hub.save()
 					end
-					o._sp = cur
 					if o.state == "play" and o._rn ~= nm then
 						o._rn = nm
 						local rec = S.instrec[id]
@@ -9393,7 +9474,7 @@ local function diffText()
 	return table.concat(out, "\n")
 end
 Hub.aboutFn = function() return "X HUB " .. VERSION .. "  -  By ripdeath + XTurkX\n\n"
-	.. L("v2.5: yeni açılış, yeni satır ve şarkı listesi tasarımı; küçük panel varsayılan olarak kapalı.") .. "\n" .. L("v2.4: menü baştan tasarlandı, yeni ana sayfa ve şarkı bilgi kartı.") .. "\n" .. L("v2.3: piano 211.110 şarkı, keman ve davul 180.000, gitar/flüt/saz/org 160.000.") .. "\n" .. L("v2.2: piano 111.105 şarkı, keman ve davul 80.000, gitar/flüt/saz/org 60.000.") .. "\n" .. L("v2.0: Gitar, Flüt, Saz, Org menüleri, ritim oyunu, davul eşliği, klavye göstergesi, arama ve favoriler.") .. "\n" .. L("v1.9: filtreler, günün şarkısı, A-B tekrar, kayıt modu, Virtual Piano aktarma, kısayollar, istatistik.") .. "\n" .. L("v1.8: alt çubuk kalktı, otomatik açılan mini panel (BPM ayarı, geç, durdur, kapat), tempo düzeltmesi, hata düzeltmeleri.") .. "\n"
+	.. L("v2.6: BPM hatası düzeltildi, Öne Çıkanlar eklendi.") .. "\n" .. L("v2.5: yeni açılış, yeni satır ve şarkı listesi tasarımı; küçük panel varsayılan olarak kapalı.") .. "\n" .. L("v2.4: menü baştan tasarlandı, yeni ana sayfa ve şarkı bilgi kartı.") .. "\n" .. L("v2.3: piano 211.110 şarkı, keman ve davul 180.000, gitar/flüt/saz/org 160.000.") .. "\n" .. L("v2.2: piano 111.105 şarkı, keman ve davul 80.000, gitar/flüt/saz/org 60.000.") .. "\n" .. L("v2.0: Gitar, Flüt, Saz, Org menüleri, ritim oyunu, davul eşliği, klavye göstergesi, arama ve favoriler.") .. "\n" .. L("v1.9: filtreler, günün şarkısı, A-B tekrar, kayıt modu, Virtual Piano aktarma, kısayollar, istatistik.") .. "\n" .. L("v1.8: alt çubuk kalktı, otomatik açılan mini panel (BPM ayarı, geç, durdur, kapat), tempo düzeltmesi, hata düzeltmeleri.") .. "\n"
 	.. L("v1.7: piano 61.095 şarkı, keman 30.000 şarkı, davul 30.000 ritim.") .. "\n"
 	.. L("v1.6: keman 10.000 şarkı, davul 10.000 ritim, piano +10.005 şarkı (toplam 41.085), sayfalı listeler.") .. "\n"
 	.. L("v1.5: yeni yan menü + Kozmik tema, Piano/Keman/Davul geçişi, 100 keman şarkısı, 100 davul ritmi, kaydırma düzeltmeleri, 15 kategori, Güncellemeler sekmesi.") .. "\n"
@@ -10076,6 +10157,7 @@ do
 
 		-- ===== GUNCELLEMELER SEKMESI (en yeni en ustte)
 		local UP = {
+			{ "Update 17  ·  v2.6", "• Hız/BPM hatası düzeltildi: bir parçanın hızı artık sonraki parçaya taşınmıyor\n• Listede her parça kendi BPM ve süresini gösteriyor\n• Kayıtlı hızları sıfırlama düğmesi\n• Ana sayfada Öne Çıkanlar; eklediğin ve çok dinlediğin şarkılar Popüler'in başında\n• Çok kısa popüler temalar yaklaşık 1 dakikaya tekrarlanıyor" },
 			{ "Update 16  ·  v2.5", "• Yeni açılış: dönen plak, harf harf X HUB, parça sayacı ve ses dalgası\n• Ayarlar, düğmeler ve şarkı listeleri yeniden tasarlandı\n• Şarkı satırında tek çal/durdur düğmesi\n• Küçük panel artık kendiliğinden çıkmıyor; istersen Piano > Mini Oynatıcı bölümünden aç" },
 			{ "Update 15  ·  v2.4", "• Menü baştan tasarlandı: yeni üst çubuk, bölümlü yan menü, sayfa başlıkları\n• Yeni ana sayfa: toplam parça sayısı, 7 çalgı kutusu, şimdi çalıyor, günün şarkısı, kategoriler, istatistikler\n• Şarkı bilgi kartı (i düğmesi): süre, BPM, nota sayısı, ilk notalar\n• Her ayar ve düğmeye kısa açıklama\n• Mini panel artık menünün üstünü kapatmıyor" },
 			{ "Update 14  ·  v2.3", "• Piano: +100.005 şarkı, toplam 211.110\n• Keman: 180.000 şarkı\n• Davul: 180.000 ritim\n• Gitar, Flüt, Saz, Org: 160.000 şarkı\n• Enstrüman listeleri daha az bellek kullanır" },
