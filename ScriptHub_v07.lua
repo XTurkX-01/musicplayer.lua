@@ -41,7 +41,7 @@ local function connect(sig, fn)
 	return c
 end
 
-local VERSION = "v2.7"
+local VERSION = "v2.8"
 local FILE = "XHub_v1.json"
 local OLDFILE = "ScriptHub_v1.json"
 local canFS = typeof(writefile) == "function" and typeof(readfile) == "function" and typeof(isfile) == "function"
@@ -5014,7 +5014,7 @@ local function rowSongs(d, row)
 	end
 	local function addPage()
 		if moreRow then moreRow:Destroy(); moreRow = nil end
-		local to = math.min(#curNames, shown + PAGE)
+		local to = math.min(#curNames, shown + (Hub.mobile and 24 or PAGE))
 		for i = shown + 1, to do makeRow(i, curNames[i]) end
 		shown = to
 		if shown < #curNames then
@@ -6669,7 +6669,7 @@ local function runPlayback(my, startName, startIdx)
 		if #ev == 0 then Hub.notify("Nota bulunamadı"); break end
 		curTotal, curName = #ev, name
 		curCumB, curBpm = PT.tlOf(ev), bpm
-		if idx > #ev then idx = 1 end
+		if idx > #ev - 8 and idx > 1 then idx = 1 end
 		if idx <= 1 then
 			errCount = 0
 			if lastStarted and lastStarted ~= name and not PT.backing then
@@ -7819,45 +7819,79 @@ Hub.addons3 = function()
 
 	------------------------------------------------------------ KEMAN SARKILARI
 	local KN_MAX = 180000
-	local function buildKeman()
-		local pri = { "Klasik & Barok", "Romantik & Opera", "Marşlar & Halk", "Türk & Doğu Ezgileri", "Noel & Tatil", "Çocuk & Ninniler",
-			"Anime & Epik", "Oyun & Retro", "Lo-fi & Sakin", "Caz & Blues", "Pop & Balad", "Gizem & Korku", "Rock & Spor", "EDM & Şehir", "Hip-Hop & Eğlence" }
-		local out, seen, durs = {}, {}, {}
-		local function add(nm, dur) if not seen[nm] and #out < KN_MAX then seen[nm] = true; out[#out + 1] = nm; durs[#out] = dur end end
-		-- once elle yazilmis (gercek) parcalar
+	-- liste ogeleri ancak istenince olusur: 180 bin satir bastan kurulmaz
+	function Hub.virtual(n, make, nameAt)
+		return setmetatable({}, {
+			__len = function() return n end,
+			__newindex = function(t, i, v)
+				if i == n + 1 then n = i end
+				rawset(t, i, v)
+			end,
+			__index = function(t, i)
+				if i == "nameAt" then
+					return function(k) local v = rawget(t, k); if v then return v.name end; return nameAt(k) end
+				end
+				if type(i) ~= "number" or i < 1 or i > n or i % 1 ~= 0 then return nil end
+				local v = make(i)
+				rawset(t, i, v)
+				return v
+			end,
+		})
+	end
+	-- once elle yazilmis parcalar, sonra kategoriler arasi dengeli uretilenler
+	function Hub.songList(pri, max)
+		local hand, seen, out, durs = {}, {}, {}, {}
+		for _, cn in ipairs(pri) do
+			local h = {}
+			for _, sg in ipairs(libCat(cn).songs) do
+				if not sg.seed then h[#h + 1] = sg[1] end
+			end
+			hand[cn] = h
+		end
 		for _, minDur in ipairs({ 55, 40, 25 }) do
 			for _, cn in ipairs(pri) do
-				for _, sg in ipairs(libCat(cn).songs) do
-					local s = SONGIDX[sg[1]]
-					if s and not s.seed and not sg[1]:find("~", 1, true) and not seen[sg[1]] then
-						local d = songInfo(sg[1]).dur
-						if d >= minDur then add(sg[1], d) end
+				for _, nm in ipairs(hand[cn]) do
+					if not seen[nm] and #out < max and SONGIDX[nm] and not nm:find("~", 1, true) then
+						local d = songInfo(nm).dur
+						if d >= minDur then seen[nm] = true; out[#out + 1] = nm; durs[#out] = d end
 					end
 				end
 			end
 		end
-		-- kalan yer: uretilen melodiler (kategoriler arasi dengeli)
-		local cur, n = {}, 0
-		for _, cn in ipairs(pri) do cur[cn] = 1 end
-		local guard = 0
-		while #out < KN_MAX and guard < 20000 do
-			guard = guard + 1
-			local any = false
-			for _, cn in ipairs(pri) do
-				local c = libCat(cn).songs
-				while cur[cn] <= #c do
-					local s = SONGIDX[c[cur[cn]][1]]
-					cur[cn] = cur[cn] + 1
-					if s and s.seed and not seen[s.name] then add(s.name, nil); any = true; break end
-				end
+		local raw, lists, cur = {}, {}, {}
+		for k, cn in ipairs(pri) do lists[k] = libCat(cn).songs; cur[k] = 1 end
+		local base, any = #out, true
+		while any and base + #raw < max do
+			any = false
+			for k = 1, #pri do
+				local c, j = lists[k], cur[k]
+				local s = c[j]
+				while s and not s.seed do j = j + 1; s = c[j] end
+				cur[k] = j + 1
+				if s and base + #raw < max then raw[#raw + 1] = s; any = true end
 			end
-			if not any then break end
 		end
-		local songs = {}
-		for i, nm in ipairs(out) do
-			songs[i] = durs[i] and { name = nm, bpm = SONGIDX[nm].bpm, dur = durs[i] } or SONGIDX[nm]
+		return Hub.virtual(base + #raw, function(i)
+			if i <= base then return { name = out[i], bpm = SONGIDX[out[i]].bpm, dur = durs[i] } end
+			local s = raw[i - base]
+			return { name = s[1], bpm = s[2], seed = s.seed }
+		end, function(i) return i <= base and out[i] or raw[i - base][1] end)
+	end
+	-- sure hesaplari acilistan sonra arka planda, kare basina en fazla 4 ms
+	task.spawn(function()
+		task.wait(3)
+		local t0 = os.clock()
+		for _, c in ipairs(SONGLIB) do
+			for _, sg in ipairs(c.songs) do
+				if not sg.seed and SONGIDX[sg[1]] then pcall(songInfo, sg[1]) end
+				if os.clock() - t0 > 0.004 then task.wait(); t0 = os.clock() end
+			end
 		end
-		return songs
+	end)
+	local function buildKeman()
+		local pri = { "Klasik & Barok", "Romantik & Opera", "Marşlar & Halk", "Türk & Doğu Ezgileri", "Noel & Tatil", "Çocuk & Ninniler",
+			"Anime & Epik", "Oyun & Retro", "Lo-fi & Sakin", "Caz & Blues", "Pop & Balad", "Gizem & Korku", "Rock & Spor", "EDM & Şehir", "Hip-Hop & Eğlence" }
+		return Hub.songList(pri, KN_MAX)
 	end
 	local function monoOf(text)
 		local ev = parse(text)
@@ -7966,13 +8000,14 @@ Hub.addons3 = function()
 		return g, v, g[1] .. " #" .. i
 	end
 	local function buildDavul()
-		local songs = {}
-		for i = 1, DR_MAX do
+		return Hub.virtual(DR_MAX, function(i)
 			local g, v, nm = specFor(i)
 			local bpm, bars = drumSpec(g, v)
-			songs[i] = { name = nm, bpm = bpm, dur = bars * 4 * 60 / bpm, i = i }
-		end
-		return songs
+			return { name = nm, bpm = bpm, dur = bars * 4 * 60 / bpm, i = i }
+		end, function(i)
+			if i <= 100 then return GR[(i - 1) % 20 + 1][1] .. " " .. ROM[(i - 1) // 20 + 1] end
+			return GR[(i - 1) % 20 + 1][1] .. " #" .. i
+		end)
 	end
 	local function drumMap()
 		local m = {}
@@ -8637,42 +8672,10 @@ Hub.addons5 = function()
 
 	-------------------------------------------------- YENI ENSTRUMANLAR
 	local function buildList(def)
-		local out, seen, durs = {}, {}, {}
 		local pri, has = {}, {}
 		for _, cn in ipairs(def.pri) do pri[#pri + 1] = cn; has[cn] = true end
 		for _, c in ipairs(SONGLIB) do if not has[c.cat] and c.cat ~= MYCAT then pri[#pri + 1] = c.cat end end
-		local MAX = def.max
-		local function add(nm, dur) if not seen[nm] and #out < MAX then seen[nm] = true; out[#out + 1] = nm; durs[#out] = dur end end
-		for _, minDur in ipairs({ 55, 40, 25 }) do
-			for _, cn in ipairs(pri) do
-				for _, sg in ipairs(libCat(cn).songs) do
-					local s = SONGIDX[sg[1]]
-					if s and not s.seed and not sg[1]:find("~", 1, true) and not seen[sg[1]] then
-						local d = songInfo(sg[1]).dur
-						if d >= minDur then add(sg[1], d) end
-					end
-				end
-			end
-		end
-		local cur = {}
-		for _, cn in ipairs(pri) do cur[cn] = 1 end
-		local guard = 0
-		while #out < MAX and guard < 20000 do
-			guard = guard + 1
-			local any = false
-			for _, cn in ipairs(pri) do
-				local c = libCat(cn).songs
-				while cur[cn] <= #c do
-					local s = SONGIDX[c[cur[cn]][1]]
-					cur[cn] = cur[cn] + 1
-					if s and s.seed and not seen[s.name] then add(s.name, nil); any = true; break end
-				end
-			end
-			if not any then break end
-		end
-		local songs = {}
-		for i, nm in ipairs(out) do songs[i] = durs[i] and { name = nm, bpm = SONGIDX[nm].bpm, dur = durs[i] } or SONGIDX[nm] end
-		return songs
+		return Hub.songList(pri, def.max)
 	end
 	local function keysOf(def)
 		local k = tostring(S[def.pfx .. "_keys"] or ""):gsub("[^%w]", "")
@@ -10512,7 +10515,7 @@ do
 			local yS = yL + 36
 			local top = yS + 34
 			local songs = inst.list()
-			local PAGE = 50
+			local PAGE = Hub.mobile and 20 or 50
 			local pages = math.max(1, math.ceil(#songs / PAGE))
 			local page = 1
 			local view = nil
@@ -10609,7 +10612,7 @@ do
 			new("UIPadding", { Parent = qBox, PaddingLeft = UDim.new(0, 8) })
 			local nIdx
 			local function idxOf(nm)
-				if not nIdx then nIdx = {}; for i, sg in ipairs(songs) do nIdx[sg.name] = i end end
+				if not nIdx then nIdx = {}; for i = 1, #songs do nIdx[songs.nameAt(i)] = i end end
 				return nIdx[nm]
 			end
 			local function favKey(nm) return inst.id .. "|" .. nm end
@@ -10627,8 +10630,8 @@ do
 				vmode = nil
 				if q == "" then setView(nil); return end
 				local v = {}
-				for i, sg in ipairs(songs) do
-					if sg.name:lower():find(q, 1, true) then v[#v + 1] = i; if #v >= 3000 then break end end
+				for i = 1, #songs do
+					if songs.nameAt(i):lower():find(q, 1, true) then v[#v + 1] = i; if #v >= 3000 then break end end
 				end
 				setView(v)
 			end)
@@ -10688,6 +10691,7 @@ do
 
 		-- ===== GUNCELLEMELER SEKMESI (en yeni en ustte)
 		local UP = {
+			{ "Update 19  ·  v2.8", "• Keman, Davul, Gitar, Flüt, Saz ve Org sayfaları açılırken donma giderildi\n• Telefonda listeler sayfa başına daha az satır gösteriyor" },
 			{ "Update 18  ·  v2.7", "• Yeni Sahne sekmesi: şarkı radyosu, konser modu, sohbetten şarkı isteği, sohbete şimdi çalıyor, başarımlar\n• Acil durdur, yazarken duraklat, kaldığın yerden devam, favori çubuğu\n• Piano sayfasında oynatıcı kartı: çubuğa dokunup ileri geri sar\n• Düğmeler ızgara karolar oldu; insan gibi yorum ayarı\n• Şarkı geçişinde takılma azaltıldı, bellek kullanımı düştü" },
 			{ "Update 17  ·  v2.6", "• Hız/BPM hatası düzeltildi: bir parçanın hızı artık sonraki parçaya taşınmıyor\n• Listede her parça kendi BPM ve süresini gösteriyor\n• Kayıtlı hızları sıfırlama düğmesi\n• Ana sayfada Öne Çıkanlar; eklediğin ve çok dinlediğin şarkılar Popüler'in başında\n• Çok kısa popüler temalar yaklaşık 1 dakikaya tekrarlanıyor" },
 			{ "Update 16  ·  v2.5", "• Yeni açılış: dönen plak, harf harf X HUB, parça sayacı ve ses dalgası\n• Ayarlar, düğmeler ve şarkı listeleri yeniden tasarlandı\n• Şarkı satırında tek çal/durdur düğmesi\n• Küçük panel artık kendiliğinden çıkmıyor; istersen Piano > Mini Oynatıcı bölümünden aç" },
