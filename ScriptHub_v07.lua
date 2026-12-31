@@ -41,7 +41,7 @@ local function connect(sig, fn)
 	return c
 end
 
-local VERSION = "v2.9"
+local VERSION = "v3.0"
 local FILE = "XHub_v1.json"
 local OLDFILE = "ScriptHub_v1.json"
 local canFS = typeof(writefile) == "function" and typeof(readfile) == "function" and typeof(isfile) == "function"
@@ -1158,6 +1158,12 @@ T("Akorları yay (ms)", "Spread chords (ms)", "Arpegiar acordes (ms)", "Arpejar 
 T("dinleyici", "listeners", "oyentes", "ouvintes", "pendengar")
 T("rekor", "record", "récord", "recorde", "rekor")
 T("Ton", "Key", "Tono", "Tom", "Nada")
+T("Nota Yağmuru", "Note rain", "Lluvia de notas", "Chuva de notas", "Hujan nada")
+T("Durdurana kadar aynı şarkıyı çal", "Loop the song until stopped", "Repetir hasta detener", "Repetir até parar", "Ulangi sampai dihentikan")
+T("Akıcı çalma (legato)", "Smooth playing (legato)", "Tocar ligado", "Tocar ligado", "Main halus (legato)")
+T("Düşen notalar", "Falling notes", "Notas que caen", "Notas caindo", "Nada jatuh")
+T("Çarpma efektleri", "Hit effects", "Efectos de impacto", "Efeitos de impacto", "Efek tumbukan")
+T("Düşme süresi (sn)", "Fall time (s)", "Tiempo de caída (s)", "Tempo de queda (s)", "Waktu jatuh (dtk)")
 T("İnsanların en çok aradığı parçaların tam piyano hali: Für Elise, Carol of the Bells, Canon, Türk Marşı ve daha fazlası.", "The full piano versions of what people search for most: Für Elise, Carol of the Bells, Canon, Turkish March and more.")
 T("Kapalıyken piano çalmaz. ÇAL'a basmak da bunu otomatik açar.", "When off, the piano does not play. Pressing PLAY also turns it on automatically.")
 T("Seçili parçayı çalar. Duraklatılmışsa kaldığı notadan devam eder. Auto Piano kapalıysa kendisi açar.", "Plays the selected piece. If paused, resumes from where it stopped. Turns Auto Piano on if it is off.")
@@ -1591,13 +1597,35 @@ do -- cam parlamasi: ustte hafif beyaz yansima, altta koyulasma
 	new("UIGradient", { Parent = shade, Rotation = 90, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(1, 0.82) }) })
 end
 
+-- v3.0: cizim "X" logosu (iki parlak capraz cubuk)
+function Hub.makeX(parent, z)
+	local bars = {}
+	local function bar(rot, w, h, col, dy, tr)
+		local f = new("Frame", { Parent = parent, ZIndex = z, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5 + dy), Size = UDim2.fromScale(w, h),
+			Rotation = rot, BorderSizePixel = 0, BackgroundColor3 = col, BackgroundTransparency = tr })
+		new("UICorner", { Parent = f, CornerRadius = UDim.new(0.5, 0) })
+		return f
+	end
+	local black = Color3.new(0, 0, 0)
+	bar(45, 0.7, 0.19, black, 0.045, 0.65)
+	bar(-45, 0.7, 0.19, black, 0.045, 0.65)
+	for i, rot in ipairs({ 45, -45 }) do
+		local b = bar(rot, 0.7, 0.17, Color3.new(1, 1, 1), 0, 0)
+		new("UIGradient", { Parent = b, Color = ColorSequence.new(Color3.new(1, 1, 1), i == 1 and Color3.fromRGB(255, 190, 205) or Color3.fromRGB(255, 225, 150)) })
+		bars[#bars + 1] = b
+	end
+	local gem = bar(45, 0.17, 0.17, Color3.new(1, 1, 1), 0, 0)
+	bars[#bars + 1] = gem
+	return bars
+end
+
 local header = new("Frame", { Parent = main, BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 58), ZIndex = 5 })
 do
 	local logo = new("Frame", { Parent = header, Position = UDim2.fromOffset(12, 11), Size = UDim2.fromOffset(36, 36), BorderSizePixel = 0, ZIndex = 6 })
 	bind(logo, "BackgroundColor3", "acc")
 	corner(logo, 11)
 	new("UIGradient", { Parent = logo, Rotation = 60, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(165, 165, 190)) })
-	new("TextLabel", { Parent = logo, BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Font = Enum.Font.GothamBlack, TextSize = 20, TextColor3 = Color3.new(1, 1, 1), Text = "X", ZIndex = 7 })
+	Hub.makeX(logo, 7)
 end
 local title = new("TextLabel", { Parent = header, BackgroundTransparency = 1, Position = UDim2.fromOffset(56, 10), Size = UDim2.fromOffset(78, 22),
 	Font = Enum.Font.GothamBlack, TextSize = 19, TextXAlignment = Enum.TextXAlignment.Left, Text = "X HUB" })
@@ -3972,47 +4000,56 @@ do
 	local function compose(sg)
 		local r = rng(sg.seed)
 		local st = styleOf(sg.cat)
-		local scale, meter, left, level = SCALE[st[3]], st[4], st[5], st[6]
-		local family = (st[3] == "maj" or st[3] == "mixo") and PROG.maj or PROG.min
-		local key = r(12) - 1
+		local mode, meter, left, level = st[3], st[4], st[5], st[6]
+		local scale = SCALE[mode]
+		-- beyaz tuslara yakin tonlar: daha az Shift = daha temiz ve tam zamaninda calar
+		local KEYSET = { maj = { 0, 0, 5, 7 }, min = { 9, 9, 2, 4 }, harm = { 9, 9, 2, 4 }, dor = { 2 }, mixo = { 7 }, phry = { 4 } }
+		local key = KEYSET[mode][r(#KEYSET[mode])]
+		local family = (mode == "maj" or mode == "mixo") and PROG.maj or PROG.min
 		local rhythms = (meter == 3 and RH3 or RH4)[level]
-		local function midiOf(deg, base) -- olcek derecesi -> midi
-			return base + key + scale[deg % 7 + 1] + 12 * math.floor(deg / 7)
+		local function midiOf(deg, base, chord) -- olcek derecesi -> midi
+			local m = base + key + scale[deg % 7 + 1] + 12 * math.floor(deg / 7)
+			if mode == "min" and chord == 4 and deg % 7 == 6 then m = m + 1 end -- V akorunda yeden sesi
+			return m
 		end
-		local function bar(chord, deg, rh, memo, replay)
-			local at, mel, bass = 0, {}, {}
-			local mi = 0
-			for _, d in ipairs(rh) do
-				mi = mi + 1
-				if replay then
-					deg = math.max(-2, math.min(10, chord + (replay[mi] or 0)))
-				elseif at == 0 or (at % 2 == 0 and r(3) > 1) then
-					local tone = chord + ({ 0, 2, 4, 7 })[r(4)]
-					while tone - deg > 4 do tone = tone - 7 end
-					while deg - tone > 4 do tone = tone + 7 end
-					deg = tone
-				else
-					deg = deg + ({ -2, -1, -1, 1, 1, 2 })[r(6)]
+		local function snap(deg, chord) -- en yakin akor sesi
+			local best, bd
+			for oct = -7, 14, 7 do
+				for _, t in ipairs({ 0, 2, 4 }) do
+					local c = chord + t + oct
+					local d = math.abs(c - deg)
+					if not bd or d < bd then best, bd = c, d end
 				end
-				if deg > 10 then deg = deg - 2 elseif deg < -2 then deg = deg + 2 end
-				if memo then memo[mi] = deg - chord end
-				mel[at] = midiOf(deg, 60)
+			end
+			return best
+		end
+		local function fold(d) if d > 9 then return 18 - d elseif d < 0 then return -d end return d end
+		local function bar(chord, anchor, rh, motif, last)
+			local at, mel, bass = 0, {}, {}
+			local deg = fold(snap(anchor, chord))
+			for i, d in ipairs(rh) do
+				if i > 1 then
+					deg = fold(deg + motif[(i - 2) % #motif + 1])
+					if at % 2 == 0 or d >= 1.5 then deg = fold(snap(deg, chord)) end -- guclu vurus: akor sesi
+				end
+				if last then deg = last end
+				mel[at] = midiOf(deg, 60, chord)
 				at = at + d
 			end
-			local root, fifth, third = midiOf(chord, 36), midiOf(chord + 4, 36), midiOf(chord + 2, 48)
-			if left == "block" then
-				bass[0] = { root, fifth }
-				if meter == 4 then bass[2] = { fifth } end
-			elseif left == "waltz" then
-				bass[0] = { root }; bass[1] = { third, fifth + 12 }; bass[2] = { third, fifth + 12 }
+			local root, third, fifth = midiOf(chord, 48, chord), midiOf(chord + 2, 48, chord), midiOf(chord + 4, 48, chord)
+			if root > 55 then root, third, fifth = root - 12, third - 12, fifth - 12 end
+			if left == "waltz" then
+				bass[0] = { root }; bass[1] = { third, fifth }; bass[2] = { third, fifth }
 			elseif left == "arp" then
-				local t = { root, fifth, root + 12, third }
-				for i = 0, meter - 1 do bass[i] = { t[i % 4 + 1] } end
+				local t = { root, fifth, root + 12, fifth, third + 12, fifth, root + 12, fifth }
+				for i = 0, meter * 2 - 1 do bass[i * 0.5] = { t[i % 8 + 1] } end
 			elseif left == "alberti" then
-				local t = { root + 12, fifth + 12, third, fifth + 12 }
+				local t = { root, fifth, third, fifth }
 				for i = 0, meter * 2 - 1 do bass[i * 0.5] = { t[i % 4 + 1] } end
 			elseif left == "drive" then
-				for i = 0, meter - 1 do bass[i] = (i % 2 == 0) and { root, fifth } or { root + 12 } end
+				for i = 0, meter - 1 do bass[i] = (i % 2 == 0) and { root } or { fifth, third + 12 } end
+			elseif left == "block" then
+				bass[0] = { root }; bass[1] = { fifth }; bass[2] = { third + 12 }; if meter == 4 then bass[3] = { fifth } end
 			else
 				bass[0] = { root }; bass[1.5] = { fifth }; bass[2] = { root + 12 }; bass[3] = { fifth }
 			end
@@ -4037,36 +4074,44 @@ do
 				local dur = (times[i + 1] or meter) - t
 				out[#out + 1] = table.concat(names, "+") .. (dur ~= 1 and (":" .. string.format("%g", dur)) or "")
 			end
-			return table.concat(out, " "), deg
+			return table.concat(out, " ")
 		end
-		local function section(prog, endKind, lift)
-			local deg = prog[1] + ({ 0, 2, 4, 7 })[r(4)] + (lift or 0)
-			local first, second, third = rhythms[r(#rhythms)], rhythms[r(#rhythms)], rhythms[r(#rhythms)]
-			local m1, m2, b = {}, {}, {}
-			b[1], deg = bar(prog[1], deg, first, m1)
-			b[2], deg = bar(prog[2], deg, second, m2)
-			b[3], deg = bar(prog[3], deg, first, nil, m1) -- motif, yeni akorda tasinmis hali
-			b[4], deg = bar(prog[4], deg, second, nil, m2)
-			b[5], deg = bar(prog[1], deg, third)
-			b[6], deg = bar(prog[2], deg, rhythms[r(#rhythms)])
-			b[7], deg = bar(endKind == "half" and 3 or 4, deg, rhythms[r(#rhythms)])
-			b[8], deg = bar(endKind == "half" and 4 or 0, deg, { meter }, nil, { 0 }) -- uzun karar sesi
+		local STEPS = { { 1, 1, -1, 1 }, { -1, -1, 1, -1 }, { 1, -1, 1, 2 }, { 2, -1, -1, -1 }, { 1, 1, 1, -2 }, { -2, 1, 1, 1 }, { 0, 1, -1, -1 } }
+		local function section(prog, half, lift)
+			local motif = STEPS[r(#STEPS)]
+			local answer = STEPS[r(#STEPS)]
+			local r1, r2 = rhythms[r(#rhythms)], rhythms[r(#rhythms)]
+			local a = ({ 2, 4, 4, 7 })[r(4)] + (lift or 0) -- cumlenin merkez sesi
+			local b = {}
+			-- soru cumlesi: motif, cevabi, motifin tekrari, yarim kalis
+			b[1] = bar(prog[1], a, r1, motif)
+			b[2] = bar(prog[2], a + 1, r2, answer)
+			b[3] = bar(prog[1], a, r1, motif)
+			b[4] = bar(4, a - 1, { meter - 1, 1 }, answer)
+			-- cevap cumlesi: ayni motif, tepe noktasi, V - I karar
+			b[5] = bar(prog[1], a, r1, motif)
+			b[6] = bar(prog[3], a + 2, r2, answer)
+			b[7] = bar(half and prog[4] or 4, a, r1, motif)
+			local fin = half and 4 or (a > 4 and 7 or 0)
+			b[8] = bar(half and 4 or 0, fin, { meter }, motif, fin)
 			return table.concat(b, " ", 1, 4), table.concat(b, " ", 5, 8)
 		end
-		local A1, A2 = section(family[r(#family)], "full", 0)
-		local B1, B2 = section(family[r(#family)], "half", 3)
-		local C1, C2 = section(family[r(#family)], "full", -1)
+		local pa = family[r(#family)]
+		local A1, A2 = section(pa, false, 0)
+		local B1, B2 = section(family[r(#family)], true, 2)
+		local C1, C2 = section(family[r(#family)], false, -1)
 		local form = { A1, A2, A1, A2, B1, B2, A1, A2, C1, C2, B1, B2 }
 		local out = {}
 		for i = 1, sg.blocks - 1 do out[#out + 1] = form[(i - 1) % #form + 1] end
 		-- kapanis: 3 olcu + uzun karar sesi
 		local tail = {}
-		local deg = 7
+		local m = STEPS[1]
 		for i, ch in ipairs({ 3, 4, 0 }) do
-			tail[i], deg = bar(ch, deg, rhythms[1])
+			tail[i] = bar(ch, ({ 5, 4, 2 })[i], rhythms[1], m)
 		end
 		out[#out + 1] = table.concat(tail, " ")
-		out[#out + 1] = string.format("%s4+%s2+%s3:%d", NAMES[key + 1], NAMES[key + 1], NAMES[(key + 7) % 12 + 1], meter)
+		local function nm(midi) return NAMES[midi % 12 + 1] .. (math.floor(midi / 12) - 1) end
+		out[#out + 1] = string.format("%s+%s+%s:%d", nm(midiOf(0, 60, 0)), nm(midiOf(0, 48, 0)), nm(midiOf(4, 36, 0)), meter)
 		return table.concat(out, " ")
 	end
 
@@ -4613,7 +4658,7 @@ local function saveOrder()
 end
 
 Hub.groupIcon = { ["Durum"] = "⚡", ["Oynatma"] = "▶", ["Kuyruk"] = "≡", ["Kütüphane"] = "📚", ["Çalma Listeleri"] = "📃", ["İnsan Gibi Çalma"] = "🧑",
-	["Mini Oynatıcı"] = "▭", ["Güvenlik"] = "🛡", ["Sohbet"] = "💬", ["Radyo"] = "📻", ["Konser"] = "🎤", ["Favori Çubuğu"] = "★", ["Piyano Koltuğu"] = "🪑", ["Liste"] = "📋", ["Günlük Görevler"] = "🎯", ["Tuşlar"] = "⌨", ["Kısayollar"] = "⌨", ["Gerekli"] = "🧩", ["İstatistik"] = "📊", ["Tuş Testi"] = "⌨", ["Tema Kodu"] = "🎨", ["Tema"] = "🎨",
+	["Mini Oynatıcı"] = "▭", ["Güvenlik"] = "🛡", ["Sohbet"] = "💬", ["Radyo"] = "📻", ["Konser"] = "🎤", ["Favori Çubuğu"] = "★", ["Piyano Koltuğu"] = "🪑", ["Liste"] = "📋", ["Günlük Görevler"] = "🎯", ["Nota Yağmuru"] = "🌠", ["Tuşlar"] = "⌨", ["Kısayollar"] = "⌨", ["Gerekli"] = "🧩", ["İstatistik"] = "📊", ["Tuş Testi"] = "⌨", ["Tema Kodu"] = "🎨", ["Tema"] = "🎨",
 	["Açılış"] = "🎬", ["Genel"] = "⚙", ["Ölçek"] = "📐", ["Arka Plan"] = "🖼", ["Balon (HUB)"] = "⭕", ["Performans"] = "🚀", ["Hata Kaydı"] = "🐞",
 	["Sıfırlama"] = "♻", ["Öneri"] = "✨", ["Liste"] = "📋", ["Animasyon"] = "💫", ["Menüyü Kapat"] = "✖" }
 local function baseRow(d)
@@ -6190,7 +6235,7 @@ end
 closeBtn.Activated:Connect(function() setOpen(false) end)
 
 local orb = new("TextButton", { Name = "Orb", Parent = gui, ZIndex = 20, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.04, 0.3),
-	Size = UDim2.fromOffset(56, 56), BackgroundColor3 = ORBRED, Text = "X", Font = Enum.Font.GothamBlack, TextSize = 28,
+	Size = UDim2.fromOffset(56, 56), BackgroundColor3 = ORBRED, Text = "", Font = Enum.Font.GothamBlack, TextSize = 28,
 	TextColor3 = Color3.new(1, 1, 1), AutoButtonColor = false, BorderSizePixel = 0 })
 new("UICorner", { Parent = orb, CornerRadius = UDim.new(0.5, 0) })
 local orbScale = new("UIScale", { Parent = orb })
@@ -6200,6 +6245,21 @@ Hub.orbRing = new("Frame", { Parent = orb, ZIndex = 21, AnchorPoint = Vector2.ne
 new("UICorner", { Parent = Hub.orbRing, CornerRadius = UDim.new(0.5, 0) })
 new("UIStroke", { Parent = Hub.orbRing, Color = Color3.new(1, 1, 1), Thickness = 1.5, Transparency = 0.55 })
 local orbStroke = new("UIStroke", { Parent = orb, Color = Color3.fromRGB(255, 120, 130), Thickness = 3 })
+do
+	Hub.orbGrad = new("UIGradient", { Parent = orbStroke, Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.new(1, 1, 1)), ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 150, 90)), ColorSequenceKeypoint.new(1, Color3.new(1, 1, 1)) }) })
+	local halo = new("Frame", { Parent = orb, ZIndex = 20, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1.24, 1.24), BackgroundTransparency = 1, BorderSizePixel = 0 })
+	new("UICorner", { Parent = halo, CornerRadius = UDim.new(0.5, 0) })
+	Hub.orbHalo = new("UIStroke", { Parent = halo, Color = Color3.fromRGB(255, 70, 100), Thickness = 4, Transparency = 0.7 })
+	local bars = Hub.makeX(orb, 21)
+	orb:GetPropertyChangedSignal("TextColor3"):Connect(function() for _, b in ipairs(bars) do b.BackgroundColor3 = orb.TextColor3 end end)
+	orb:GetPropertyChangedSignal("TextTransparency"):Connect(function() for _, b in ipairs(bars) do b.BackgroundTransparency = orb.TextTransparency end end)
+	Hub.orbSparks = {}
+	for i = 1, 3 do
+		local s = new("Frame", { Parent = orb, ZIndex = 22, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(5, 5), BorderSizePixel = 0, BackgroundColor3 = Color3.fromRGB(255, 240, 200) })
+		new("UICorner", { Parent = s, CornerRadius = UDim.new(0.5, 0) })
+		Hub.orbSparks[i] = s
+	end
+end
 -- yesil durum isigi (Auto Piano acik)
 local orbLight = new("Frame", { Parent = orb, ZIndex = 22, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -1, 0, 1), Size = UDim2.fromOffset(13, 13),
 	BackgroundColor3 = Color3.fromRGB(60, 235, 110), BorderSizePixel = 0, Visible = false })
@@ -6227,7 +6287,16 @@ local function spawnNote()
 end
 function Hub.orbTick(dt)
 	if Hub.orbPaint then Hub.orbPaint() end
-	if animOn() then orbStroke.Thickness = 3.5 + 1.8 * math.sin(os.clock() * 3) end -- nabiz gibi atan halka
+	if animOn() then
+		local t = os.clock()
+		orbStroke.Thickness = 3.5 + 1.2 * math.sin(t * 3) -- nabiz gibi atan halka
+		Hub.orbGrad.Rotation = (t * 120) % 360
+		Hub.orbHalo.Transparency = 0.7 + 0.22 * math.sin(t * 2.4)
+		for i, s in ipairs(Hub.orbSparks) do
+			local a = t * 1.8 + i * 2.094
+			s.Position = UDim2.fromScale(0.5 + 0.62 * math.cos(a), 0.5 + 0.62 * math.sin(a))
+		end
+	end
 	-- piano oynarken nota animasyonu
 	if nowPlaying and animOn() then
 		noteAcc = noteAcc + dt
@@ -6637,6 +6706,15 @@ end
 
 -- tek parca; false = durduruldu/degistirildi, true = bitti. Hiz ve transpoze calarken de degistirilebilir.
 local function playEvents(ev, bpm, my, startIdx)
+	local first = (startIdx <= 1 and Hub.rainLead) and Hub.rainLead() or 0
+	if first > 0 then -- ilk notalar yukaridan inebilsin
+		curIdx = startIdx
+		PT.clock = { ev = ev, i = startIdx, due = os.clock() + first, spb = 60 / (bpm * speedMul()), my = my }
+		while os.clock() < PT.clock.due - 0.002 do
+			task.wait(math.min(0.1, PT.clock.due - os.clock()))
+			if playToken ~= my then return false end
+		end
+	end
 	beatT0 = os.clock()
 	local t0, acc, lag = os.clock(), 0, 0
 	for i = startIdx, #ev do
@@ -6652,6 +6730,7 @@ local function playEvents(ev, bpm, my, startIdx)
 		curSpb = spb
 		curIdx = i
 		curEvT0 = os.clock()
+		PT.clock = { ev = ev, i = i, due = t0 + acc, spb = spb, my = my }
 		local e = ev[i]
 		local dur = e.beats * spb
 		local human = math.clamp((tonumber(S.st_human) or 0) / 100, 0, 1)
@@ -6691,13 +6770,16 @@ local function playEvents(ev, bpm, my, startIdx)
 			end
 			if down then
 				if Hub.onNote then pcall(Hub.onNote, keys, dur) end
-				task.wait(math.min((S.pn_hold or 70) / 1000 * (1 + (math.random() - 0.5) * 0.8 * human), dur * 0.9))
+				local hold = math.min((S.pn_hold or 70) / 1000, dur * 0.9)
+				if S.pn_legato ~= false then hold = math.max(hold, math.min(dur - 0.045, 2.5)) end
+				task.wait(hold * (1 + (math.random() - 0.5) * 0.3 * human))
+				if playToken ~= my then return false end
 				releaseKeys(keys)
 			end
 		end
 		acc = acc + dur
 		local rem = t0 + acc - os.clock()
-		if rem > 0 then task.wait(rem) else lag = lag + 1; if lag % 6 == 0 then task.wait() end end
+		if rem > 0 then task.wait(math.max(0, rem - 0.008)) else lag = lag + 1; if lag % 6 == 0 then task.wait() end end
 	end
 	curIdx = #ev + 1
 	return playToken == my
@@ -6753,12 +6835,14 @@ local function runPlayback(my, startName, startIdx)
 		if playToken ~= my then return end
 		if over == false then S.last = nil; break end
 		local mode = over and "__over" or S.pn_mode
+		local endless = mode == "Tek" and S.pn_loop1 ~= false and not PT.tryOnce
+		if endless then mode = "Tekrar" end
 		if mode == "Tek" then S.last = nil; break end
 		if mode == "__over" then
 			name = over
 		elseif mode == "Tekrar" then
 			round = round + 1
-			local lim = repLimit()
+			local lim = not endless and repLimit() or nil
 			if lim and round >= lim then break end
 		elseif S.pn_usecustom then
 			break
@@ -7677,7 +7761,7 @@ Hub.addons = function()
 	stroke(viz, 1, "acc")
 	local vzLast, vzCount = 0, 0
 	function Hub.onNote(keys, dur)
-		if S.vz_on == false or S.perf_mode then return end
+		if S.vz_on == false or S.perf_mode or S.rain_on ~= false then return end
 		vzLast = os.clock()
 		local w = math.clamp(gui.AbsoluteSize.X * 0.9, 260, 520)
 		viz.Size = UDim2.fromOffset(w, 84)
@@ -8131,6 +8215,7 @@ Hub.addons3 = function()
 						end
 						if not waitUntil(T0 + total * spb) then return end
 						local mode = S[modeId] or "Tek"
+						if mode == "Tek" and S.pn_loop1 ~= false then mode = "Tekrar" end
 						if mode == "Tekrar" then
 						elseif mode == "Sırayla" then o.idx = o.idx % #list + 1
 						elseif mode == "Karışık" then
@@ -9896,6 +9981,205 @@ Hub.addons9 = function()
 	end)
 end
 Hub.addons9()
+-- ================= v3.0: nota yagmuru, efektler, yeni menu susleri =================
+Hub.addons10 = function()
+	local CAT, V = "Piano", "v3.0"
+	Hub.add { id = "pn_loop1", cat = CAT, group = "Nota Yağmuru", name = "Durdurana kadar aynı şarkıyı çal", kind = "toggle", default = true, new = V,
+		desc = "Şarkı bitince DUR'a basana kadar baştan çalar (mod 'Tek' iken). Piano, keman, davul ve diğer çalgılarda geçerli." }
+	Hub.add { id = "pn_legato", cat = CAT, group = "Nota Yağmuru", name = "Akıcı çalma (legato)", kind = "toggle", default = true, new = V,
+		desc = "Tuşları nota bitene kadar basılı tutar; müzik kesik kesik duyulmaz." }
+	Hub.add { id = "rain_on", cat = CAT, group = "Nota Yağmuru", name = "Düşen notalar", kind = "toggle", default = true, new = V,
+		desc = "Basılacak notalar ekranın üstünden iner ve tam çalındığı anda çizgiye değer." }
+	Hub.add { id = "rain_fx", cat = CAT, group = "Nota Yağmuru", name = "Çarpma efektleri", kind = "toggle", default = true, new = V,
+		desc = "Nota çizgiye değince halka, kıvılcım ve ışık sütunu. Performans modunda kapalıdır." }
+	Hub.add { id = "rain_lead", cat = CAT, group = "Nota Yağmuru", name = "Düşme süresi (sn)", kind = "slider", default = 2, min = 1, max = 4, step = 0.5, new = V,
+		desc = "Bir notanın yukarıdan çizgiye inmesi kaç saniye sürsün." }
+	local function on() return S.rain_on ~= false end
+	local function fx() return S.rain_fx ~= false and not S.perf_mode end
+	local function lead() return math.clamp(tonumber(S.rain_lead) or 2, 1, 4) end
+	Hub.rainLead = function() return on() and lead() or 0 end
+
+	local N = #KEYS
+	local layer = new("Frame", { Name = "Rain", Parent = gui, ZIndex = 8, Visible = false, BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), BorderSizePixel = 0 })
+	local function W() return gui.AbsoluteSize.X end
+	local function H() return gui.AbsoluteSize.Y end
+	local function hitY() return math.max(120, H() - 62) end
+	local function laneW() return W() * 0.88 / N end
+	local function laneX(k) -- k = {ch, sharp}
+		local i = (KEYS:find(k.ch, 1, true) or 1) - 1
+		return W() * 0.06 + (i + (k.sharp and 1 or 0.5)) * laneW()
+	end
+	local function colorOf(k)
+		local i = (KEYS:find(k.ch, 1, true) or 1) - 1
+		if k.sharp then return Color3.fromRGB(255, 205, 80) end
+		return Color3.fromHSV((0.86 + i / N * 0.62) % 1, 0.72, 1)
+	end
+	local WHITE = Color3.new(1, 1, 1)
+
+	-- hedef cizgisi ve mini klavye
+	local line = new("Frame", { Parent = layer, ZIndex = 8, AnchorPoint = Vector2.new(0.5, 0.5), BorderSizePixel = 0, BackgroundColor3 = WHITE, BackgroundTransparency = 0.25 })
+	local glow = new("Frame", { Parent = layer, ZIndex = 8, AnchorPoint = Vector2.new(0.5, 0.5), BorderSizePixel = 0, BackgroundTransparency = 0.7 })
+	bind(glow, "BackgroundColor3", "acc")
+	local kb = {}
+	for i = 1, N do
+		local f = new("Frame", { Parent = layer, ZIndex = 8, BorderSizePixel = 0, BackgroundColor3 = Color3.fromRGB(235, 235, 245), BackgroundTransparency = 0.45 })
+		corner(f, 3)
+		kb[i] = f
+	end
+	local lastW, lastH
+	local function place()
+		if W() == lastW and H() == lastH then return end
+		lastW, lastH = W(), H()
+		local y, lw = hitY(), laneW()
+		line.Position = UDim2.fromOffset(W() / 2, y); line.Size = UDim2.fromOffset(W() * 0.9, 3)
+		glow.Position = UDim2.fromOffset(W() / 2, y); glow.Size = UDim2.fromOffset(W() * 0.9, 12)
+		for i, f in ipairs(kb) do
+			f.Position = UDim2.fromOffset(W() * 0.06 + (i - 1) * lw + 1, y + 8)
+			f.Size = UDim2.fromOffset(math.max(2, lw - 2), 26)
+		end
+	end
+
+	-- dusen nota havuzu
+	local pool = {}
+	local function block(i)
+		local b = pool[i]
+		if b then return b end
+		local f = new("Frame", { Parent = layer, ZIndex = 9, AnchorPoint = Vector2.new(0.5, 1), BorderSizePixel = 0, Visible = false })
+		corner(f, 6)
+		new("UIGradient", { Parent = f, Rotation = 90, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.75), NumberSequenceKeypoint.new(0.6, 0.15), NumberSequenceKeypoint.new(1, 0) }) })
+		local st = new("UIStroke", { Parent = f, Thickness = 1.5, Color = WHITE, Transparency = 0.35 })
+		local head = new("Frame", { Parent = f, ZIndex = 9, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -1), Size = UDim2.new(1, -2, 0, 5), BorderSizePixel = 0, BackgroundColor3 = WHITE })
+		corner(head, 3)
+		local cap = new("TextLabel", { Parent = f, ZIndex = 10, BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -7), Size = UDim2.new(1, 8, 0, 12),
+			Font = Enum.Font.GothamBlack, TextSize = 10, TextColor3 = WHITE, Text = "" })
+		b = { f = f, cap = cap, st = st }
+		pool[i] = b
+		return b
+	end
+	local cache, cacheEv, cacheTr = {}, nil, nil
+	local used = 0
+	local function hideFrom(n)
+		for i = n, used do pool[i].f.Visible = false end
+		used = n - 1
+	end
+	function Hub.rainStep()
+		local c = PT.clock
+		if not on() or not c or c.my ~= playToken or Hub.playerState() ~= "play" or typing() then
+			if layer.Visible then hideFrom(1); layer.Visible = false end
+			return 0
+		end
+		layer.Visible = true
+		place()
+		local tr = S.pn_transpose or 0
+		if c.ev ~= cacheEv or tr ~= cacheTr then cache, cacheEv, cacheTr = {}, c.ev, tr end
+		local now, T = os.clock(), lead()
+		local y, lw = hitY(), laneW()
+		local pps = y / T
+		local t, j, n = c.due, c.i, 0
+		while j <= #c.ev and t - now <= T and n < 70 do
+			local e = c.ev[j]
+			local d = e.beats * c.spb
+			if not e.rest then
+				local keys = cache[j]
+				if not keys then keys = evKeys(e, tr); cache[j] = keys end
+				local bottom = math.min(y, y - (t - now) * pps)
+				local h = math.clamp(d * pps * 0.82, 16, 150)
+				if t <= now then h = math.min(h, (t + d - now) * pps) end
+				if h > 2 and bottom > 0 then
+					for _, k in ipairs(keys) do
+						if n >= 70 then break end
+						n = n + 1
+						local b = block(n)
+						local col = colorOf(k)
+						if b.ch ~= k.ch or b.sharp ~= k.sharp or not b.f.Visible then
+							b.ch, b.sharp = k.ch, k.sharp
+							b.f.BackgroundColor3 = col
+							b.st.Color = col:Lerp(WHITE, 0.6)
+							b.cap.Text = k.sharp and (k.ch:upper() .. "#") or k.ch:upper()
+						end
+						b.f.Position = UDim2.fromOffset(laneX(k), bottom)
+						b.f.Size = UDim2.fromOffset(math.max(8, lw * (k.sharp and 0.85 or 1.15)), h)
+						b.f.Visible = true
+					end
+				end
+			end
+			t = t + d
+			j = j + 1
+		end
+		if n < used then hideFrom(n + 1) end
+		used = n
+		return n
+	end
+
+	-- carpma efektleri
+	local live, combo, lastHit = 0, 0, 0
+	local comboLbl = new("TextLabel", { Parent = layer, ZIndex = 9, BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 1), Size = UDim2.fromOffset(120, 26),
+		Font = Enum.Font.GothamBlack, TextSize = 20, TextColor3 = WHITE, TextStrokeTransparency = 0.4, TextXAlignment = Enum.TextXAlignment.Right, Text = "" })
+	local function puff(props, goal, secs, rad)
+		local f = new("Frame", props)
+		if rad then new("UICorner", { Parent = f, CornerRadius = UDim.new(rad, 0) }) end
+		tween(f, secs, goal, Enum.EasingStyle.Quad)
+		live = live + 1
+		task.delay(secs + 0.05, function() live = live - 1; f:Destroy() end)
+		return f
+	end
+	local function hit(keys, dur)
+		if not on() or not layer.Visible then return end
+		local now = os.clock()
+		combo = (now - lastHit < 2.5) and combo + 1 or 1
+		lastHit = now
+		comboLbl.Position = UDim2.fromOffset(W() * 0.95, hitY() - 6)
+		comboLbl.Text = combo > 1 and ("x" .. combo) or ""
+		local y = hitY()
+		for _, k in ipairs(keys) do
+			local x, col = laneX(k), colorOf(k)
+			local key = kb[KEYS:find(k.ch, 1, true) or 1]
+			key.BackgroundColor3 = col
+			key.BackgroundTransparency = 0
+			tween(key, math.clamp(dur or 0.3, 0.2, 0.8), { BackgroundColor3 = Color3.fromRGB(235, 235, 245), BackgroundTransparency = 0.45 })
+			if fx() and live < 90 then
+				puff({ Parent = layer, ZIndex = 9, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(laneW() * 1.3, 110),
+					BorderSizePixel = 0, BackgroundColor3 = col, BackgroundTransparency = 0.45 }, { BackgroundTransparency = 1, Size = UDim2.fromOffset(2, 170) }, 0.3)
+				puff({ Parent = layer, ZIndex = 9, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(10, 10),
+					BorderSizePixel = 0, BackgroundColor3 = col, BackgroundTransparency = 0.2 }, { BackgroundTransparency = 1, Size = UDim2.fromOffset(58, 58) }, 0.35, 0.5)
+				for s = 1, 5 do
+					local ang = math.rad(-160 + s * 28 + math.random(-10, 10))
+					local far = math.random(30, 70)
+					puff({ Parent = layer, ZIndex = 10, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(6, 6),
+						BorderSizePixel = 0, BackgroundColor3 = col:Lerp(WHITE, 0.5) },
+						{ Position = UDim2.fromOffset(x + math.cos(ang) * far, y + math.sin(ang) * far), Size = UDim2.fromOffset(1, 1), BackgroundTransparency = 1 }, 0.45, 0.5)
+				end
+			end
+		end
+	end
+	local oldNote = Hub.onNote
+	Hub.onNote = function(keys, dur)
+		if oldNote then oldNote(keys, dur) end
+		hit(keys, dur)
+	end
+	connect(RunService.RenderStepped, function() Hub.rainStep() end)
+
+	-- ---- menu susleri: donen neon kenar ve yukselen isik tanecikleri
+	local edge = new("UIStroke", { Parent = main, Thickness = 2.5, Color = WHITE })
+	local eg = new("UIGradient", { Parent = edge, Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 60, 90)), ColorSequenceKeypoint.new(0.35, Color3.fromRGB(255, 200, 80)),
+		ColorSequenceKeypoint.new(0.65, Color3.fromRGB(150, 90, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 60, 90)) }) })
+	local dots = {}
+	for i = 1, 16 do
+		local sz = 3 + (i % 4) * 2
+		local d = new("Frame", { Parent = main, ZIndex = 1, Size = UDim2.fromOffset(sz, sz), BorderSizePixel = 0, BackgroundColor3 = WHITE, BackgroundTransparency = 0.78 })
+		new("UICorner", { Parent = d, CornerRadius = UDim.new(0.5, 0) })
+		dots[i] = { f = d, x = (i * 0.618) % 1, y = (i * 0.377) % 1, v = 0.025 + (i % 5) * 0.012 }
+	end
+	connect(RunService.RenderStepped, function(dt)
+		if not main.Visible or not animOn() then return end
+		eg.Rotation = (os.clock() * 60) % 360
+		for _, p in ipairs(dots) do
+			p.y = (p.y - p.v * (dt or 0.016)) % 1
+			p.f.Position = UDim2.fromScale(p.x + math.sin(os.clock() * 0.6 + p.v * 200) * 0.015, p.y)
+		end
+	end)
+end
+Hub.addons10()
 
 end
 local orig, rig, mvApply, applyWalk = {}, {}, nil, nil
@@ -10961,6 +11245,7 @@ do
 
 		-- ===== GUNCELLEMELER SEKMESI (en yeni en ustte)
 		local UP = {
+			{ "Update 21  ·  v3.0", "• Düşen notalar: tam çalındığı anda çizgiye değer, çarpınca efekt\n• Aynı şarkı sen durdurana kadar tekrar eder, akıcı (legato) çalma\n• Otomatik üretilen ezgiler baştan yazıldı, yeni X logosu, neon menü kenarı" },
 			{ "Update 20  ·  v2.9", "• Piyanoya otur düğmesi, oturunca çal / kalkınca duraklat, yanlışlıkla kalkmayı engelleme, dinleyici sayacı\n• Oynatıcıda hız ve ton düğmeleri, akorları yayma\n• 10 şarkılık karışık liste, süreye göre rastgele, şu kadar şarkıdan sonra dur, günlük görevler" },
 			{ "Update 19  ·  v2.8", "• Keman, Davul, Gitar, Flüt, Saz ve Org sayfaları açılırken donma giderildi\n• Telefonda listeler sayfa başına daha az satır gösteriyor" },
 			{ "Update 18  ·  v2.7", "• Yeni Sahne sekmesi: şarkı radyosu, konser modu, sohbetten şarkı isteği, sohbete şimdi çalıyor, başarımlar\n• Acil durdur, yazarken duraklat, kaldığın yerden devam, favori çubuğu\n• Piano sayfasında oynatıcı kartı: çubuğa dokunup ileri geri sar\n• Düğmeler ızgara karolar oldu; insan gibi yorum ayarı\n• Şarkı geçişinde takılma azaltıldı, bellek kullanımı düştü" },
