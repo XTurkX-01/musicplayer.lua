@@ -41,7 +41,7 @@ local function connect(sig, fn)
 	return c
 end
 
-local VERSION = "v3.0"
+local VERSION = "v3.1"
 local FILE = "XHub_v1.json"
 local OLDFILE = "ScriptHub_v1.json"
 local canFS = typeof(writefile) == "function" and typeof(readfile) == "function" and typeof(isfile) == "function"
@@ -1597,34 +1597,31 @@ do -- cam parlamasi: ustte hafif beyaz yansima, altta koyulasma
 	new("UIGradient", { Parent = shade, Rotation = 90, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(1, 0.82) }) })
 end
 
--- v3.0: cizim "X" logosu (iki parlak capraz cubuk)
+-- v3.1: "Neon Tup" X logosu: pembe ve camgobegi iki isikli tup
 function Hub.makeX(parent, z)
 	local bars = {}
-	local function bar(rot, w, h, col, dy, tr)
-		local f = new("Frame", { Parent = parent, ZIndex = z, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5 + dy), Size = UDim2.fromScale(w, h),
+	local function bar(rot, len, th, col, tr, zz)
+		local f = new("Frame", { Parent = parent, ZIndex = zz or z, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(len, th),
 			Rotation = rot, BorderSizePixel = 0, BackgroundColor3 = col, BackgroundTransparency = tr })
 		new("UICorner", { Parent = f, CornerRadius = UDim.new(0.5, 0) })
-		return f
+		bars[#bars + 1] = { f = f, tr = tr }
 	end
-	local black = Color3.new(0, 0, 0)
-	bar(45, 0.7, 0.19, black, 0.045, 0.65)
-	bar(-45, 0.7, 0.19, black, 0.045, 0.65)
-	for i, rot in ipairs({ 45, -45 }) do
-		local b = bar(rot, 0.7, 0.17, Color3.new(1, 1, 1), 0, 0)
-		new("UIGradient", { Parent = b, Color = ColorSequence.new(Color3.new(1, 1, 1), i == 1 and Color3.fromRGB(255, 190, 205) or Color3.fromRGB(255, 225, 150)) })
-		bars[#bars + 1] = b
+	local tubes = { { 45, Color3.fromRGB(255, 61, 240), Color3.fromRGB(255, 217, 251) }, { -45, Color3.fromRGB(49, 231, 255), Color3.fromRGB(217, 251, 255) } }
+	for _, t in ipairs(tubes) do
+		bar(t[1], 0.72, 0.25, t[2], 0.85)
+		bar(t[1], 0.67, 0.19, t[2], 0.68)
+		bar(t[1], 0.62, 0.13, t[2], 0.3)
 	end
-	local gem = bar(45, 0.17, 0.17, Color3.new(1, 1, 1), 0, 0)
-	bars[#bars + 1] = gem
+	for _, t in ipairs(tubes) do bar(t[1], 0.58, 0.07, t[3], 0) end
+	bar(0, 0.09, 0.09, Color3.new(1, 1, 1), 0)
 	return bars
 end
 
 local header = new("Frame", { Parent = main, BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 58), ZIndex = 5 })
 do
-	local logo = new("Frame", { Parent = header, Position = UDim2.fromOffset(12, 11), Size = UDim2.fromOffset(36, 36), BorderSizePixel = 0, ZIndex = 6 })
-	bind(logo, "BackgroundColor3", "acc")
-	corner(logo, 11)
-	new("UIGradient", { Parent = logo, Rotation = 60, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(165, 165, 190)) })
+	local logo = new("Frame", { Parent = header, Position = UDim2.fromOffset(12, 11), Size = UDim2.fromOffset(36, 36), BorderSizePixel = 0, ZIndex = 6, BackgroundColor3 = Color3.fromRGB(11, 10, 24) })
+	corner(logo, 18)
+	new("UIStroke", { Parent = logo, Thickness = 2, Color = Color3.fromRGB(150, 140, 255) })
 	Hub.makeX(logo, 7)
 end
 local title = new("TextLabel", { Parent = header, BackgroundTransparency = 1, Position = UDim2.fromOffset(56, 10), Size = UDim2.fromOffset(78, 22),
@@ -6239,26 +6236,22 @@ local orb = new("TextButton", { Name = "Orb", Parent = gui, ZIndex = 20, AnchorP
 	TextColor3 = Color3.new(1, 1, 1), AutoButtonColor = false, BorderSizePixel = 0 })
 new("UICorner", { Parent = orb, CornerRadius = UDim.new(0.5, 0) })
 local orbScale = new("UIScale", { Parent = orb })
-new("UIGradient", { Parent = orb, Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(185, 185, 195)) })
 Hub.orbRing = new("Frame", { Parent = orb, ZIndex = 21, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.8, 0.8),
 	BackgroundTransparency = 1, BorderSizePixel = 0 })
 new("UICorner", { Parent = Hub.orbRing, CornerRadius = UDim.new(0.5, 0) })
-new("UIStroke", { Parent = Hub.orbRing, Color = Color3.new(1, 1, 1), Thickness = 1.5, Transparency = 0.55 })
-local orbStroke = new("UIStroke", { Parent = orb, Color = Color3.fromRGB(255, 120, 130), Thickness = 3 })
+local orbStroke = new("UIStroke", { Parent = orb, Color = Color3.new(1, 1, 1), Thickness = 3 })
 do
-	Hub.orbGrad = new("UIGradient", { Parent = orbStroke, Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.new(1, 1, 1)), ColorSequenceKeypoint.new(0.5, Color3.fromRGB(255, 150, 90)), ColorSequenceKeypoint.new(1, Color3.new(1, 1, 1)) }) })
-	local halo = new("Frame", { Parent = orb, ZIndex = 20, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1.24, 1.24), BackgroundTransparency = 1, BorderSizePixel = 0 })
+	Hub.orbGrad = new("UIGradient", { Parent = orbStroke, Color = ColorSequence.new(Color3.fromRGB(255, 61, 240), Color3.fromRGB(49, 231, 255)) })
+	local inner = new("UIStroke", { Parent = Hub.orbRing, Color = Color3.new(1, 1, 1), Thickness = 1.2 })
+	Hub.orbGrad2 = new("UIGradient", { Parent = inner, Color = ColorSequence.new(Color3.fromRGB(255, 61, 240), Color3.fromRGB(49, 231, 255)),
+		Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.3, 1), NumberSequenceKeypoint.new(0.5, 0), NumberSequenceKeypoint.new(0.7, 1), NumberSequenceKeypoint.new(1, 0) }) })
+	local halo = new("Frame", { Parent = orb, ZIndex = 20, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1.2, 1.2), BackgroundTransparency = 1, BorderSizePixel = 0 })
 	new("UICorner", { Parent = halo, CornerRadius = UDim.new(0.5, 0) })
-	Hub.orbHalo = new("UIStroke", { Parent = halo, Color = Color3.fromRGB(255, 70, 100), Thickness = 4, Transparency = 0.7 })
+	Hub.orbHalo = new("UIStroke", { Parent = halo, Color = Color3.fromRGB(180, 77, 255), Thickness = 5, Transparency = 0.75 })
 	local bars = Hub.makeX(orb, 21)
-	orb:GetPropertyChangedSignal("TextColor3"):Connect(function() for _, b in ipairs(bars) do b.BackgroundColor3 = orb.TextColor3 end end)
-	orb:GetPropertyChangedSignal("TextTransparency"):Connect(function() for _, b in ipairs(bars) do b.BackgroundTransparency = orb.TextTransparency end end)
-	Hub.orbSparks = {}
-	for i = 1, 3 do
-		local s = new("Frame", { Parent = orb, ZIndex = 22, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(5, 5), BorderSizePixel = 0, BackgroundColor3 = Color3.fromRGB(255, 240, 200) })
-		new("UICorner", { Parent = s, CornerRadius = UDim.new(0.5, 0) })
-		Hub.orbSparks[i] = s
-	end
+	orb:GetPropertyChangedSignal("TextTransparency"):Connect(function()
+		for _, b in ipairs(bars) do b.f.BackgroundTransparency = 1 - (1 - b.tr) * (1 - orb.TextTransparency) end
+	end)
 end
 -- yesil durum isigi (Auto Piano acik)
 local orbLight = new("Frame", { Parent = orb, ZIndex = 22, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -1, 0, 1), Size = UDim2.fromOffset(13, 13),
@@ -6269,6 +6262,8 @@ new("UIStroke", { Parent = orbLight, Color = Color3.new(0, 0, 0), Thickness = 1.
 local orbBadge = new("TextLabel", { Parent = orb, ZIndex = 22, AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, 0, 1, 0), Size = UDim2.fromOffset(20, 20),
 	BackgroundColor3 = Color3.fromRGB(20, 20, 24), Font = Enum.Font.GothamBlack, TextSize = 11, TextColor3 = Color3.fromRGB(80, 240, 130), Text = ">", Visible = false })
 new("UICorner", { Parent = orbBadge, CornerRadius = UDim.new(0.5, 0) })
+
+orbLight.Parent, orbBadge.Parent = nil, nil -- Neon Tup sade kalsin
 
 -- yukselen nota animasyonu (kafa + sap, ucretsiz cizim)
 local noteAcc = 0
@@ -6289,16 +6284,13 @@ function Hub.orbTick(dt)
 	if Hub.orbPaint then Hub.orbPaint() end
 	if animOn() then
 		local t = os.clock()
-		orbStroke.Thickness = 3.5 + 1.2 * math.sin(t * 3) -- nabiz gibi atan halka
-		Hub.orbGrad.Rotation = (t * 120) % 360
-		Hub.orbHalo.Transparency = 0.7 + 0.22 * math.sin(t * 2.4)
-		for i, s in ipairs(Hub.orbSparks) do
-			local a = t * 1.8 + i * 2.094
-			s.Position = UDim2.fromScale(0.5 + 0.62 * math.cos(a), 0.5 + 0.62 * math.sin(a))
-		end
+		orbStroke.Thickness = 3 + 0.6 * math.sin(t * 2.2)
+		Hub.orbGrad.Rotation = (t * 70) % 360
+		Hub.orbGrad2.Rotation = (-t * 45) % 360
+		Hub.orbHalo.Transparency = 0.75 + 0.15 * math.sin(t * 2.2)
 	end
 	-- piano oynarken nota animasyonu
-	if nowPlaying and animOn() then
+	if nowPlaying and animOn() and S.rain_on == false then
 		noteAcc = noteAcc + dt
 		if noteAcc > 0.5 then
 			noteAcc = 0
@@ -7305,11 +7297,11 @@ function Hub.pianoTick(dt)
 		metroWasOn = true
 		local flash = (((os.clock() - beatT0) / curSpb) % 1) < 0.18
 		W.mMetro.BackgroundColor3 = flash and Color3.new(1, 1, 1) or Color3.fromRGB(90, 90, 100)
-		orbStroke.Color = flash and Color3.new(1, 1, 1) or orb.BackgroundColor3:Lerp(Color3.new(1, 1, 1), 0.4)
+		orbStroke.Thickness = flash and 5 or 3
 	elseif metroWasOn then
 		metroWasOn = false
 		W.mMetro.BackgroundColor3 = Color3.fromRGB(90, 90, 100)
-		orbStroke.Color = orb.BackgroundColor3:Lerp(Color3.new(1, 1, 1), 0.4)
+		orbStroke.Thickness = 3
 	end
 	pAcc = pAcc + dt
 	if pAcc < 0.1 then return end
@@ -9991,7 +9983,7 @@ Hub.addons10 = function()
 	Hub.add { id = "rain_on", cat = CAT, group = "Nota Yağmuru", name = "Düşen notalar", kind = "toggle", default = true, new = V,
 		desc = "Basılacak notalar ekranın üstünden iner ve tam çalındığı anda çizgiye değer." }
 	Hub.add { id = "rain_fx", cat = CAT, group = "Nota Yağmuru", name = "Çarpma efektleri", kind = "toggle", default = true, new = V,
-		desc = "Nota çizgiye değince halka, kıvılcım ve ışık sütunu. Performans modunda kapalıdır." }
+		desc = "Nota çizgiye değince yumuşak bir ışık. Performans modunda kapalıdır." }
 	Hub.add { id = "rain_lead", cat = CAT, group = "Nota Yağmuru", name = "Düşme süresi (sn)", kind = "slider", default = 2, min = 1, max = 4, step = 0.5, new = V,
 		desc = "Bir notanın yukarıdan çizgiye inmesi kaç saniye sürsün." }
 	local function on() return S.rain_on ~= false end
@@ -10009,34 +10001,36 @@ Hub.addons10 = function()
 		local i = (KEYS:find(k.ch, 1, true) or 1) - 1
 		return W() * 0.06 + (i + (k.sharp and 1 or 0.5)) * laneW()
 	end
+	local PINK, CYAN = Color3.fromRGB(255, 61, 240), Color3.fromRGB(49, 231, 255)
 	local function colorOf(k)
-		local i = (KEYS:find(k.ch, 1, true) or 1) - 1
-		if k.sharp then return Color3.fromRGB(255, 205, 80) end
-		return Color3.fromHSV((0.86 + i / N * 0.62) % 1, 0.72, 1)
+		return PINK:Lerp(CYAN, ((KEYS:find(k.ch, 1, true) or 1) - 1) / (N - 1))
 	end
 	local WHITE = Color3.new(1, 1, 1)
 
-	-- hedef cizgisi ve mini klavye
-	local line = new("Frame", { Parent = layer, ZIndex = 8, AnchorPoint = Vector2.new(0.5, 0.5), BorderSizePixel = 0, BackgroundColor3 = WHITE, BackgroundTransparency = 0.25 })
-	local glow = new("Frame", { Parent = layer, ZIndex = 8, AnchorPoint = Vector2.new(0.5, 0.5), BorderSizePixel = 0, BackgroundTransparency = 0.7 })
-	bind(glow, "BackgroundColor3", "acc")
-	local kb = {}
-	for i = 1, N do
-		local f = new("Frame", { Parent = layer, ZIndex = 8, BorderSizePixel = 0, BackgroundColor3 = Color3.fromRGB(235, 235, 245), BackgroundTransparency = 0.45 })
-		corner(f, 3)
-		kb[i] = f
+	-- ince hedef cizgisi
+	local line = new("Frame", { Parent = layer, ZIndex = 8, AnchorPoint = Vector2.new(0.5, 0.5), BorderSizePixel = 0, BackgroundColor3 = WHITE, BackgroundTransparency = 1 })
+	local glow = new("Frame", { Parent = layer, ZIndex = 8, AnchorPoint = Vector2.new(0.5, 0.5), BorderSizePixel = 0, BackgroundColor3 = WHITE, BackgroundTransparency = 1 })
+	for _, f in ipairs({ line, glow }) do
+		new("UIGradient", { Parent = f, Color = ColorSequence.new(PINK, CYAN),
+			Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.15, 0), NumberSequenceKeypoint.new(0.85, 0), NumberSequenceKeypoint.new(1, 1) }) })
+		corner(f, 4)
 	end
-	local lastW, lastH
+	local lastW, lastH, shown
 	local function place()
 		if W() == lastW and H() == lastH then return end
 		lastW, lastH = W(), H()
-		local y, lw = hitY(), laneW()
-		line.Position = UDim2.fromOffset(W() / 2, y); line.Size = UDim2.fromOffset(W() * 0.9, 3)
-		glow.Position = UDim2.fromOffset(W() / 2, y); glow.Size = UDim2.fromOffset(W() * 0.9, 12)
-		for i, f in ipairs(kb) do
-			f.Position = UDim2.fromOffset(W() * 0.06 + (i - 1) * lw + 1, y + 8)
-			f.Size = UDim2.fromOffset(math.max(2, lw - 2), 26)
-		end
+		local y = hitY()
+		line.Position = UDim2.fromOffset(W() / 2, y); line.Size = UDim2.fromOffset(W() * 0.9, 2)
+		glow.Position = UDim2.fromOffset(W() / 2, y); glow.Size = UDim2.fromOffset(W() * 0.9, 9)
+	end
+	-- sarki baslayinca yumusakca belirir, durunca yumusakca kaybolur
+	local function show(v)
+		if shown == v then return end
+		shown = v
+		if v then layer.Visible = true end
+		tween(line, 0.3, { BackgroundTransparency = v and 0.2 or 1 })
+		tween(glow, 0.3, { BackgroundTransparency = v and 0.75 or 1 })
+		if not v then task.delay(0.35, function() if not shown then layer.Visible = false end end) end
 	end
 
 	-- dusen nota havuzu
@@ -10044,32 +10038,31 @@ Hub.addons10 = function()
 	local function block(i)
 		local b = pool[i]
 		if b then return b end
+		local halo = new("Frame", { Parent = layer, ZIndex = 8, AnchorPoint = Vector2.new(0.5, 1), BorderSizePixel = 0, Visible = false, BackgroundTransparency = 0.78 })
+		corner(halo, 8)
 		local f = new("Frame", { Parent = layer, ZIndex = 9, AnchorPoint = Vector2.new(0.5, 1), BorderSizePixel = 0, Visible = false })
-		corner(f, 6)
-		new("UIGradient", { Parent = f, Rotation = 90, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.75), NumberSequenceKeypoint.new(0.6, 0.15), NumberSequenceKeypoint.new(1, 0) }) })
-		local st = new("UIStroke", { Parent = f, Thickness = 1.5, Color = WHITE, Transparency = 0.35 })
-		local head = new("Frame", { Parent = f, ZIndex = 9, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -1), Size = UDim2.new(1, -2, 0, 5), BorderSizePixel = 0, BackgroundColor3 = WHITE })
-		corner(head, 3)
-		local cap = new("TextLabel", { Parent = f, ZIndex = 10, BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -7), Size = UDim2.new(1, 8, 0, 12),
-			Font = Enum.Font.GothamBlack, TextSize = 10, TextColor3 = WHITE, Text = "" })
-		b = { f = f, cap = cap, st = st }
+		corner(f, 5)
+		new("UIGradient", { Parent = f, Rotation = 90, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.9), NumberSequenceKeypoint.new(0.55, 0.25), NumberSequenceKeypoint.new(1, 0) }) })
+		local head = new("Frame", { Parent = f, ZIndex = 10, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -2), Size = UDim2.new(1, -4, 0, 3), BorderSizePixel = 0, BackgroundColor3 = WHITE })
+		corner(head, 2)
+		b = { f = f, halo = halo }
 		pool[i] = b
 		return b
 	end
 	local cache, cacheEv, cacheTr = {}, nil, nil
 	local used = 0
 	local function hideFrom(n)
-		for i = n, used do pool[i].f.Visible = false end
+		for i = n, used do pool[i].f.Visible = false; pool[i].halo.Visible = false end
 		used = n - 1
 	end
 	function Hub.rainStep()
 		local c = PT.clock
 		if not on() or not c or c.my ~= playToken or Hub.playerState() ~= "play" or typing() then
-			if layer.Visible then hideFrom(1); layer.Visible = false end
+			hideFrom(1); show(false)
 			return 0
 		end
-		layer.Visible = true
 		place()
+		show(true)
 		local tr = S.pn_transpose or 0
 		if c.ev ~= cacheEv or tr ~= cacheTr then cache, cacheEv, cacheTr = {}, c.ev, tr end
 		local now, T = os.clock(), lead()
@@ -10083,7 +10076,7 @@ Hub.addons10 = function()
 				local keys = cache[j]
 				if not keys then keys = evKeys(e, tr); cache[j] = keys end
 				local bottom = math.min(y, y - (t - now) * pps)
-				local h = math.clamp(d * pps * 0.82, 16, 150)
+				local h = math.clamp(d * pps * 0.8, 14, 110)
 				if t <= now then h = math.min(h, (t + d - now) * pps) end
 				if h > 2 and bottom > 0 then
 					for _, k in ipairs(keys) do
@@ -10091,15 +10084,14 @@ Hub.addons10 = function()
 						n = n + 1
 						local b = block(n)
 						local col = colorOf(k)
-						if b.ch ~= k.ch or b.sharp ~= k.sharp or not b.f.Visible then
-							b.ch, b.sharp = k.ch, k.sharp
-							b.f.BackgroundColor3 = col
-							b.st.Color = col:Lerp(WHITE, 0.6)
-							b.cap.Text = k.sharp and (k.ch:upper() .. "#") or k.ch:upper()
-						end
-						b.f.Position = UDim2.fromOffset(laneX(k), bottom)
-						b.f.Size = UDim2.fromOffset(math.max(8, lw * (k.sharp and 0.85 or 1.15)), h)
-						b.f.Visible = true
+						b.f.BackgroundColor3 = col
+						b.halo.BackgroundColor3 = col
+						local x, w = laneX(k), math.clamp(lw * 0.7, 9, 18)
+						b.f.Position = UDim2.fromOffset(x, bottom)
+						b.f.Size = UDim2.fromOffset(w, h)
+						b.halo.Position = UDim2.fromOffset(x, bottom + 3)
+						b.halo.Size = UDim2.fromOffset(w + 7, h + 6)
+						b.f.Visible, b.halo.Visible = true, true
 					end
 				end
 			end
@@ -10111,51 +10103,31 @@ Hub.addons10 = function()
 		return n
 	end
 
-	-- carpma efektleri
-	local live, combo, lastHit = 0, 0, 0
-	local comboLbl = new("TextLabel", { Parent = layer, ZIndex = 9, BackgroundTransparency = 1, AnchorPoint = Vector2.new(1, 1), Size = UDim2.fromOffset(120, 26),
-		Font = Enum.Font.GothamBlack, TextSize = 20, TextColor3 = WHITE, TextStrokeTransparency = 0.4, TextXAlignment = Enum.TextXAlignment.Right, Text = "" })
+	-- carpma efekti: yumusak halka ve kisa isik
+	local live = 0
 	local function puff(props, goal, secs, rad)
 		local f = new("Frame", props)
-		if rad then new("UICorner", { Parent = f, CornerRadius = UDim.new(rad, 0) }) end
+		new("UICorner", { Parent = f, CornerRadius = UDim.new(rad, 0) })
 		tween(f, secs, goal, Enum.EasingStyle.Quad)
 		live = live + 1
 		task.delay(secs + 0.05, function() live = live - 1; f:Destroy() end)
-		return f
 	end
-	local function hit(keys, dur)
-		if not on() or not layer.Visible then return end
-		local now = os.clock()
-		combo = (now - lastHit < 2.5) and combo + 1 or 1
-		lastHit = now
-		comboLbl.Position = UDim2.fromOffset(W() * 0.95, hitY() - 6)
-		comboLbl.Text = combo > 1 and ("x" .. combo) or ""
+	local function hit(keys)
+		if not on() or not layer.Visible or not fx() then return end
 		local y = hitY()
 		for _, k in ipairs(keys) do
+			if live >= 30 then break end
 			local x, col = laneX(k), colorOf(k)
-			local key = kb[KEYS:find(k.ch, 1, true) or 1]
-			key.BackgroundColor3 = col
-			key.BackgroundTransparency = 0
-			tween(key, math.clamp(dur or 0.3, 0.2, 0.8), { BackgroundColor3 = Color3.fromRGB(235, 235, 245), BackgroundTransparency = 0.45 })
-			if fx() and live < 90 then
-				puff({ Parent = layer, ZIndex = 9, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(laneW() * 1.3, 110),
-					BorderSizePixel = 0, BackgroundColor3 = col, BackgroundTransparency = 0.45 }, { BackgroundTransparency = 1, Size = UDim2.fromOffset(2, 170) }, 0.3)
-				puff({ Parent = layer, ZIndex = 9, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(10, 10),
-					BorderSizePixel = 0, BackgroundColor3 = col, BackgroundTransparency = 0.2 }, { BackgroundTransparency = 1, Size = UDim2.fromOffset(58, 58) }, 0.35, 0.5)
-				for s = 1, 5 do
-					local ang = math.rad(-160 + s * 28 + math.random(-10, 10))
-					local far = math.random(30, 70)
-					puff({ Parent = layer, ZIndex = 10, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(6, 6),
-						BorderSizePixel = 0, BackgroundColor3 = col:Lerp(WHITE, 0.5) },
-						{ Position = UDim2.fromOffset(x + math.cos(ang) * far, y + math.sin(ang) * far), Size = UDim2.fromOffset(1, 1), BackgroundTransparency = 1 }, 0.45, 0.5)
-				end
-			end
+			puff({ Parent = layer, ZIndex = 9, AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(10, 54),
+				BorderSizePixel = 0, BackgroundColor3 = col, BackgroundTransparency = 0.5 }, { BackgroundTransparency = 1, Size = UDim2.fromOffset(2, 80) }, 0.25, 0.5)
+			puff({ Parent = layer, ZIndex = 10, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(8, 8),
+				BorderSizePixel = 0, BackgroundColor3 = col:Lerp(WHITE, 0.6) }, { BackgroundTransparency = 1, Size = UDim2.fromOffset(30, 30) }, 0.3, 0.5)
 		end
 	end
 	local oldNote = Hub.onNote
 	Hub.onNote = function(keys, dur)
 		if oldNote then oldNote(keys, dur) end
-		hit(keys, dur)
+		hit(keys)
 	end
 	connect(RunService.RenderStepped, function() Hub.rainStep() end)
 
@@ -10462,9 +10434,11 @@ Hub.orbPaint = function(force)
 	if not force and key == orbKey then return end
 	orbKey = key
 	local c = (pick == "Tema rengi") and Theme.acc or adjAcc(ORBCOL[pick] or ORBRED)
-	orb.BackgroundColor3 = c
-	orbStroke.Color = c:Lerp(Color3.new(1, 1, 1), 0.4)
-	orb.TextColor3 = (pick == "Beyaz") and Color3.fromRGB(30, 30, 36) or Color3.new(1, 1, 1)
+	local neon = pick == "Kırmızı" or pick == "Tema rengi"
+	orb.BackgroundColor3 = Color3.fromRGB(11, 10, 24)
+	local seq = neon and ColorSequence.new(Color3.fromRGB(255, 61, 240), Color3.fromRGB(49, 231, 255)) or ColorSequence.new(c, c:Lerp(Color3.new(1, 1, 1), 0.6))
+	Hub.orbGrad.Color, Hub.orbGrad2.Color = seq, seq
+	Hub.orbHalo.Color = neon and Color3.fromRGB(180, 77, 255) or c
 end
 local applyTheme
 applyTheme = function()
@@ -11245,6 +11219,7 @@ do
 
 		-- ===== GUNCELLEMELER SEKMESI (en yeni en ustte)
 		local UP = {
+			{ "Update 22  ·  v3.1", "• Yeni Neon Tüp X butonu\n• Düşen notalar sadeleşti: ince neon çubuklar, sadece şarkı çalarken görünür" },
 			{ "Update 21  ·  v3.0", "• Düşen notalar: tam çalındığı anda çizgiye değer, çarpınca efekt\n• Aynı şarkı sen durdurana kadar tekrar eder, akıcı (legato) çalma\n• Otomatik üretilen ezgiler baştan yazıldı, yeni X logosu, neon menü kenarı" },
 			{ "Update 20  ·  v2.9", "• Piyanoya otur düğmesi, oturunca çal / kalkınca duraklat, yanlışlıkla kalkmayı engelleme, dinleyici sayacı\n• Oynatıcıda hız ve ton düğmeleri, akorları yayma\n• 10 şarkılık karışık liste, süreye göre rastgele, şu kadar şarkıdan sonra dur, günlük görevler" },
 			{ "Update 19  ·  v2.8", "• Keman, Davul, Gitar, Flüt, Saz ve Org sayfaları açılırken donma giderildi\n• Telefonda listeler sayfa başına daha az satır gösteriyor" },
